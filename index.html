@@ -40,6 +40,7 @@ small{font-size:13px;color:var(--mute)}
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 11.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 4-3.6M13.4 9.6C14.6 8 15.6 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -228,6 +229,39 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .pol{position:absolute;background:#fff;padding:1.8cqw 1.8cqw 6.6cqw;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.3),0 .2cqw .5cqw rgba(0,0,0,.15)}
 .pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .pol span{position:absolute;left:0;right:0;bottom:1.4cqw;text-align:center;font-family:"Nanum Pen Script",cursive;font-size:3.4cqw;color:#2b3440;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1.5cqw}
+.pd .hd .stay{display:flex;align-items:center;gap:1.1cqw;font-size:2.3cqw;color:#2b3440;margin-top:1.2cqw;line-height:1.3}
+.pd .hd .stay svg{width:2.6cqw;height:2.6cqw;flex:none;color:var(--pc)}
+.pd .hd .stay b{font-weight:700}
+.pd .hd.on .stay{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45)}.pd .hd.on .stay svg{color:#fff}
+.stayq{margin:18px 0 0}.stayin{display:flex;align-items:center;gap:10px;margin-top:8px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:0 14px}
+.stayin:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.stayin svg{width:22px;height:22px;flex:none;color:var(--accInk)}
+.stayin input{flex:1;min-width:0;border:0;background:none;outline:none;padding:14px 0;font-size:16px}
+/* 표지: 사진(또는 풍경 그림)을 꽉 채우고 잡지 표지처럼 */
+.cover.mag{position:relative;background:#16202a;color:#fff;container-type:inline-size}
+.cover.mag .bg{position:absolute;inset:0}
+.cover.mag .bg svg,.cover.mag .bg img{width:100%;height:100%;display:block;object-fit:cover}
+.cover.mag .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,14,22,.68),rgba(8,14,22,.28) 34%,rgba(8,14,22,0) 52%,rgba(8,14,22,0) 80%,rgba(8,14,22,.7))}
+.cover.mag .mast{position:absolute;left:7cqw;right:7cqw;top:6cqw;display:flex;justify-content:space-between;align-items:baseline;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.14em;font-size:2.7cqw;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cover.mag .mast i{font-style:normal;font-weight:600;letter-spacing:.1em;opacity:.9}
+.cover.mag .ct{position:absolute;left:7cqw;right:7cqw;top:15cqw;bottom:7cqw;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.cover.mag .rule{width:12cqw;height:.7cqw;background:#fff;margin-bottom:3.4cqw}
+.cover.mag h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:11.6cqw;line-height:1.08;letter-spacing:-.025em;text-shadow:0 .4cqw 3cqw rgba(0,0,0,.4);overflow-wrap:anywhere}
+.cover.mag h1.long{font-size:8.6cqw}.cover.mag h1.xlong{font-size:6.6cqw}
+.cover.mag .by{margin-top:0;font-size:3cqw;color:rgba(255,255,255,.92);display:flex;justify-content:space-between;gap:3cqw;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.55);padding-top:3cqw}
+.cover.mag .by b{color:#fff}
+.cvedit{margin:0 0 18px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:0}
+.cvedit summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.cvedit summary::-webkit-details-marker{display:none}
+.cvedit summary::after{content:"+";font-size:22px;color:var(--mute)}.cvedit[open] summary::after{content:"−"}
+.cvedit .cvb{padding:0 18px 18px;display:grid;gap:14px}
+.cvedit label{display:grid;gap:6px;font-size:14px;color:var(--mute);font-weight:600}
+.cvedit input{border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:13px 14px;font-size:16px;color:var(--ink)}
+.cvedit input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
+.cvph{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.cvph button{flex:none;width:68px;height:88px;min-height:0;padding:0;border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+.cvph button img{width:100%;height:100%;object-fit:cover;display:block}
+.cvph button[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
 .dia.q{font-family:"Noto Serif KR",serif;font-weight:700;font-size:2.9cqw;line-height:1.75;color:#2b3440;padding-top:5.4cqw}
 .dia.q::before{content:"“";position:absolute;top:-2.6cqw;left:-.4cqw;font-family:Georgia,serif;font-size:11cqw;line-height:1;color:var(--pc)}
 .dia.q i{display:block;font-style:normal;font-family:"Pretendard Variable",sans-serif;font-weight:500;font-size:1.7cqw;color:#7a8794;margin-top:1.6cqw}
@@ -246,6 +280,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 </style>
 <main id="book" class="hide">
   <section class="wrap bookbar"><h2 id="bkTitle"></h2><button class="btn quiet" id="mixAll"></button><button class="btn" id="pdfBtn"></button><button class="btn quiet" id="orderBtn"></button><p class="pnote" id="printNote"></p></section>
+  <section class="wrap"><details class="cvedit" id="cvedit"><summary id="cvH"></summary><div class="cvb"><label><span id="cvTl"></span><input id="cvTitle" maxlength="60" autocomplete="off"></label><label><span id="cvNl"></span><input id="cvName" maxlength="40" autocomplete="off"></label><div><label><span id="cvPl"></span></label><div class="cvph" id="cvph"></div><small id="cvNo" class="pnote"></small></div></div></details></section>
   <section class="wrap pages" id="pages"></section>
 </main>
 
@@ -286,7 +321,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 
 <script>
 {
-const APP_VERSION="0.6.0";
+const APP_VERSION="0.7.0";
 /* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
 // [id, name, state, lat, lng, radius(m), ko, en]
 const LM = [
@@ -393,7 +428,7 @@ checking:"위치 확인 중…",arrived:"도착 확인!",arrivedP:(n,d)=>`${n}�
 noGps:"위치를 확인할 수 없어요",noGpsP:"위치 권한을 허용했는지 확인해 주세요. Claude 미리보기 화면에서는 위치 기능이 막혀 있어서, GitHub Pages에 올린 뒤에 실제로 작동해요.",useTest:"테스트 모드 켜기",testOn:"테스트 모드: GPS 없이 인증해요",
 saved:"도장 쾅! 책에 추가됐어요",dayDone:"오늘의 미션 완료! 🎉".replace(" 🎉",""),
 bkTitle:"나의 책",pdf:"PDF로 저장",order:"실물 포토북 주문",printNote:"미리보기 화면에서는 인쇄가 막혀 있어요. 앱을 GitHub Pages에 올리면 이 버튼으로 PDF 저장이 돼요.",orderT:"실물 포토북 주문",orderP:"다음 단계에서 인쇄 업체 API(Lulu·Prodigi 등)를 연결해 앱에서 바로 주문하고 집으로 받게 할 거예요.",
-coverK:"A CROSS-COUNTRY JOURNEY",coverT:"대서양에서<br>태평양까지",by:"지은이",empty:"아직 기록이 없어요",endT:"완주 기록",
+coverK:"A CROSS-COUNTRY JOURNEY",coverT:"대서양에서<br>태평양까지",by:"지은이",stayH:"어디서 묵었어요?",stayPh:"숙소 이름 (예: Wigwam Motel)",stayBk:"숙박",cvH:"표지 꾸미기",cvTitle:"표지 제목",cvTitlePh:"비우면 '대서양에서 태평양까지'",cvName:"지은이",cvPhoto:"표지 사진",cvScene:"그림",cvNoPh:"여행 중 찍은 사진이 있으면 여기서 표지에 쓸 수 있어요.",cvDone:"표지에 반영했어요",empty:"아직 기록이 없어요",endT:"완주 기록",
 sTitle:"설정",sTest:"테스트 모드",sTestP:"GPS 확인 없이 인증해요. 집에서 기능을 시험할 때만 쓰세요. 테스트로 찍은 사진에는 TEST 표시가 남아요.",sNew:"새 여정 시작",sNewP:"지금 여정을 지우고 루트·방향·코스를 다시 골라요.",reset:"초기화",sAbout:"첫 버전: Route 66 + 대서양 연결 구간. I-80·I-90 루트, 로그인과 클라우드 저장, 실물 인쇄 주문은 다음 단계예요.",
 resetT:"여정을 초기화할까요?",resetP:"찍은 사진과 일기가 모두 지워져요. 되돌릴 수 없어요.",yes:"초기화",cancel:"취소",
 tripT:(dir,len)=>`${dir==='w'?'동→서':'서→동'} ${len}일 대륙횡단`,
@@ -407,7 +442,7 @@ checking:"Checking location…",arrived:"You're here!",arrivedP:(n,d)=>`You're $
 noGps:"Can't get your location",noGpsP:"Check that location access is allowed. The Claude preview blocks location; it works once the app is on GitHub Pages.",useTest:"Turn on test mode",testOn:"Test mode: check-in without GPS",
 saved:"Stamped! Added to your book",dayDone:"All of today's missions done!",
 bkTitle:"My book",pdf:"Save as PDF",order:"Order printed book",printNote:"Printing is blocked in this preview. Once the app is on GitHub Pages, this button saves a PDF.",orderT:"Printed photo book",orderP:"Next step: connect a print API (Lulu, Prodigi…) so you can order the book in the app and get it delivered.",
-coverK:"A CROSS-COUNTRY JOURNEY",coverT:"Atlantic<br>to Pacific",by:"By",empty:"Nothing here yet",endT:"The finish",
+coverK:"A CROSS-COUNTRY JOURNEY",coverT:"Atlantic<br>to Pacific",by:"By",stayH:"Where did you stay?",stayPh:"Name of the lodging (e.g. Wigwam Motel)",stayBk:"Stayed at",cvH:"Customize the cover",cvTitle:"Cover title",cvTitlePh:"Leave blank for 'Atlantic to Pacific'",cvName:"Author",cvPhoto:"Cover photo",cvScene:"Illustration",cvNoPh:"Once you have photos from the trip, you can pick one for the cover here.",cvDone:"Cover updated",empty:"Nothing here yet",endT:"The finish",
 sTitle:"Settings",sTest:"Test mode",sTestP:"Check in without GPS. Only for trying features at home. Test photos carry a TEST mark.",sNew:"Start a new trip",sNewP:"Clear this trip and choose route, direction and course again.",reset:"Reset",sAbout:"First version: Route 66 + Atlantic link. I-80 and I-90 routes, sign-in with cloud save, and printed book orders come next.",
 resetT:"Reset this trip?",resetP:"All photos and notes will be deleted. This can't be undone.",yes:"Reset",cancel:"Cancel",
 tripT:(dir,len)=>`${dir==='w'?'East → West':'West → East'} · ${len} days`,
@@ -704,7 +739,7 @@ function renderDay(){
    <div class="sec"><h3>${t("extraH")}<span class="cnt">${Math.min(5,dayPhotos(d,i).length)}/5</span></h3><p>${t("extraP")}</p>
      <div class="xrow">${extrasOf(i).map(x=>`<div class="xph"><img src="${x.p.img}" alt=""><button data-del="${x.k}" aria-label="${t("remove")}">×</button></div>`).join("")}</div>
      ${dayPhotos(d,i).length>=5?`<small>${t("full")}</small>`:`<div class="acts"><button class="btn" data-x="cam">${ic("i-cam")}${t("shootNow")}</button><button class="btn line" data-x="alb">${t("fromAlbum")}</button></div>`}</div>
-   <div class="sec"><h3>${t("lodgeH")}</h3><p>${t("lodgeP")}</p>${lodge}</div>
+   <div class="sec"><h3>${t("lodgeH")}</h3><p>${t("lodgeP")}</p>${lodge}<p class="stayq"><b>${t("stayH")}</b></p><label class="stayin">${ic("i-bed")}<input id="stay" type="text" maxlength="60" value="${esc(((S.trip.stay||{})[i])||"")}" placeholder="${esc(t("stayPh"))}" aria-label="${esc(t("stayH"))}"></label></div>
    <div class="sec"><h3>${t("diaryH")}</h3><textarea id="diary" maxlength="400" placeholder="${esc(t("diaryPh"))}" aria-label="${esc(t("diaryH"))}">${esc(diary)}</textarea></div>`;
 }
 
@@ -734,7 +769,7 @@ function dayPage(d,i){
   let h=`<article class="page pd" style="--pc:${acc}" data-lay="${Lo.id}">`;
   mains.forEach((p,k)=>{const m=Lo.mains[k],pk=mainsK[k],c=ED.m[pk]||{z:1,cx:.5,cy:p.raw?.5:.9};h+=`<figure class="blk mp${m[4]?" inset":""}" style="${pct(m)}"><img data-k="${esc(pk)}" data-c="${esc(JSON.stringify(c))}" src="${p.raw||p.img}" alt="">${!m[4]&&p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}<span class="zm"><button data-zoom="out" aria-label="zoom out">−</button><button data-zoom="in" aria-label="zoom in">+</button></span></figure>`});
   if(Lo.shade)h+=`<div class="shade"></div>`;
-  const hd=Lo.hd,hdIn=`<div class="no" style="color:${acc}">${String(i+1).padStart(2,"0")}</div><h3>${d.from===d.to?esc(town(d.to)):esc(town(d.from))+" – "+esc(town(d.to))}</h3><div class="meta">${dayDate(i)} &nbsp; ${d.mi} mi &nbsp; ${d.lm.map(id=>esc(L[id].n)).join(", ")}</div>`;
+  const hd=Lo.hd,hdIn=`<div class="no" style="color:${acc}">${String(i+1).padStart(2,"0")}</div><h3>${d.from===d.to?esc(town(d.to)):esc(town(d.from))+" – "+esc(town(d.to))}</h3><div class="meta">${dayDate(i)} &nbsp; ${d.mi} mi &nbsp; ${d.lm.map(id=>esc(L[id].n)).join(", ")}</div>${((tr.stay||{})[i])?`<div class="stay">${ic("i-bed")}<span>${esc(t("stayBk"))} · <b>${esc(tr.stay[i])}</b></span></div>`:""}`;
   const diaHTML=(st,flow)=>dia?`<div class="${flow?"":"blk "}dia ${st}${dia.length>90?" sm":""}" ${flow?"":`style="${pct(Lo.dia)}"`}>${esc(dia)}${st==="q"?`<i>${dayDate(i)}</i>`:""}</div>`:"";
   if(Lo.txt)h+=`<div class="blk txt" style="${pct(Lo.txt)}"><div class="hd">${hdIn}</div>${diaHTML(Lo.dia[3],1)}</div>`;
   else h+=`<div class="blk hd${hd[3]?" on":""}" style="${pct(hd)}">${hdIn}</div>`;
@@ -754,11 +789,38 @@ function dayPage(d,i){
 }
 function renderBook(){
   const D=days(),tr=S.trip,g=progress();
-  let html=`<article class="page cover"><svg id="coverScene" role="img" aria-label="${esc(t("sceneAlt"))}"></svg><div class="ct"><h1>${t("coverT")}</h1><div class="by"><span>${t("by")} <b>${esc(tr.name||"CrossBook")}</b></span><span>${dayDate(0)} – ${dayDate(D.length-1)}</span></div></div></article>`;
+  let html=coverHTML();
   D.forEach((d,i)=>{html+=`<div class="pwrap${editing===i?" editing":""}" id="pw${i}" data-i="${i}">${dayPage(d,i)}<div class="pbar"><button class="relay" data-relay="${i}">${ic("i-shuffle")}${t("relay")}</button><button class="relay" data-edit="${i}">${editing===i?ic("i-check")+t("editDone"):ic("i-move")+t("edit")}</button></div><p class="ehint">${t("editHint")}</p></div>`});
   html+=`<article class="page endp"><div class="big">${g.mi.toLocaleString()} mi</div><div>${g.n}${t("stampsN")}, ${g.st.size}${t("statesN")}, ${D.length} days</div></article>`;
   $("#pages").innerHTML=html;requestAnimationFrame(()=>{fitPages();cropAll()});
-  const svg=$("#coverScene"),cx=tr.dir==="w"?560:4440,im=panoImgs();svg.setAttribute("viewBox",`${cx-560} 140 1120 420`);svg.setAttribute("preserveAspectRatio","xMidYMid slice");svg.innerHTML=`<image href="${im.sky}" width="5000" height="600" preserveAspectRatio="none"/>${sun(cx+300)}<image href="${im.land}" width="5000" height="600" preserveAspectRatio="none"/>`+car(cx,tr.dir==="e",2.2);
+  drawCoverScene();fillCv();
+}
+function coverHTML(){
+  const D=days(),tr=S.trip;
+  const cp=tr.cover&&P[tr.cover],ttl=(tr.title||"").trim(),tH=ttl?esc(ttl).replace(/\n/g,"<br>"):t("coverT"),tl=(ttl||t("coverT").replace(/<br>/g," ")).length;
+  return `<article class="page cover mag"><div class="bg">${cp?`<img src="${cp.raw||cp.img}" alt="">`:`<svg id="coverScene" role="img" aria-label="${esc(t("sceneAlt"))}"></svg>`}</div><div class="mast"><span>CROSSBOOK</span><i>${dayDate(0).slice(0,4)}</i></div><div class="ct"><div><div class="rule"></div><h1 class="${tl>26?"xlong":tl>16?"long":""}">${tH}</h1></div><div class="by"><span>${t("by")} <b>${esc(tr.name||"CrossBook")}</b></span><span>${dayDate(0)} – ${dayDate(D.length-1)}</span></div></div></article>`;
+}
+function drawCoverScene(){
+  const tr=S.trip;
+  const svg=$("#coverScene"),cx=tr.dir==="w"?560:4440,im=panoImgs();
+  if(svg){svg.setAttribute("viewBox",`${cx-250} 20 500 580`);svg.setAttribute("preserveAspectRatio","xMidYMax slice");svg.innerHTML=`<image href="${im.sky}" width="5000" height="600" preserveAspectRatio="none"/>${sun(cx+(tr.dir==="w"?110:-110))}<image href="${im.land}" width="5000" height="600" preserveAspectRatio="none"/>`+car(cx,tr.dir==="e",2.2)}
+}
+function paintCover(){const el=$("#pages .cover");if(!el)return;el.outerHTML=coverHTML();drawCoverScene()}
+function fillCv(){
+  const tr=S.trip;if(!tr)return;
+  $("#cvH").textContent=t("cvH");$("#cvTl").textContent=t("cvTitle");$("#cvNl").textContent=t("cvName");$("#cvPl").textContent=t("cvPhoto");
+  const ti=$("#cvTitle"),ni=$("#cvName");ti.placeholder=t("cvTitlePh");ni.placeholder="CrossBook";
+  if(document.activeElement!==ti)ti.value=tr.title||"";if(document.activeElement!==ni)ni.value=tr.name||"";
+  const ks=Object.keys(P).filter(k=>k.startsWith(tr.id+"|")&&P[k]&&P[k].img).sort((x,y)=>(P[x].t||0)-(P[y].t||0));
+  $("#cvph").innerHTML=`<button type="button" data-cv="" aria-pressed="${!tr.cover||!P[tr.cover]}">${esc(t("cvScene"))}</button>`+ks.map(k=>`<button type="button" data-cv="${esc(k)}" aria-pressed="${tr.cover===k}"><img src="${P[k].img}" alt=""></button>`).join("");
+  $("#cvNo").textContent=ks.length?"":t("cvNo");
+}
+{
+  const tr_=()=>S.trip;let tm;
+  $("#cvedit").addEventListener("input",e=>{const tr=tr_();if(!tr)return;
+    if(e.target.id==="cvTitle")tr.title=e.target.value;else if(e.target.id==="cvName")tr.name=e.target.value.trim();else return;
+    save();clearTimeout(tm);tm=setTimeout(paintCover,200)});
+  $("#cvph").addEventListener("click",e=>{const b=e.target.closest("[data-cv]");if(!b||!tr_())return;tr_().cover=b.dataset.cv||null;save();paintCover();fillCv()});
 }
 function fitPages(root){(root||document).querySelectorAll(".pd").forEach(pg=>{const H=pg.getBoundingClientRect().bottom;
   pg.querySelectorAll(".dia,.txt").forEach(el=>{for(let k=1;k<=3&&el.getBoundingClientRect().bottom>H-6;k++){el.classList.remove("fit"+(k-1));el.classList.add("fit"+k)}})})}
@@ -897,7 +959,7 @@ $("#alb").addEventListener("change",async e=>{const f=e.target.files[0];e.target
   if(dist>ROUTE_R&&!S.test){modal(t("offRoute"),t("offPhotoP")(fmtD(dist-ROUTE_R)),[{label:t("close")}]);return}
   pending={g:extraTarget(i,gps.lat,gps.lng),lat:gps.lat,lng:gps.lng,test:S.test};handlePhoto(f)});
 
-$("#daybody").addEventListener("input",e=>{if(e.target.id==="diary"){S.trip.diary=S.trip.diary||{};S.trip.diary[S.trip.cur]=e.target.value;save()}});
+$("#daybody").addEventListener("input",e=>{if(e.target.id==="stay"){S.trip.stay=S.trip.stay||{};const v=e.target.value.trim();if(v)S.trip.stay[S.trip.cur]=v;else delete S.trip.stay[S.trip.cur];save();return}if(e.target.id==="diary"){S.trip.diary=S.trip.diary||{};S.trip.diary[S.trip.cur]=e.target.value;save()}});
 $("#testSw").addEventListener("click",()=>{S.test=!S.test;save();show()});
 $("#resetBtn").addEventListener("click",()=>modal(t("resetT"),t("resetP"),[{label:t("cancel"),cls:"quiet"},{label:t("yes"),fn:()=>{clearP();S.trip=null;S.tab="trip";save();show(true);scrollTo(0,0)}}]));
 $("#pages").addEventListener("click",e=>{const b=e.target.closest("[data-relay]");if(b)return relayout(+b.dataset.relay);const ed=e.target.closest("[data-edit]");if(ed){const i=+ed.dataset.edit;setEditing(editing===i?null:i)}});
