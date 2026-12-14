@@ -41,6 +41,7 @@ small{font-size:13px;color:var(--mute)}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 4-3.6M13.4 9.6C14.6 8 15.6 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -195,6 +196,18 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .relay{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
 .relay:hover{color:var(--ink);background:var(--surf)}
 .relay svg{width:16px;height:16px}
+.pbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ehint{display:none;margin:0;font-size:13px;color:var(--mute);text-align:center;max-width:34em}
+.pwrap.editing .ehint{display:block}
+.pwrap.editing [data-edit]{background:var(--ink);color:var(--bg)}
+.pwrap.editing .pd{outline:3px solid var(--acc);outline-offset:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pwrap.editing .mp{cursor:grab;outline:1.5px dashed rgba(255,255,255,.8);outline-offset:-6px}
+.pwrap.editing .pol{cursor:grab}
+.pwrap.editing .pol:active,.pwrap.editing .mp:active{cursor:grabbing}
+.pd .mp img{-webkit-user-drag:none}
+.zm{display:none;position:absolute;right:1.6cqw;top:1.6cqw;gap:1cqw;z-index:2}
+.pwrap.editing .zm{display:flex}
+.zm button{width:36px;height:36px;min-height:0;border-radius:50%;background:rgba(15,22,30,.72);color:#fff;font-size:20px;font-weight:700;line-height:1;display:grid;place-items:center}
 .pd{position:relative;container-type:inline-size;display:block}
 .pd .blk{position:absolute;margin:0}
 .pd .dia{z-index:20}
@@ -229,7 +242,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .pd .empty{color:#9aa5ae;font-size:2.4cqw}
 .endp{justify-content:center;align-items:center;gap:12px;text-align:center;padding:8%}
 .endp .big{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(40px,10vw,72px);line-height:1}
-@media print{.relay,header,.bookbar,#home,#trip,#set,.toast,.modal{display:none!important}#book{display:block!important}.pages{padding:0;gap:0}.pwrap{display:block}.page{box-shadow:none;max-width:none;break-after:page;margin:0;aspect-ratio:auto;height:100vh}body{background:#fff}}
+@media print{.relay,.pbar,.ehint,.zm,header,.bookbar,#home,#trip,#set,.toast,.modal{display:none!important}#book{display:block!important}.pages{padding:0;gap:0}.pwrap{display:block}.pwrap.editing .pd{outline:none}.page{box-shadow:none;max-width:none;break-after:page;margin:0;aspect-ratio:auto;height:100vh}body{background:#fff}}
 </style>
 <main id="book" class="hide">
   <section class="wrap bookbar"><h2 id="bkTitle"></h2><button class="btn quiet" id="mixAll"></button><button class="btn" id="pdfBtn"></button><button class="btn quiet" id="orderBtn"></button><p class="pnote" id="printNote"></p></section>
@@ -273,7 +286,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 
 <script>
 {
-const APP_VERSION="0.5.0";
+const APP_VERSION="0.6.0";
 /* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
 // [id, name, state, lat, lng, radius(m), ko, en]
 const LM = [
@@ -416,7 +429,7 @@ Object.assign(TX.ko,{trip:"오늘",book:"책",set:"설정",
  regions:{east:"동부 숲",plains:"대평원",desert:"사막",canyon:"협곡",coast:"해안"},
  genHigh:"다운타운 호텔 (Marriott, Hilton 등)",genMid:"중급 체인 호텔 (Hampton Inn, Holiday Inn Express 등)",genLow:"고속도로 출구 모텔 (Super 8, Motel 6 등)",sceneAlt:"동부 숲에서 태평양 해안까지 이어지는 풍경 위를 달리는 차",
  saved:"책에 추가했어요",dayDone:"오늘의 명소를 모두 찍었어요",bkTitle:"나의 책",coverT:"대서양에서<br>태평양까지",
- relay:"레이아웃 바꾸기",mixAll:"모두 섞기",extraH:"길 위의 사진",extraP:"오늘 지나는 길 근처(40km 안)에서 찍은 사진을 더 넣을 수 있어요. 하루에 5장까지 책에 들어가요.",shootNow:"지금 찍기",fromAlbum:"앨범에서 고르기",remove:"사진 빼기",full:"오늘은 사진 5장이 다 찼어요.",onRoute:"오늘 경로 위에 있어요",onRouteP:n=>`${n} 근처예요. 사진을 찍으세요.`,offRoute:"오늘 경로에서 벗어나 있어요",offRouteP:d=>`오늘 지나는 길에서 ${d} 떨어져 있어요. 길 위의 사진은 경로 40km 안에서만 넣을 수 있어요.`,noExif:"사진에 위치 정보가 없어요",noExifP:"이 사진에는 찍은 장소가 기록되어 있지 않아요. 아이폰에서 사진을 고를 때 화면 위쪽 옵션에서 위치를 켜고 다시 골라 주세요. 또는 지금 찍기를 쓰세요.",offPhotoP:d=>`이 사진은 오늘 지나는 길에서 ${d} 떨어진 곳에서 찍었어요. 경로 40km 안에서 찍은 사진만 넣을 수 있어요.`,near:n=>`${n} 근처, 길 위에서`,sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
+ relay:"레이아웃 바꾸기",edit:"사진 편집",editDone:"편집 완료",editHint:"큰 사진은 끌어서 위치를 옮기고, 두 손가락으로 벌리거나 −/+로 확대·축소해요. 폴라로이드는 끌어서 원하는 곳에 놓으세요.",mixAll:"모두 섞기",extraH:"길 위의 사진",extraP:"오늘 지나는 길 근처(40km 안)에서 찍은 사진을 더 넣을 수 있어요. 하루에 5장까지 책에 들어가요.",shootNow:"지금 찍기",fromAlbum:"앨범에서 고르기",remove:"사진 빼기",full:"오늘은 사진 5장이 다 찼어요.",onRoute:"오늘 경로 위에 있어요",onRouteP:n=>`${n} 근처예요. 사진을 찍으세요.`,offRoute:"오늘 경로에서 벗어나 있어요",offRouteP:d=>`오늘 지나는 길에서 ${d} 떨어져 있어요. 길 위의 사진은 경로 40km 안에서만 넣을 수 있어요.`,noExif:"사진에 위치 정보가 없어요",noExifP:"이 사진에는 찍은 장소가 기록되어 있지 않아요. 아이폰에서 사진을 고를 때 화면 위쪽 옵션에서 위치를 켜고 다시 골라 주세요. 또는 지금 찍기를 쓰세요.",offPhotoP:d=>`이 사진은 오늘 지나는 길에서 ${d} 떨어진 곳에서 찍었어요. 경로 40km 안에서 찍은 사진만 넣을 수 있어요.`,near:n=>`${n} 근처, 길 위에서`,sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
 Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  hTitleW:(n)=>`New Jersey<br>to Santa Monica<span class="w">${n} days, 3,345 mi</span>`,hTitleE:(n)=>`Los Angeles<br>to Lady Liberty<span class="w">${n} days, 3,345 mi</span>`,
  hSub:"Take a photo at each of 44 landmarks. The camera opens only when you arrive, and the days you drive become a book.",
@@ -430,7 +443,7 @@ Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  regions:{east:"Eastern hills",plains:"Plains",desert:"Desert",canyon:"Canyons",coast:"Coast"},
  genHigh:"Downtown hotel (Marriott, Hilton…)",genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Highway-exit motel (Super 8, Motel 6…)",sceneAlt:"A car crossing a landscape from eastern forests to the Pacific coast",
  saved:"Added to your book",dayDone:"All of today's landmarks done",bkTitle:"My book",coverT:"Atlantic<br>to Pacific",
- relay:"Shuffle layout",mixAll:"Shuffle all",extraH:"Photos along the way",extraP:"Add photos taken near today's route (within 25 mi). Up to 5 photos a day go in the book.",shootNow:"Take photo",fromAlbum:"Choose from album",remove:"Remove photo",full:"Today already has 5 photos.",onRoute:"You're on today's route",onRouteP:n=>`You're near ${n}. Take your photo.`,offRoute:"You're off today's route",offRouteP:d=>`You're ${d} from today's route. Photos along the way must be within 25 mi of it.`,noExif:"This photo has no location",noExifP:"The photo doesn't record where it was taken. On iPhone, tap Options at the top of the photo picker, turn on Location, and choose it again. Or use Take photo.",offPhotoP:d=>`This photo was taken ${d} from today's route. Only photos taken within 25 mi of it can be added.`,near:n=>`Near ${n}, on the road`,sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
+ relay:"Shuffle layout",edit:"Edit photos",editDone:"Done",editHint:"Drag a main photo to reposition it; pinch or use −/+ to zoom. Drag polaroids anywhere on the page.",mixAll:"Shuffle all",extraH:"Photos along the way",extraP:"Add photos taken near today's route (within 25 mi). Up to 5 photos a day go in the book.",shootNow:"Take photo",fromAlbum:"Choose from album",remove:"Remove photo",full:"Today already has 5 photos.",onRoute:"You're on today's route",onRouteP:n=>`You're near ${n}. Take your photo.`,offRoute:"You're off today's route",offRouteP:d=>`You're ${d} from today's route. Photos along the way must be within 25 mi of it.`,noExif:"This photo has no location",noExifP:"The photo doesn't record where it was taken. On iPhone, tap Options at the top of the photo picker, turn on Location, and choose it again. Or use Take photo.",offPhotoP:d=>`This photo was taken ${d} from today's route. Only photos taken within 25 mi of it can be added.`,near:n=>`Near ${n}, on the road`,sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -711,15 +724,15 @@ const LAYOUTS={
 function srand(seed){let s=seed>>>0||1;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))}
 function dayPage(d,i){
   const tr=S.trip,acc=PAL[d.reg].acc,dia=((tr.diary||{})[i]||"").trim();
-  const all=[...d.lm.map(id=>P[key(id)]),P[key("alt"+i)]].filter(Boolean),ex=extrasOf(i).map(x=>x.p);
-  const mains=all.slice(0,2),pols=[...all.slice(2),...ex].slice(0,5-mains.length);
+  const allK=[...d.lm.map(id=>key(id)),key("alt"+i)].filter(k=>P[k]),exK=extrasOf(i).map(x=>x.k);
+  const mainsK=allK.slice(0,2),polsK=[...allK.slice(2),...exK].slice(0,5-mainsK.length),mains=mainsK.map(k=>P[k]),pols=polsK.map(k=>P[k]),ED=(tr.edit||{})[i]||{m:{},p:{}};
   const kind=mains.length?mains.length:(pols.length?0:"none"),opts=LAYOUTS[kind];
   const seed=((tr.lay||{})[i])??(i*977+13),r=srand(seed+1);let Lo=opts[seed%opts.length];
   if(Lo.id==="inset"&&dia.length>45)Lo=opts.find(o=>o.id==="stack")||Lo;
   const pct=(a)=>`left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;${a[3]!=null?`height:${a[3]}%;`:""}`;
   const imgOf=p=>p.raw?`<img src="${p.raw}" alt="">`:`<img class="old" src="${p.img}" alt="">`;
   let h=`<article class="page pd" style="--pc:${acc}" data-lay="${Lo.id}">`;
-  mains.forEach((p,k)=>{const m=Lo.mains[k];h+=`<figure class="blk mp${m[4]?" inset":""}" style="${pct(m)}">${imgOf(p)}${!m[4]&&p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}</figure>`});
+  mains.forEach((p,k)=>{const m=Lo.mains[k],pk=mainsK[k],c=ED.m[pk]||{z:1,cx:.5,cy:p.raw?.5:.9};h+=`<figure class="blk mp${m[4]?" inset":""}" style="${pct(m)}"><img data-k="${esc(pk)}" data-c="${esc(JSON.stringify(c))}" src="${p.raw||p.img}" alt="">${!m[4]&&p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}<span class="zm"><button data-zoom="out" aria-label="zoom out">−</button><button data-zoom="in" aria-label="zoom in">+</button></span></figure>`});
   if(Lo.shade)h+=`<div class="shade"></div>`;
   const hd=Lo.hd,hdIn=`<div class="no" style="color:${acc}">${String(i+1).padStart(2,"0")}</div><h3>${d.from===d.to?esc(town(d.to)):esc(town(d.from))+" – "+esc(town(d.to))}</h3><div class="meta">${dayDate(i)} &nbsp; ${d.mi} mi &nbsp; ${d.lm.map(id=>esc(L[id].n)).join(", ")}</div>`;
   const diaHTML=(st,flow)=>dia?`<div class="${flow?"":"blk "}dia ${st}${dia.length>90?" sm":""}" ${flow?"":`style="${pct(Lo.dia)}"`}>${esc(dia)}${st==="q"?`<i>${dayDate(i)}</i>`:""}</div>`:"";
@@ -733,8 +746,8 @@ function dayPage(d,i){
     let x=zx0+spanX*(cnt>1?(col+.5+(rows>1&&row%2?.35:-.1))/cnt:.25+r()*.5)+(r()*6-3),y=zy0+(rows>1?spanY*row:spanY*(.2+r()*.8))+(r()*6-3);
     if(rows===1&&cnt>1&&col%2)y=zy0+spanY*(r()*.45);
     x=Math.max(zx0-2,Math.min(zx1-pw+2,x));y=Math.max(zy0-2,Math.min(zy1-ph+1,y));
-    const rot=(r()*18-9).toFixed(1);
-    h+=`<div class="pol" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${pw.toFixed(1)}%;transform:rotate(${rot}deg);z-index:${3+order[k]}">${imgOf(p)}<span>${esc((p.cap||"").split(",")[0])}</span></div>`});
+    const rot=(r()*18-9).toFixed(1),mv=ED.p[polsK[k]];if(mv){x=mv.x;y=mv.y}
+    h+=`<div class="pol" data-k="${esc(polsK[k])}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${pw.toFixed(1)}%;transform:rotate(${rot}deg);z-index:${3+order[k]}">${imgOf(p)}<span>${esc((p.cap||"").split(",")[0])}</span></div>`});
   if(dia&&!Lo.txt)h+=diaHTML(Lo.dia[3],0);
   else if(!dia&&kind==="none")h+=`<div class="blk empty" style="${pct(Lo.dia)}">${t("empty")}</div>`;
   return h+`</article>`;
@@ -742,15 +755,55 @@ function dayPage(d,i){
 function renderBook(){
   const D=days(),tr=S.trip,g=progress();
   let html=`<article class="page cover"><svg id="coverScene" role="img" aria-label="${esc(t("sceneAlt"))}"></svg><div class="ct"><h1>${t("coverT")}</h1><div class="by"><span>${t("by")} <b>${esc(tr.name||"CrossBook")}</b></span><span>${dayDate(0)} – ${dayDate(D.length-1)}</span></div></div></article>`;
-  D.forEach((d,i)=>{html+=`<div class="pwrap" id="pw${i}">${dayPage(d,i)}<button class="relay" data-relay="${i}">${ic("i-shuffle")}${t("relay")}</button></div>`});
+  D.forEach((d,i)=>{html+=`<div class="pwrap${editing===i?" editing":""}" id="pw${i}" data-i="${i}">${dayPage(d,i)}<div class="pbar"><button class="relay" data-relay="${i}">${ic("i-shuffle")}${t("relay")}</button><button class="relay" data-edit="${i}">${editing===i?ic("i-check")+t("editDone"):ic("i-move")+t("edit")}</button></div><p class="ehint">${t("editHint")}</p></div>`});
   html+=`<article class="page endp"><div class="big">${g.mi.toLocaleString()} mi</div><div>${g.n}${t("stampsN")}, ${g.st.size}${t("statesN")}, ${D.length} days</div></article>`;
-  $("#pages").innerHTML=html;requestAnimationFrame(()=>fitPages());
+  $("#pages").innerHTML=html;requestAnimationFrame(()=>{fitPages();cropAll()});
   const svg=$("#coverScene"),cx=tr.dir==="w"?560:4440,im=panoImgs();svg.setAttribute("viewBox",`${cx-560} 140 1120 420`);svg.setAttribute("preserveAspectRatio","xMidYMid slice");svg.innerHTML=`<image href="${im.sky}" width="5000" height="600" preserveAspectRatio="none"/>${sun(cx+300)}<image href="${im.land}" width="5000" height="600" preserveAspectRatio="none"/>`+car(cx,tr.dir==="e",2.2);
 }
 function fitPages(root){(root||document).querySelectorAll(".pd").forEach(pg=>{const H=pg.getBoundingClientRect().bottom;
   pg.querySelectorAll(".dia,.txt").forEach(el=>{for(let k=1;k<=3&&el.getBoundingClientRect().bottom>H-6;k++){el.classList.remove("fit"+(k-1));el.classList.add("fit"+k)}})})}
-function relayout(i){const tr=S.trip;tr.lay=tr.lay||{};const cur=tr.lay[i]??(i*977+13);let n;do{n=Math.floor(Math.random()*1e6)}while(n%3===cur%3&&Math.random()<.7);tr.lay[i]=n;save();
-  const w=$("#pw"+i);if(w){w.querySelector(".pd").outerHTML=dayPage(days()[i],i);fitPages(w)}}
+function relayout(i){const tr=S.trip;tr.lay=tr.lay||{};const cur=tr.lay[i]??(i*977+13);let n;do{n=Math.floor(Math.random()*1e6)}while(n%3===cur%3&&Math.random()<.7);tr.lay[i]=n;if(tr.edit&&tr.edit[i])tr.edit[i].p={};save();
+  const w=$("#pw"+i);if(w){w.querySelector(".pd").outerHTML=dayPage(days()[i],i);fitPages(w);cropAll(w)}}
+
+/* ---------- book editing: pan/zoom main photos, drag polaroids ---------- */
+let editing=null;
+const edOf=i=>{const tr=S.trip;tr.edit=tr.edit||{};return tr.edit[i]=tr.edit[i]||{m:{},p:{}}};
+function applyCrop(img){const fig=img.parentElement,r=fig.getBoundingClientRect();if(!r.width||!r.height||!img.naturalWidth)return;
+  let st;try{st=JSON.parse(img.dataset.c)}catch(e){st={z:1,cx:.5,cy:.5}}
+  const ir=img.naturalHeight/img.naturalWidth,fa=r.height/r.width;let bw,bh;if(ir>fa){bw=100;bh=100*ir/fa}else{bh=100;bw=100*fa/ir}
+  const W=bw*st.z,H=bh*st.z;let Lf=50-st.cx*W,T=50-st.cy*H;Lf=Math.min(0,Math.max(100-W,Lf));T=Math.min(0,Math.max(100-H,T));
+  Object.assign(img.style,{position:"absolute",width:W+"%",height:H+"%",left:Lf+"%",top:T+"%",objectFit:"fill",maxWidth:"none"});
+  st.cx=(50-Lf)/W;st.cy=(50-T)/H;img.dataset.c=JSON.stringify(st);return st}
+function cropAll(root){(root||document).querySelectorAll(".pd .mp img").forEach(img=>{if(img.complete&&img.naturalWidth)applyCrop(img);else img.addEventListener("load",()=>applyCrop(img),{once:true})})}
+function setEditing(i){editing=i;document.querySelectorAll(".pwrap").forEach(w=>{const on=+w.dataset.i===i;w.classList.toggle("editing",on);const b=w.querySelector("[data-edit]");if(b)b.innerHTML=on?ic("i-check")+esc(t("editDone")):ic("i-move")+esc(t("edit"))})}
+{
+  const ptrs=new Map();let drag=null;
+  const pagesEl=$("#pages");
+  const zoomImg=(img,f,i)=>{const st=JSON.parse(img.dataset.c);st.z=Math.max(1,Math.min(4,st.z*f));img.dataset.c=JSON.stringify(st);const s=applyCrop(img);if(s)edOf(i).m[img.dataset.k]=s};
+  pagesEl.addEventListener("pointerdown",e=>{
+    const w=e.target.closest(".pwrap.editing");if(!w)return;const i=+w.dataset.i,pg=w.querySelector(".pd");
+    const zb=e.target.closest("[data-zoom]");if(zb){e.preventDefault();zoomImg(zb.closest(".mp").querySelector("img"),zb.dataset.zoom==="in"?1.2:1/1.2,i);save();return}
+    const pol=e.target.closest(".pol"),fig=e.target.closest(".mp");if(!pol&&!fig)return;
+    e.preventDefault();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{e.target.setPointerCapture(e.pointerId)}catch(_){}
+    if(pol){const R=pg.getBoundingClientRect();pol.style.zIndex=30+Date.now()%1000/1000|0;pol.style.zIndex=String(40);
+      drag={type:"pol",el:pol,i,R,l:parseFloat(pol.style.left),t:parseFloat(pol.style.top),x:e.clientX,y:e.clientY}}
+    else{const img=fig.querySelector("img");const st=JSON.parse(img.dataset.c||'{"z":1,"cx":.5,"cy":.5}');
+      if(ptrs.size===2&&drag&&drag.img===img){const [a,b]=[...ptrs.values()];drag.pinch=Math.hypot(a.x-b.x,a.y-b.y);drag.z0=st.z}
+      else drag={type:"mp",img,i,st0:{...st},x:e.clientX,y:e.clientY,ir:img.getBoundingClientRect()}}
+  });
+  pagesEl.addEventListener("pointermove",e=>{if(!drag||!ptrs.has(e.pointerId))return;e.preventDefault();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(drag.type==="pol"){const dx=(e.clientX-drag.x)/drag.R.width*100,dy=(e.clientY-drag.y)/drag.R.height*100;
+      drag.el.style.left=Math.max(-10,Math.min(90,drag.l+dx)).toFixed(1)+"%";drag.el.style.top=Math.max(-5,Math.min(92,drag.t+dy)).toFixed(1)+"%";return}
+    const img=drag.img;
+    if(ptrs.size>=2&&drag.pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),st=JSON.parse(img.dataset.c);st.z=Math.max(1,Math.min(4,drag.z0*d/drag.pinch));img.dataset.c=JSON.stringify(st);applyCrop(img);return}
+    const st={...drag.st0};st.cx=drag.st0.cx-(e.clientX-drag.x)/drag.ir.width;st.cy=drag.st0.cy-(e.clientY-drag.y)/drag.ir.height;img.dataset.c=JSON.stringify(st);applyCrop(img)});
+  const end=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(!drag)return;
+    if(drag.type==="pol"){edOf(drag.i).p[drag.el.dataset.k]={x:parseFloat(drag.el.style.left),y:parseFloat(drag.el.style.top)};drag=null;save();return}
+    if(ptrs.size===0){edOf(drag.i).m[drag.img.dataset.k]=JSON.parse(drag.img.dataset.c);drag=null;save()}
+    else if(ptrs.size===1){const p=[...ptrs.values()][0],st=JSON.parse(drag.img.dataset.c);drag={type:"mp",img:drag.img,i:drag.i,st0:st,x:p.x,y:p.y,ir:drag.img.getBoundingClientRect()}}};
+  pagesEl.addEventListener("pointerup",end);pagesEl.addEventListener("pointercancel",end);
+  pagesEl.addEventListener("wheel",e=>{const w=e.target.closest(".pwrap.editing"),fig=e.target.closest(".mp");if(!w||!fig)return;e.preventDefault();zoomImg(fig.querySelector("img"),e.deltaY<0?1.08:1/1.08,+w.dataset.i);clearTimeout(pagesEl._wt);pagesEl._wt=setTimeout(save,300)},{passive:false});
+}
 
 /* ---------- shell ---------- */
 function applyText(){
@@ -847,13 +900,13 @@ $("#alb").addEventListener("change",async e=>{const f=e.target.files[0];e.target
 $("#daybody").addEventListener("input",e=>{if(e.target.id==="diary"){S.trip.diary=S.trip.diary||{};S.trip.diary[S.trip.cur]=e.target.value;save()}});
 $("#testSw").addEventListener("click",()=>{S.test=!S.test;save();show()});
 $("#resetBtn").addEventListener("click",()=>modal(t("resetT"),t("resetP"),[{label:t("cancel"),cls:"quiet"},{label:t("yes"),fn:()=>{clearP();S.trip=null;S.tab="trip";save();show(true);scrollTo(0,0)}}]));
-$("#pages").addEventListener("click",e=>{const b=e.target.closest("[data-relay]");if(b)relayout(+b.dataset.relay)});
+$("#pages").addEventListener("click",e=>{const b=e.target.closest("[data-relay]");if(b)return relayout(+b.dataset.relay);const ed=e.target.closest("[data-edit]");if(ed){const i=+ed.dataset.edit;setEditing(editing===i?null:i)}});
 $("#mixAll").addEventListener("click",()=>{days().forEach((d,i)=>relayout(i))});
 $("#pdfBtn").addEventListener("click",()=>{try{window.print()}catch(e){toast(t("printNote"))}});
 $("#orderBtn").addEventListener("click",()=>modal(t("orderT"),t("orderP"),[{label:t("close"),cls:"quiet"}]));
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.trip)playHome();else if(S.tab==="trip")renderTrip()},150)});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{cropAll();if(!S.trip)playHome();else if(S.tab==="trip")renderTrip()},150)});
 $("#fDate").value=todayStr();
 $("#verTag").textContent="v"+APP_VERSION;$("#verSet").textContent="CrossBook v"+APP_VERSION;
 /* auto update: network-first service worker + version check */
