@@ -157,6 +157,14 @@ details.alt .m{border-bottom:0;padding-top:6px}
 textarea{width:100%;min-height:110px;background:var(--surf);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:14px;font-size:16px;line-height:1.6;resize:vertical;margin-top:4px}
 textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .tripend{height:80px}
+.xrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.xrow:empty{display:none}
+.xph{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden}
+.xph img{width:100%;height:100%;object-fit:cover}
+.xph button{position:absolute;top:4px;right:4px;width:26px;height:26px;min-height:0;border-radius:50%;background:rgba(15,22,30,.7);color:#fff;font-size:16px;line-height:1;display:grid;place-items:center}
+.cnt{font-family:var(--wide);font-stretch:112%;font-weight:800;color:var(--accInk);margin-left:8px;font-size:16px}
+.sec .acts{margin-top:12px}
+.btn.line{background:transparent;color:var(--accInk);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 45%,transparent)}
 </style>
 <main id="trip" class="hide">
   <div class="scene-wrap"><svg class="scene" id="tripScene" role="img" aria-label=""></svg></div>
@@ -186,10 +194,16 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .pd .no{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(40px,9vw,70px);line-height:.95}
 .pd h3{font-family:"Noto Serif KR",serif;font-size:clamp(18px,3.6vw,26px);font-weight:900;margin:8px 0 2px}
 .pd .meta{font-size:12px;color:#5a6874;border-bottom:1.5px solid #1b2430;padding-bottom:8px;margin-bottom:10px}
-.pg{flex:1;display:grid;gap:6px;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);min-height:0}
+.pg{flex:1;display:grid;gap:6px;min-height:0}
+.pg figure{margin:0;position:relative;min-height:0;overflow:hidden}
 .pg img{width:100%;height:100%;object-fit:cover;display:block}
-.pg img:first-child{grid-column:1/-1}
-.pg.one img{grid-row:1/-1}
+.pg img.old{object-position:center bottom}
+.pg figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font-size:9px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.pg.n1{grid-template:minmax(0,1fr)/1fr}
+.pg.n2{grid-template:minmax(0,1fr) minmax(0,1fr)/1fr}
+.pg.n3{grid-template:minmax(0,1.35fr) minmax(0,1fr)/1fr 1fr}.pg.n3 figure:first-child{grid-column:1/-1}
+.pg.n4{grid-template:minmax(0,1fr) minmax(0,1fr)/1fr 1fr}
+.pg.n5{grid-template:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)/1fr 1fr}.pg.n5 figure:first-child{grid-column:1/-1}
 .pg .empty{grid-column:1/-1;display:grid;place-items:center;background:#f2f5f7;color:#8a96a0;font-size:14px;text-align:center;padding:10px}
 .pd .diary{font-family:"Noto Serif KR",serif;font-size:14px;margin-top:10px;line-height:1.6;color:#33404c}
 .endp{justify-content:center;align-items:center;gap:12px;text-align:center;padding:8%}
@@ -234,10 +248,11 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 <div class="modal hide" id="modal"><div class="box" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div class="toast hide" id="toast" role="status"></div>
 <input type="file" id="cam" accept="image/*" capture="environment" class="hide">
+<input type="file" id="alb" accept="image/*" class="hide">
 
 <script>
 {
-const APP_VERSION="0.3.1";
+const APP_VERSION="0.4.0";
 /* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
 // [id, name, state, lat, lng, radius(m), ko, en]
 const LM = [
@@ -380,7 +395,7 @@ Object.assign(TX.ko,{trip:"오늘",book:"책",set:"설정",
  regions:{east:"동부 숲",plains:"대평원",desert:"사막",canyon:"협곡",coast:"해안"},
  genHigh:"다운타운 호텔 (Marriott, Hilton 등)",genMid:"중급 체인 호텔 (Hampton Inn, Holiday Inn Express 등)",genLow:"고속도로 출구 모텔 (Super 8, Motel 6 등)",sceneAlt:"동부 숲에서 태평양 해안까지 이어지는 풍경 위를 달리는 차",
  saved:"책에 추가했어요",dayDone:"오늘의 명소를 모두 찍었어요",bkTitle:"나의 책",coverT:"대서양에서<br>태평양까지",
- sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
+ extraH:"길 위의 사진",extraP:"오늘 지나는 길 근처(40km 안)에서 찍은 사진을 더 넣을 수 있어요. 하루에 5장까지 책에 들어가요.",shootNow:"지금 찍기",fromAlbum:"앨범에서 고르기",remove:"사진 빼기",full:"오늘은 사진 5장이 다 찼어요.",onRoute:"오늘 경로 위에 있어요",onRouteP:n=>`${n} 근처예요. 사진을 찍으세요.`,offRoute:"오늘 경로에서 벗어나 있어요",offRouteP:d=>`오늘 지나는 길에서 ${d} 떨어져 있어요. 길 위의 사진은 경로 40km 안에서만 넣을 수 있어요.`,noExif:"사진에 위치 정보가 없어요",noExifP:"이 사진에는 찍은 장소가 기록되어 있지 않아요. 아이폰에서 사진을 고를 때 화면 위쪽 옵션에서 위치를 켜고 다시 골라 주세요. 또는 지금 찍기를 쓰세요.",offPhotoP:d=>`이 사진은 오늘 지나는 길에서 ${d} 떨어진 곳에서 찍었어요. 경로 40km 안에서 찍은 사진만 넣을 수 있어요.`,near:n=>`${n} 근처, 길 위에서`,sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
 Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  hTitleW:(n)=>`New Jersey<br>to Santa Monica<span class="w">${n} days, 3,345 mi</span>`,hTitleE:(n)=>`Los Angeles<br>to Lady Liberty<span class="w">${n} days, 3,345 mi</span>`,
  hSub:"Take a photo at each of 44 landmarks. The camera opens only when you arrive, and the days you drive become a book.",
@@ -394,7 +409,7 @@ Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  regions:{east:"Eastern hills",plains:"Plains",desert:"Desert",canyon:"Canyons",coast:"Coast"},
  genHigh:"Downtown hotel (Marriott, Hilton…)",genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Highway-exit motel (Super 8, Motel 6…)",sceneAlt:"A car crossing a landscape from eastern forests to the Pacific coast",
  saved:"Added to your book",dayDone:"All of today's landmarks done",bkTitle:"My book",coverT:"Atlantic<br>to Pacific",
- sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
+ extraH:"Photos along the way",extraP:"Add photos taken near today's route (within 25 mi). Up to 5 photos a day go in the book.",shootNow:"Take photo",fromAlbum:"Choose from album",remove:"Remove photo",full:"Today already has 5 photos.",onRoute:"You're on today's route",onRouteP:n=>`You're near ${n}. Take your photo.`,offRoute:"You're off today's route",offRouteP:d=>`You're ${d} from today's route. Photos along the way must be within 25 mi of it.`,noExif:"This photo has no location",noExifP:"The photo doesn't record where it was taken. On iPhone, tap Options at the top of the photo picker, turn on Location, and choose it again. Or use Take photo.",offPhotoP:d=>`This photo was taken ${d} from today's route. Only photos taken within 25 mi of it can be added.`,near:n=>`Near ${n}, on the road`,sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -439,6 +454,21 @@ const days=()=>plan(S.trip.dir,S.trip.len);
 const key=id=>S.trip.id+"|"+id;
 const has=id=>!!P[key(id)];
 const dayDone=(d,i)=>d.lm.every(has)||has("alt"+i);
+const extrasOf=i=>Object.keys(P).filter(k=>k.startsWith(S.trip.id+"|x"+i+"_")).sort().map(k=>({k,p:P[k]}));
+const dayPhotos=(d,i)=>[...d.lm.map(id=>P[key(id)]),P[key("alt"+i)],...extrasOf(i).map(x=>x.p)].filter(Boolean);
+function delP(k){delete P[k];try{db&&db.transaction("p","readwrite").objectStore("p").delete(k)}catch(e){}}
+function corridor(i){const d=days()[i];return [{n:town(d.from),lat:TW[d.from][2],lng:TW[d.from][3]},...d.lm.map(id=>({n:L[id].n,lat:L[id].lat,lng:L[id].lng})),{n:town(d.to),lat:TW[d.to][2],lng:TW[d.to][3]}]}
+function routeDist(i,lat,lng){const pts=corridor(i),k=Math.cos(lat*Math.PI/180)*111320,m=110540;let best=Infinity,near=pts[0].n,nd=Infinity;
+  const P2=p=>[(p.lng-lng)*k,(p.lat-lat)*m];
+  for(let j=0;j<pts.length;j++){const a=P2(pts[j]),da=Math.hypot(a[0],a[1]);if(da<nd){nd=da;near=pts[j].n}if(j===pts.length-1)break;const b=P2(pts[j+1]),vx=b[0]-a[0],vy=b[1]-a[1],L2=vx*vx+vy*vy||1;let t=-(a[0]*vx+a[1]*vy)/L2;t=Math.max(0,Math.min(1,t));best=Math.min(best,Math.hypot(a[0]+t*vx,a[1]+t*vy))}
+  return {dist:best,near}}
+const ROUTE_R=40000;
+async function exifGPS(file){try{const buf=await file.slice(0,262144).arrayBuffer(),v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return null;let o=2;
+  while(o<v.byteLength-4){const mk=v.getUint16(o),len=v.getUint16(o+2);if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,u16=p=>v.getUint16(p,le),u32=p=>v.getUint32(p,le);
+      const ifd0=t+u32(t+4);let gp=0;for(let n=u16(ifd0),e=0;e<n;e++){const en=ifd0+2+e*12;if(u16(en)===0x8825)gp=t+u32(en+8)}if(!gp)return null;
+      const tags={};for(let n=u16(gp),e=0;e<n;e++){const en=gp+2+e*12,tag=u16(en),off=t+u32(en+8);if(tag===1||tag===3)tags[tag]=String.fromCharCode(v.getUint8(en+8));if(tag===2||tag===4){const r=q=>u32(off+q*8)/(u32(off+q*8+4)||1);tags[tag]=r(0)+r(1)/60+r(2)/3600}}
+      if(tags[2]==null||tags[4]==null)return null;return {lat:tags[2]*(tags[1]==="S"?-1:1),lng:tags[4]*(tags[3]==="W"?-1:1)}}
+    if((mk&0xFF00)!==0xFF00)break;o+=2+len}return null}catch(e){return null}}
 function dayDate(i){const [y,m,d]=S.trip.date.split("-").map(Number);return new Date(y,m-1,d+i).toLocaleDateString(S.lang==="ko"?"ko-KR":"en-US",{month:"short",day:"numeric",weekday:"short"})}
 function hav(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const fmtD=m=>m<1609?`${Math.round(m*3.281).toLocaleString()} ft`:`${(m/1609.34).toFixed(m<16093?1:0)} mi`;
@@ -637,6 +667,9 @@ function renderDay(){
   const lodge=lg.slice(0,3).map(([n,tier,gen])=>{const q=gen?`hotels near ${to[0]}, ${to[1]}`:`${n}, ${to[0]}, ${to[1]}`;return `<a class="lg" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span class="tier" aria-label="${tier}">${tier}<i>${"$$$".slice(tier.length)}</i></span><div><b>${esc(n)}</b><small>${esc(to[0])}, ${to[1]}</small></div>${ic("i-pin")}</a>`}).join("");
   const diary=(S.trip.diary||{})[i]||"";
   $("#daybody").innerHTML=`<div class="sec"><h3>${t("missionsH")}</h3><p>${t("missionsP")}</p>${ms}${alt}</div>
+   <div class="sec"><h3>${t("extraH")}<span class="cnt">${Math.min(5,dayPhotos(d,i).length)}/5</span></h3><p>${t("extraP")}</p>
+     <div class="xrow">${extrasOf(i).map(x=>`<div class="xph"><img src="${x.p.img}" alt=""><button data-del="${x.k}" aria-label="${t("remove")}">×</button></div>`).join("")}</div>
+     ${dayPhotos(d,i).length>=5?`<small>${t("full")}</small>`:`<div class="acts"><button class="btn" data-x="cam">${ic("i-cam")}${t("shootNow")}</button><button class="btn line" data-x="alb">${t("fromAlbum")}</button></div>`}</div>
    <div class="sec"><h3>${t("lodgeH")}</h3><p>${t("lodgeP")}</p>${lodge}</div>
    <div class="sec"><h3>${t("diaryH")}</h3><textarea id="diary" maxlength="400" placeholder="${esc(t("diaryPh"))}" aria-label="${esc(t("diaryH"))}">${esc(diary)}</textarea></div>`;
 }
@@ -645,8 +678,8 @@ function renderDay(){
 function renderBook(){
   const D=days(),tr=S.trip,g=progress();
   let html=`<article class="page cover"><svg id="coverScene" role="img" aria-label="${esc(t("sceneAlt"))}"></svg><div class="ct"><h1>${t("coverT")}</h1><div class="by"><span>${t("by")} <b>${esc(tr.name||"CrossBook")}</b></span><span>${dayDate(0)} – ${dayDate(D.length-1)}</span></div></div></article>`;
-  D.forEach((d,i)=>{const ph=[...d.lm,"alt"+i].map(id=>P[key(id)]).filter(Boolean).slice(0,5),dia=(tr.diary||{})[i];
-    html+=`<article class="page pd"><div class="no" style="color:${PAL[d.reg].acc}">${String(i+1).padStart(2,"0")}</div><h3>${d.from===d.to?esc(town(d.to)):esc(town(d.from))+" – "+esc(town(d.to))}</h3><div class="meta">${dayDate(i)}, ${d.mi} mi. ${d.lm.map(id=>esc(L[id].n)).join(", ")}</div><div class="pg ${ph.length===1?'one':''}">${ph.length?ph.map(p=>`<img src="${p.img}" alt="">`).join(""):`<div class="empty">${t("empty")}</div>`}</div>${dia?`<div class="diary">“${esc(dia)}”</div>`:""}</article>`});
+  D.forEach((d,i)=>{const ph=dayPhotos(d,i).slice(0,5),dia=(tr.diary||{})[i];
+    html+=`<article class="page pd"><div class="no" style="color:${PAL[d.reg].acc}">${String(i+1).padStart(2,"0")}</div><h3>${d.from===d.to?esc(town(d.to)):esc(town(d.from))+" – "+esc(town(d.to))}</h3><div class="meta">${dayDate(i)}, ${d.mi} mi. ${d.lm.map(id=>esc(L[id].n)).join(", ")}</div><div class="pg n${Math.max(1,ph.length)}">${ph.length?ph.map(p=>`<figure>${p.raw?`<img src="${p.raw}" alt="">`:`<img class="old" src="${p.img}" alt="">`}${p.cap?`<figcaption>${esc(p.cap)}<br>${esc(p.when||"")}</figcaption>`:""}</figure>`).join(""):`<div class="empty">${t("empty")}</div>`}</div>${dia?`<div class="diary">“${esc(dia)}”</div>`:""}</article>`});
   html+=`<article class="page endp"><div class="big">${g.mi.toLocaleString()} mi</div><div>${g.n}${t("stampsN")}, ${g.st.size}${t("statesN")}, ${D.length} days</div></article>`;
   $("#pages").innerHTML=html;
   const svg=$("#coverScene"),cx=tr.dir==="w"?560:4440,im=panoImgs();svg.setAttribute("viewBox",`${cx-560} 140 1120 420`);svg.setAttribute("preserveAspectRatio","xMidYMid slice");svg.innerHTML=`<image href="${im.sky}" width="5000" height="600" preserveAspectRatio="none"/>${sun(cx+300)}<image href="${im.land}" width="5000" height="600" preserveAspectRatio="none"/>`+car(cx,tr.dir==="e",2.2);
@@ -704,15 +737,17 @@ function stampImg(file,info){return new Promise((res,rej)=>{
     x.fillStyle="#5a6874";x.font=`500 ${Math.round(fs*.74)}px "Pretendard Variable",Archivo,sans-serif`;x.fillText(info.l2,band*.3,h+band*.78,w-band*2.2);
     x.fillStyle=info.acc;x.font=`800 ${Math.round(fs*1.15)}px Archivo,sans-serif`;x.textAlign="right";x.fillText("DAY "+info.day,w-band*.3,h+band*.62);
     if(info.test){x.fillStyle="rgba(180,55,44,.9)";x.font=`800 ${fs}px Archivo,sans-serif`;x.fillText("TEST",w-band*.3,band*.6)}
-    URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.82))};
+    const rc=document.createElement("canvas");rc.width=w;rc.height=h;rc.getContext("2d").drawImage(im,0,0,w,h);
+    URL.revokeObjectURL(url);res({img:c.toDataURL("image/jpeg",.82),raw:rc.toDataURL("image/jpeg",.82)})};
   im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
-$("#cam").addEventListener("change",async e=>{
-  const f=e.target.files[0];e.target.value="";if(!f||!pending)return;const{g,lat,lng,test}=pending;pending=null;
+$("#cam").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f&&pending)handlePhoto(f)});
+async function handlePhoto(f){
+  const{g,lat,lng,test}=pending;pending=null;
   const now=new Date(),ts=now.toLocaleString(S.lang==="ko"?"ko-KR":"en-US",{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
-  try{const img=await stampImg(f,{l1:`${g.n}, ${g.st}`,l2:`${ts}   ${lat.toFixed(4)}, ${lng.toFixed(4)}`,day:g.day+1,test,acc:PAL[days()[g.day].reg].acc});
-    putP(key(g.id),{img,t:now.getTime(),lat,lng,test});renderTrip();toast(days()[S.trip.cur].lm.every(has)?t("dayDone"):t("saved"))}
+  try{const out=await stampImg(f,{l1:String(g.id).startsWith("x")?g.n:`${g.n}, ${g.st}`,l2:`${ts}   ${lat.toFixed(4)}, ${lng.toFixed(4)}`,day:g.day+1,test,acc:PAL[days()[g.day].reg].acc});
+    putP(key(g.id),{img:out.img,raw:out.raw,cap:String(g.id).startsWith("x")?g.n:`${g.n}, ${g.st}`,when:ts,t:now.getTime(),lat,lng,test});renderTrip();toast(days()[S.trip.cur].lm.every(has)?t("dayDone"):t("saved"))}
   catch(err){toast(S.lang==="ko"?"사진을 열 수 없어요. 다른 사진을 골라 주세요.":"That photo couldn't be opened. Choose another one.")}
-});
+}
 
 /* ---------- events ---------- */
 $("#langBtn").addEventListener("click",()=>{S.lang=S.lang==="ko"?"en":"ko";save();show(false)});
@@ -724,7 +759,24 @@ function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.get
 $("#startBtn").addEventListener("click",()=>{S.trip={id:"t"+Date.now(),route:draft.route,dir:draft.dir,len:draft.len,date:$("#fDate").value||todayStr(),name:$("#fName").value.trim(),cur:0,diary:{}};S.tab="trip";save();show();scrollTo(0,0)});
 $("#rb").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;S.trip.cur=+b.dataset.day;save();renderTrip()});
 $("#rb").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();const n=days().length;S.trip.cur=Math.max(0,Math.min(n-1,S.trip.cur+(e.key==="ArrowRight"?1:-1)));save();renderTrip();$("#rb .on").focus()});
-$("#daybody").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)verify(b.dataset.v)});
+$("#daybody").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)return verify(b.dataset.v);
+  const x=e.target.closest("[data-x]");if(x)return x.dataset.x==="cam"?extraCam():$("#alb").click();
+  const r=e.target.closest("[data-del]");if(r){delP(r.dataset.del);renderTrip()}});
+function extraTarget(i,lat,lng){const {near}=routeDist(i,lat,lng);return {id:"x"+i+"_"+Date.now(),n:t("near")(near),st:TW[days()[i].to][1],day:i}}
+function extraCam(){const i=S.trip.cur;
+  if(S.test){const c=corridor(i)[0];pending={g:extraTarget(i,c.lat,c.lng),lat:c.lat,lng:c.lng,test:true};$("#cam").click();return}
+  if(!navigator.geolocation){noGps();return}toast(t("checking"));
+  try{navigator.geolocation.getCurrentPosition(pos=>{const{latitude:la,longitude:lo}=pos.coords,{dist,near}=routeDist(i,la,lo);
+    if(dist<=ROUTE_R){pending={g:extraTarget(i,la,lo),lat:la,lng:lo,test:false};modal(t("onRoute"),t("onRouteP")(esc(near)),[{label:t("close"),cls:"quiet"},{label:ic("i-cam")+t("shootNow"),fn:()=>$("#cam").click()}])}
+    else modal(t("offRoute"),t("offRouteP")(fmtD(dist-ROUTE_R)),[{label:t("close"),cls:"quiet"}])},noGps,{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}catch(e){noGps()}}
+$("#alb").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const i=S.trip.cur;
+  let gps=await exifGPS(f);
+  if(!gps&&S.test){const c=corridor(i)[0];gps={lat:c.lat,lng:c.lng}}
+  if(!gps){modal(t("noExif"),t("noExifP"),[{label:t("close")}]);return}
+  const {dist}=routeDist(i,gps.lat,gps.lng);
+  if(dist>ROUTE_R&&!S.test){modal(t("offRoute"),t("offPhotoP")(fmtD(dist-ROUTE_R)),[{label:t("close")}]);return}
+  pending={g:extraTarget(i,gps.lat,gps.lng),lat:gps.lat,lng:gps.lng,test:S.test};handlePhoto(f)});
+
 $("#daybody").addEventListener("input",e=>{if(e.target.id==="diary"){S.trip.diary=S.trip.diary||{};S.trip.diary[S.trip.cur]=e.target.value;save()}});
 $("#testSw").addEventListener("click",()=>{S.test=!S.test;save();show()});
 $("#resetBtn").addEventListener("click",()=>modal(t("resetT"),t("resetP"),[{label:t("cancel"),cls:"quiet"},{label:t("yes"),fn:()=>{clearP();S.trip=null;S.tab="trip";save();show(true);scrollTo(0,0)}}]));
