@@ -41,6 +41,7 @@ small{font-size:13px;color:var(--mute)}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 11.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 4-3.6M13.4 9.6C14.6 8 15.6 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -197,6 +198,8 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .relay{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
 .relay:hover{color:var(--ink);background:var(--surf)}
 .relay svg{width:16px;height:16px}
+.relay[disabled]{opacity:.4;pointer-events:none}
+.relay.lk[aria-pressed=true]{color:var(--ink);background:var(--surf);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .pbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .ehint{display:none;margin:0;font-size:13px;color:var(--mute);text-align:center;max-width:34em}
 .pwrap.editing .ehint{display:block}
@@ -326,7 +329,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 
 <script>
 {
-const APP_VERSION="0.10.1";
+const APP_VERSION="0.11.0";
 /* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
 // [id, name, state, lat, lng, radius(m), ko, en]
 const LM = [
@@ -469,7 +472,7 @@ Object.assign(TX.ko,{trip:"오늘",book:"책",set:"설정",
  regions:{east:"동부 숲",plains:"대평원",desert:"사막",canyon:"협곡",coast:"해안"},
  genHigh:"다운타운 호텔 (Marriott, Hilton 등)",genMid:"중급 체인 호텔 (Hampton Inn, Holiday Inn Express 등)",genLow:"고속도로 출구 모텔 (Super 8, Motel 6 등)",sceneAlt:"동부 숲에서 태평양 해안까지 이어지는 풍경 위를 달리는 차",
  saved:"책에 추가했어요",dayDone:"오늘의 명소를 모두 찍었어요",bkTitle:"나의 책",coverT:"대서양에서<br>태평양까지",
- relay:"레이아웃 바꾸기",edit:"사진 편집",editDone:"편집 완료",editHint:"큰 사진은 끌어서 위치를 옮기고, 두 손가락으로 벌리거나 −/+로 확대·축소해요. 폴라로이드는 끌어서 원하는 곳에 놓고, 두 손가락으로 비틀거나 ↺ ↻ 를 눌러 돌리세요.",mixAll:"모두 섞기",extraH:"길 위의 사진",extraP:"오늘 지나는 길 근처(40km 안)에서 찍은 사진을 더 넣을 수 있어요. 하루에 5장까지 책에 들어가요.",shootNow:"지금 찍기",fromAlbum:"앨범에서 고르기",remove:"사진 빼기",full:"오늘은 사진 5장이 다 찼어요.",onRoute:"오늘 경로 위에 있어요",onRouteP:n=>`${n} 근처예요. 사진을 찍으세요.`,offRoute:"오늘 경로에서 벗어나 있어요",offRouteP:d=>`오늘 지나는 길에서 ${d} 떨어져 있어요. 길 위의 사진은 경로 40km 안에서만 넣을 수 있어요.`,noExif:"사진에 위치 정보가 없어요",noExifP:"이 사진에는 찍은 장소가 기록되어 있지 않아요. 아이폰에서 사진을 고를 때 화면 위쪽 옵션에서 위치를 켜고 다시 골라 주세요. 또는 지금 찍기를 쓰세요.",offPhotoP:d=>`이 사진은 오늘 지나는 길에서 ${d} 떨어진 곳에서 찍었어요. 경로 40km 안에서 찍은 사진만 넣을 수 있어요.`,near:n=>`${n} 근처, 길 위에서`,sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
+ relay:"레이아웃 바꾸기",edit:"사진 편집",editDone:"편집 완료",editHint:"큰 사진은 끌어서 위치를 옮기고, 두 손가락으로 벌리거나 −/+로 확대·축소해요. 폴라로이드는 끌어서 원하는 곳에 놓고, 두 손가락으로 비틀거나 ↺ ↻ 를 눌러 돌리세요.",mixAll:"전체 레이아웃 변경",lock:"고정",locked:"고정됨",mixNote:n=>`${n}페이지는 고정이라 그대로 두었어요.`,extraH:"길 위의 사진",extraP:"오늘 지나는 길 근처(40km 안)에서 찍은 사진을 더 넣을 수 있어요. 하루에 5장까지 책에 들어가요.",shootNow:"지금 찍기",fromAlbum:"앨범에서 고르기",remove:"사진 빼기",full:"오늘은 사진 5장이 다 찼어요.",onRoute:"오늘 경로 위에 있어요",onRouteP:n=>`${n} 근처예요. 사진을 찍으세요.`,offRoute:"오늘 경로에서 벗어나 있어요",offRouteP:d=>`오늘 지나는 길에서 ${d} 떨어져 있어요. 길 위의 사진은 경로 40km 안에서만 넣을 수 있어요.`,noExif:"사진에 위치 정보가 없어요",noExifP:"이 사진에는 찍은 장소가 기록되어 있지 않아요. 아이폰에서 사진을 고를 때 화면 위쪽 옵션에서 위치를 켜고 다시 골라 주세요. 또는 지금 찍기를 쓰세요.",offPhotoP:d=>`이 사진은 오늘 지나는 길에서 ${d} 떨어진 곳에서 찍었어요. 경로 40km 안에서 찍은 사진만 넣을 수 있어요.`,near:n=>`${n} 근처, 길 위에서`,sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
 Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  hTitleW:(n)=>`New Jersey<br>to Santa Monica<span class="w">${n} days, 3,345 mi</span>`,hTitleE:(n)=>`Los Angeles<br>to Lady Liberty<span class="w">${n} days, 3,345 mi</span>`,
  hSub:"Take a photo at each of 44 landmarks. The camera opens only when you arrive, and the days you drive become a book.",
@@ -483,7 +486,7 @@ Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  regions:{east:"Eastern hills",plains:"Plains",desert:"Desert",canyon:"Canyons",coast:"Coast"},
  genHigh:"Downtown hotel (Marriott, Hilton…)",genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Highway-exit motel (Super 8, Motel 6…)",sceneAlt:"A car crossing a landscape from eastern forests to the Pacific coast",
  saved:"Added to your book",dayDone:"All of today's landmarks done",bkTitle:"My book",coverT:"Atlantic<br>to Pacific",
- relay:"Shuffle layout",edit:"Edit photos",editDone:"Done",editHint:"Drag a main photo to reposition it; pinch or use −/+ to zoom. Drag polaroids anywhere on the page; twist with two fingers or tap ↺ ↻ to rotate.",mixAll:"Shuffle all",extraH:"Photos along the way",extraP:"Add photos taken near today's route (within 25 mi). Up to 5 photos a day go in the book.",shootNow:"Take photo",fromAlbum:"Choose from album",remove:"Remove photo",full:"Today already has 5 photos.",onRoute:"You're on today's route",onRouteP:n=>`You're near ${n}. Take your photo.`,offRoute:"You're off today's route",offRouteP:d=>`You're ${d} from today's route. Photos along the way must be within 25 mi of it.`,noExif:"This photo has no location",noExifP:"The photo doesn't record where it was taken. On iPhone, tap Options at the top of the photo picker, turn on Location, and choose it again. Or use Take photo.",offPhotoP:d=>`This photo was taken ${d} from today's route. Only photos taken within 25 mi of it can be added.`,near:n=>`Near ${n}, on the road`,sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
+ relay:"Shuffle layout",edit:"Edit photos",editDone:"Done",editHint:"Drag a main photo to reposition it; pinch or use −/+ to zoom. Drag polaroids anywhere on the page; twist with two fingers or tap ↺ ↻ to rotate.",mixAll:"Change all layouts",lock:"Lock",locked:"Locked",mixNote:n=>`${n} locked page${n>1?"s":""} left as is.`,extraH:"Photos along the way",extraP:"Add photos taken near today's route (within 25 mi). Up to 5 photos a day go in the book.",shootNow:"Take photo",fromAlbum:"Choose from album",remove:"Remove photo",full:"Today already has 5 photos.",onRoute:"You're on today's route",onRouteP:n=>`You're near ${n}. Take your photo.`,offRoute:"You're off today's route",offRouteP:d=>`You're ${d} from today's route. Photos along the way must be within 25 mi of it.`,noExif:"This photo has no location",noExifP:"The photo doesn't record where it was taken. On iPhone, tap Options at the top of the photo picker, turn on Location, and choose it again. Or use Take photo.",offPhotoP:d=>`This photo was taken ${d} from today's route. Only photos taken within 25 mi of it can be added.`,near:n=>`Near ${n}, on the road`,sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -795,7 +798,7 @@ function dayPage(d,i){
 function renderBook(){
   const D=days(),tr=S.trip,g=progress();
   let html=coverHTML();
-  D.forEach((d,i)=>{html+=`<div class="pwrap${editing===i?" editing":""}" id="pw${i}" data-i="${i}">${dayPage(d,i)}<div class="pbar"><button class="relay" data-relay="${i}">${ic("i-shuffle")}${t("relay")}</button><button class="relay" data-edit="${i}">${editing===i?ic("i-check")+t("editDone"):ic("i-move")+t("edit")}</button></div><p class="ehint">${t("editHint")}</p></div>`});
+  D.forEach((d,i)=>{html+=`<div class="pwrap${editing===i?" editing":""}" id="pw${i}" data-i="${i}">${dayPage(d,i)}<div class="pbar"><button class="relay" data-relay="${i}"${(tr.lock||{})[i]?" disabled":""}>${ic("i-shuffle")}${t("relay")}</button><button class="relay lk" data-lock="${i}" aria-pressed="${!!(tr.lock||{})[i]}">${ic("i-lock")}${t((tr.lock||{})[i]?"locked":"lock")}</button><button class="relay" data-edit="${i}">${editing===i?ic("i-check")+t("editDone"):ic("i-move")+t("edit")}</button></div><p class="ehint">${t("editHint")}</p></div>`});
   html+=`<article class="page endp"><div class="big">${g.mi.toLocaleString()} mi</div><div>${g.n}${t("stampsN")}, ${g.st.size}${t("statesN")}, ${D.length} days</div></article>`;
   $("#pages").innerHTML=html;requestAnimationFrame(()=>{fitPages();cropAll()});
   drawCoverScene();fillCv();
@@ -991,8 +994,8 @@ $("#alb").addEventListener("change",async e=>{const f=e.target.files[0];e.target
 $("#daybody").addEventListener("input",e=>{if(e.target.id==="stay"){S.trip.stay=S.trip.stay||{};const v=e.target.value.trim();if(v)S.trip.stay[S.trip.cur]=v;else delete S.trip.stay[S.trip.cur];save();return}if(e.target.id==="diary"){S.trip.diary=S.trip.diary||{};S.trip.diary[S.trip.cur]=e.target.value;save()}});
 $("#testSw").addEventListener("click",()=>{S.test=!S.test;save();show()});
 $("#resetBtn").addEventListener("click",()=>modal(t("resetT"),t("resetP"),[{label:t("cancel"),cls:"quiet"},{label:t("yes"),fn:()=>{clearP();S.trip=null;S.tab="trip";save();show(true);scrollTo(0,0)}}]));
-$("#pages").addEventListener("click",e=>{const b=e.target.closest("[data-relay]");if(b)return relayout(+b.dataset.relay);const ed=e.target.closest("[data-edit]");if(ed){const i=+ed.dataset.edit;setEditing(editing===i?null:i)}});
-$("#mixAll").addEventListener("click",()=>{days().forEach((d,i)=>relayout(i))});
+$("#pages").addEventListener("click",e=>{const lk=e.target.closest("[data-lock]");if(lk){const i=+lk.dataset.lock,tr=S.trip;tr.lock=tr.lock||{};if(tr.lock[i])delete tr.lock[i];else tr.lock[i]=1;save();const on=!!tr.lock[i];lk.setAttribute("aria-pressed",on);lk.innerHTML=ic("i-lock")+esc(t(on?"locked":"lock"));const rb=lk.parentElement.querySelector("[data-relay]");if(rb)rb.disabled=on;return}const b=e.target.closest("[data-relay]");if(b)return relayout(+b.dataset.relay);const ed=e.target.closest("[data-edit]");if(ed){const i=+ed.dataset.edit;setEditing(editing===i?null:i)}});
+$("#mixAll").addEventListener("click",()=>{const lk=S.trip.lock||{};let n=0;days().forEach((d,i)=>{if(lk[i])n++;else relayout(i)});if(n)toast(t("mixNote")(n))});
 $("#pdfBtn").addEventListener("click",()=>{try{window.print()}catch(e){toast(t("printNote"))}});
 $("#orderBtn").addEventListener("click",()=>modal(t("orderT"),t("orderP"),[{label:t("close"),cls:"quiet"}]));
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
