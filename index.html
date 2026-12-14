@@ -336,7 +336,7 @@ const TX = {
 ko:{trip:"여정",book:"책",set:"설정",hTitle:'대서양에서 태평양까지,<br><em>한 권의 책</em>으로.',hSub:"코스를 따라 달리며 명소마다 인증샷을 찍으세요. 그 자리에 가야만 도장이 찍히고, 하루하루가 모여 여행이 끝나면 한 권의 포토북이 완성돼요.",lRoute:"루트",lDir:"출발 방향",lLen:"코스 길이",dW:"동부 출발 → 서쪽으로",dWs:"뉴저지 자유의 여신상 → 산타모니카",dE:"서부 출발 → 동쪽으로",dEs:"LA 할리우드 → 자유의 여신상",l15:"15일 코스",l15s:"하루 평균 약 210마일 · 핵심 명소 위주",l30:"30일 코스",l30s:"하루 평균 약 105마일 · 여유롭게",lStart:"출발일",lName:"책 표지에 들어갈 이름",namePh:"예: 우리 가족",start:"여정 시작하기",dataNote:"명소 좌표·숙소 정보는 시범 데이터예요. 출시 전에 하나씩 확인할 예정이에요.",
 r66:"Route 66 + 대서양 연결",r66s:"뉴저지 → 시카고 → LA · 약 3,300마일 · 8개 주 이상",r80:"중부 I-80",r90:"북부 I-90",soon:"준비 중",
 dayN:d=>`Day ${d}`,of:(a,b)=>`${a} / ${b}일`,miles:"마일",stamps:"도장",states:"주",drive:"운전",tzec:"시간대 변경: 동부 ↔ 중부",tzcm:"시간대 변경: 중부 ↔ 산악",tzaz:"애리조나는 서머타임 없음",tzap:"시간대 변경: 애리조나 ↔ 태평양",
-missions:"인증샷 미션",alt:"대체 미션",altN:t=>`${t} 마을 간판·표지판`,altP:"도로 폐쇄 등으로 미션 장소에 못 갈 때, 오늘 묵는 마을 이름이 보이는 간판을 찍어요.",verify:"인증하기",reshoot:"다시 찍기",got:"✓ 인증 완료",lodge:"오늘 밤 숙소",lodgeNote:"예약은 직접 해주세요. 누르면 지도에서 열려요.",map:"지도",diary:"오늘의 한 줄",diaryPh:"오늘 가장 기억에 남는 순간을 적어보세요. 책에 그대로 들어가요.",
+missions:"인증샷 미션",alt:"대체 미션",altN:t=>`${t} 마을 간판·표지판`,altP:"도로 폐쇄 등으로 미션 장소에 못 갈 때, 오늘 묵는 마을 이름이 보이는 간판을 찍어요.",verify:"인증하기",reshoot:"다시 찍기",got:"✓ 인증 완료",lodge:"오늘 밤 숙소",lodgeNote:"예약은 직접 해주세요. 누르면 구글 지도에서 열려요.",map:"지도",diary:"오늘의 한 줄",diaryPh:"오늘 가장 기억에 남는 순간을 적어보세요. 책에 그대로 들어가요.",
 genMid:"중급 체인 호텔 (Hampton Inn·Holiday Inn Express 등)",genLow:"인터스테이트 출구 모텔 (Super 8·Motel 6 등)",
 checking:"위치 확인 중…",arrived:"도착 확인!",arrivedP:(n,d)=>`${n}에서 ${d} 떨어진 곳이에요. 이제 사진을 찍으세요.`,shoot:"사진 찍기",far:"아직 멀어요",farP:(n,d)=>`${n}까지 ${d} 남았어요. 반경 안에 들어오면 촬영 버튼이 열려요.`,nav:"길 안내",close:"닫기",
 noGps:"위치를 확인할 수 없어요",noGpsP:"위치 권한을 허용했는지 확인해 주세요. Claude 미리보기 화면에서는 위치 기능이 막혀 있어서, GitHub Pages에 올린 뒤에 실제로 작동해요.",useTest:"테스트 모드 켜기",testOn:"테스트 모드: GPS 없이 인증해요",
@@ -374,7 +374,7 @@ Object.assign(TX.ko,{trip:"오늘",book:"책",set:"설정",
  dayOf:(a,b)=>`${a}일째 / ${b}일`,driven:"마일 달림",stampsN:"개 도장",statesN:"개 주",
  missionsH:"오늘의 명소",missionsP:"도착하면 사진을 찍을 수 있어요.",verify:"사진 찍기",reshoot:"다시 찍기",route:"길찾기",gotT:"찍었어요",
  altS:"명소에 갈 수 없나요?",altT:t=>`${t} 마을 간판 찍기`,altP:"도로가 막혔거나 문을 닫았다면, 오늘 묵는 마을 이름이 보이는 간판을 대신 찍으세요.",
- lodgeH:"오늘 밤 숙소",lodgeP:"예약은 직접 해주세요. 누르면 지도에서 열려요.",diaryH:"오늘의 한 줄",
+ lodgeH:"오늘 밤 숙소",lodgeP:"예약은 직접 해주세요. 누르면 구글 지도에서 열려요.",diaryH:"오늘의 한 줄",
  regions:{east:"동부 숲",plains:"대평원",desert:"사막",canyon:"협곡",coast:"해안"},
  genHigh:"다운타운 호텔 (Marriott, Hilton 등)",genMid:"중급 체인 호텔 (Hampton Inn, Holiday Inn Express 등)",genLow:"고속도로 출구 모텔 (Super 8, Motel 6 등)",sceneAlt:"동부 숲에서 태평양 해안까지 이어지는 풍경 위를 달리는 차",
  saved:"책에 추가했어요",dayDone:"오늘의 명소를 모두 찍었어요",bkTitle:"나의 책",coverT:"대서양에서<br>태평양까지",
@@ -388,7 +388,7 @@ Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  dayOf:(a,b)=>`Day ${a} of ${b}`,driven:"miles driven",stampsN:" photos",statesN:" states",
  missionsH:"Today's landmarks",missionsP:"The camera opens when you arrive.",verify:"Take photo",reshoot:"Retake",route:"Directions",gotT:"Done",
  altS:"Can't reach a landmark?",altT:t=>`Photograph the ${t} town sign`,altP:"If a road is closed, photograph a sign with tonight's town name instead.",
- lodgeH:"Where to sleep tonight",lodgeP:"Book it yourself; each opens in Maps.",diaryH:"Today in one line",
+ lodgeH:"Where to sleep tonight",lodgeP:"Book it yourself; each opens in Google Maps.",diaryH:"Today in one line",
  regions:{east:"Eastern hills",plains:"Plains",desert:"Desert",canyon:"Canyons",coast:"Coast"},
  genHigh:"Downtown hotel (Marriott, Hilton…)",genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Highway-exit motel (Super 8, Motel 6…)",sceneAlt:"A car crossing a landscape from eastern forests to the Pacific coast",
  saved:"Added to your book",dayDone:"All of today's landmarks done",bkTitle:"My book",coverT:"Atlantic<br>to Pacific",
@@ -625,14 +625,14 @@ function renderTrip(){
 }
 function renderDay(){
   const D=days(),i=S.trip.cur,d=D[i],to=TW[d.to];
-  const row=(id,name,desc,st,p,isAlt)=>`<div class="m"><div class="ph">${p?`<img src="${p.img}" alt="${esc(name)}">`:ic("i-cam")}</div><div><b>${esc(name)}</b><p>${st?`<span class="st">${st}</span>`:""}${esc(desc)}</p><div class="acts">${p?`<span class="ok">${ic("i-check")}${t("gotT")}${p.test?" (TEST)":""}</span><button class="btn quiet" data-v="${id}">${t("reshoot")}</button>`:`<button class="btn" data-v="${id}">${ic("i-cam")}${t("verify")}</button>`}${isAlt?"":`<a class="btn quiet" href="https://maps.apple.com/?daddr=${L[id].lat},${L[id].lng}" target="_blank" rel="noopener">${t("route")}</a>`}</div></div></div>`;
+  const row=(id,name,desc,st,p,isAlt)=>`<div class="m"><div class="ph">${p?`<img src="${p.img}" alt="${esc(name)}">`:ic("i-cam")}</div><div><b>${esc(name)}</b><p>${st?`<span class="st">${st}</span>`:""}${esc(desc)}</p><div class="acts">${p?`<span class="ok">${ic("i-check")}${t("gotT")}${p.test?" (TEST)":""}</span><button class="btn quiet" data-v="${id}">${t("reshoot")}</button>`:`<button class="btn" data-v="${id}">${ic("i-cam")}${t("verify")}</button>`}${isAlt?"":`<a class="btn quiet" href="https://www.google.com/maps/dir/?api=1&destination=${L[id].lat},${L[id].lng}" target="_blank" rel="noopener">${t("route")}</a>`}</div></div></div>`;
   const ms=d.lm.map(id=>{const l=L[id];return row(id,l.n,l[S.lang],l.st,P[key(id)],false)}).join("");
   const ap=P[key("alt"+i)];
   const alt=`<details class="alt" ${ap?"open":""}><summary>${t("altS")}</summary>${row("alt"+i,t("altT")(to[0]),t("altP"),"",ap,true)}</details>`;
   let lg=[...to[4]];const tiers=lg.map(x=>x[1]);
   [["$$$",t("genHigh")],["$$",t("genMid")],["$",t("genLow")]].forEach(([tr_,n])=>{if(lg.length<3&&!tiers.includes(tr_))lg.push([n,tr_,1])});
   lg.sort((a,b)=>b[1].length-a[1].length);
-  const lodge=lg.slice(0,3).map(([n,tier,gen])=>{const q=gen?`hotels near ${to[0]}, ${to[1]}`:`${n}, ${to[0]}, ${to[1]}`;return `<a class="lg" href="https://maps.apple.com/?q=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span class="tier" aria-label="${tier}">${tier}<i>${"$$$".slice(tier.length)}</i></span><div><b>${esc(n)}</b><small>${esc(to[0])}, ${to[1]}</small></div>${ic("i-pin")}</a>`}).join("");
+  const lodge=lg.slice(0,3).map(([n,tier,gen])=>{const q=gen?`hotels near ${to[0]}, ${to[1]}`:`${n}, ${to[0]}, ${to[1]}`;return `<a class="lg" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span class="tier" aria-label="${tier}">${tier}<i>${"$$$".slice(tier.length)}</i></span><div><b>${esc(n)}</b><small>${esc(to[0])}, ${to[1]}</small></div>${ic("i-pin")}</a>`}).join("");
   const diary=(S.trip.diary||{})[i]||"";
   $("#daybody").innerHTML=`<div class="sec"><h3>${t("missionsH")}</h3><p>${t("missionsP")}</p>${ms}${alt}</div>
    <div class="sec"><h3>${t("lodgeH")}</h3><p>${t("lodgeP")}</p>${lodge}</div>
@@ -690,7 +690,7 @@ function verify(id){
   if(S.test){ready(g.lat,g.lng,true);return}
   if(!navigator.geolocation){noGps();return}
   toast(t("checking"));
-  try{navigator.geolocation.getCurrentPosition(pos=>{const{latitude:la,longitude:lo}=pos.coords,dist=hav(la,lo,g.lat,g.lng);if(dist<=g.r)ready(la,lo,false);else modal(t("far"),t("farP")(esc(g.n),fmtD(dist-g.r)),[{label:t("close"),cls:"quiet"},{label:t("route"),href:`https://maps.apple.com/?daddr=${g.lat},${g.lng}`}])},noGps,{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}catch(e){noGps()}
+  try{navigator.geolocation.getCurrentPosition(pos=>{const{latitude:la,longitude:lo}=pos.coords,dist=hav(la,lo,g.lat,g.lng);if(dist<=g.r)ready(la,lo,false);else modal(t("far"),t("farP")(esc(g.n),fmtD(dist-g.r)),[{label:t("close"),cls:"quiet"},{label:t("route"),href:`https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}`}])},noGps,{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}catch(e){noGps()}
 }
 function noGps(){modal(t("noGps"),t("noGpsP"),[{label:t("close"),cls:"quiet"},{label:t("useTest"),fn:()=>{S.test=true;save();show();toast(t("testOn"))}}])}
 function stampImg(file,info){return new Promise((res,rej)=>{
