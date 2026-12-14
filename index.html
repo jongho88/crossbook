@@ -242,7 +242,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .stayin svg{width:22px;height:22px;flex:none;color:var(--accInk)}
 .stayin input{flex:1;min-width:0;border:0;background:none;outline:none;padding:14px 0;font-size:16px}
 /* 표지: 사진(또는 풍경 그림)을 꽉 채우고 잡지 표지처럼 */
-.cover.mag{position:relative;background:#16202a;color:#fff;container-type:inline-size}
+.cover.mag{cursor:pointer;position:relative;background:#16202a;color:#fff;container-type:inline-size}
 .cover.mag .bg{position:absolute;inset:0}
 .cover.mag .bg svg,.cover.mag .bg img{width:100%;height:100%;display:block;object-fit:cover}
 .cover.mag .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,14,22,.68),rgba(8,14,22,.28) 34%,rgba(8,14,22,0) 52%,rgba(8,14,22,0) 80%,rgba(8,14,22,.7))}
@@ -284,7 +284,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 </style>
 <main id="book" class="hide">
   <section class="wrap bookbar"><h2 id="bkTitle"></h2><button class="btn quiet" id="mixAll"></button><button class="btn" id="pdfBtn"></button><button class="btn quiet" id="orderBtn"></button><p class="pnote" id="printNote"></p></section>
-  <section class="wrap"><details class="cvedit" id="cvedit"><summary id="cvH"></summary><div class="cvb"><label><span id="cvTl"></span><input id="cvTitle" maxlength="60" autocomplete="off"></label><label><span id="cvNl"></span><input id="cvName" maxlength="40" autocomplete="off"></label><div><label><span id="cvPl"></span></label><div class="cvph" id="cvph"></div><small id="cvNo" class="pnote"></small></div></div></details></section>
+  <section class="wrap"><details class="cvedit" id="cvedit"><summary id="cvH"></summary><div class="cvb"><label><span id="cvTl"></span><input id="cvTitle" maxlength="60" autocomplete="off"></label><label><span id="cvNl"></span><input id="cvName" maxlength="40" autocomplete="off"></label><label><span id="cvMl"></span><input id="cvMast" maxlength="30" autocomplete="off"></label><label><span id="cvDl"></span><input id="cvDates" maxlength="40" autocomplete="off"></label><div><label><span id="cvPl"></span></label><div class="cvph" id="cvph"></div><small id="cvNo" class="pnote"></small><button type="button" class="btn line" id="cvUp" style="margin-top:8px"></button><input type="file" id="cvfile" accept="image/*" class="hide"></div></div></details></section>
   <section class="wrap pages" id="pages"></section>
 </main>
 
@@ -326,7 +326,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 
 <script>
 {
-const APP_VERSION="0.9.0";
+const APP_VERSION="0.10.0";
 /* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
 // [id, name, state, lat, lng, radius(m), ko, en]
 const LM = [
@@ -433,7 +433,7 @@ checking:"위치 확인 중…",arrived:"도착 확인!",arrivedP:(n,d)=>`${n}�
 noGps:"위치를 확인할 수 없어요",noGpsP:"위치 권한을 허용했는지 확인해 주세요. Claude 미리보기 화면에서는 위치 기능이 막혀 있어서, GitHub Pages에 올린 뒤에 실제로 작동해요.",useTest:"테스트 모드 켜기",testOn:"테스트 모드: GPS 없이 인증해요",
 saved:"도장 쾅! 책에 추가됐어요",dayDone:"오늘의 미션 완료! 🎉".replace(" 🎉",""),
 bkTitle:"나의 책",pdf:"PDF로 저장",order:"실물 포토북 주문",printNote:"미리보기 화면에서는 인쇄가 막혀 있어요. 앱을 GitHub Pages에 올리면 이 버튼으로 PDF 저장이 돼요.",orderT:"실물 포토북 주문",orderP:"다음 단계에서 인쇄 업체 API(Lulu·Prodigi 등)를 연결해 앱에서 바로 주문하고 집으로 받게 할 거예요.",
-coverK:"A CROSS-COUNTRY JOURNEY",coverT:"대서양에서<br>태평양까지",by:"지은이",stayH:"어디서 묵었어요?",rotL:"왼쪽으로 돌리기",rotR:"오른쪽으로 돌리기",offMissionP:(n,d)=>`이 사진은 ${n}에서 ${d} 떨어진 곳에서 찍혔어요. 그 장소에서 찍은 사진만 인증할 수 있어요.`,stayPh:"숙소 이름 (예: Wigwam Motel)",stayBk:"숙박",cvH:"표지 꾸미기",cvTitle:"표지 제목",cvTitlePh:"비우면 '대서양에서 태평양까지'",cvName:"지은이",cvPhoto:"표지 사진",cvScene:"그림",cvNoPh:"여행 중 찍은 사진이 있으면 여기서 표지에 쓸 수 있어요.",cvDone:"표지에 반영했어요",empty:"아직 기록이 없어요",endT:"완주 기록",
+coverK:"A CROSS-COUNTRY JOURNEY",coverT:"대서양에서<br>태평양까지",by:"지은이",stayH:"어디서 묵었어요?",cvMast:"위쪽 글씨",cvDates:"날짜 문구",cvDatesPh:"비우면 여행 날짜가 자동으로 들어가요",cvUp:"앨범에서 표지 사진 고르기",cvTapHint:"표지를 누르면 고칠 수 있어요",rotL:"왼쪽으로 돌리기",rotR:"오른쪽으로 돌리기",offMissionP:(n,d)=>`이 사진은 ${n}에서 ${d} 떨어진 곳에서 찍혔어요. 그 장소에서 찍은 사진만 인증할 수 있어요.`,stayPh:"숙소 이름 (예: Wigwam Motel)",stayBk:"숙박",cvH:"표지 꾸미기",cvTitle:"표지 제목",cvTitlePh:"비우면 '대서양에서 태평양까지'",cvName:"지은이",cvPhoto:"표지 사진",cvScene:"그림",cvNoPh:"여행 중 찍은 사진이 있으면 여기서 표지에 쓸 수 있어요.",cvDone:"표지에 반영했어요",empty:"아직 기록이 없어요",endT:"완주 기록",
 sTitle:"설정",sTest:"테스트 모드",sTestP:"GPS 확인 없이 인증해요. 집에서 기능을 시험할 때만 쓰세요. 테스트로 찍은 사진에는 TEST 표시가 남아요.",sNew:"새 여정 시작",sNewP:"지금 여정을 지우고 루트·방향·코스를 다시 골라요.",reset:"초기화",sAbout:"첫 버전: Route 66 + 대서양 연결 구간. I-80·I-90 루트, 로그인과 클라우드 저장, 실물 인쇄 주문은 다음 단계예요.",
 resetT:"여정을 초기화할까요?",resetP:"찍은 사진과 일기가 모두 지워져요. 되돌릴 수 없어요.",yes:"초기화",cancel:"취소",
 tripT:(dir,len)=>`${dir==='w'?'동→서':'서→동'} ${len}일 대륙횡단`,
@@ -447,7 +447,7 @@ checking:"Checking location…",arrived:"You're here!",arrivedP:(n,d)=>`You're $
 noGps:"Can't get your location",noGpsP:"Check that location access is allowed. The Claude preview blocks location; it works once the app is on GitHub Pages.",useTest:"Turn on test mode",testOn:"Test mode: check-in without GPS",
 saved:"Stamped! Added to your book",dayDone:"All of today's missions done!",
 bkTitle:"My book",pdf:"Save as PDF",order:"Order printed book",printNote:"Printing is blocked in this preview. Once the app is on GitHub Pages, this button saves a PDF.",orderT:"Printed photo book",orderP:"Next step: connect a print API (Lulu, Prodigi…) so you can order the book in the app and get it delivered.",
-coverK:"A CROSS-COUNTRY JOURNEY",coverT:"Atlantic<br>to Pacific",by:"By",stayH:"Where did you stay?",rotL:"Rotate left",rotR:"Rotate right",offMissionP:(n,d)=>`This photo was taken ${d} away from ${n}. Only photos taken at the spot can be stamped.`,stayPh:"Name of the lodging (e.g. Wigwam Motel)",stayBk:"Stayed at",cvH:"Customize the cover",cvTitle:"Cover title",cvTitlePh:"Leave blank for 'Atlantic to Pacific'",cvName:"Author",cvPhoto:"Cover photo",cvScene:"Illustration",cvNoPh:"Once you have photos from the trip, you can pick one for the cover here.",cvDone:"Cover updated",empty:"Nothing here yet",endT:"The finish",
+coverK:"A CROSS-COUNTRY JOURNEY",coverT:"Atlantic<br>to Pacific",by:"By",stayH:"Where did you stay?",cvMast:"Top line",cvDates:"Date line",cvDatesPh:"Leave blank to use the trip dates",cvUp:"Choose a cover photo from your album",cvTapHint:"Tap the cover to edit it",rotL:"Rotate left",rotR:"Rotate right",offMissionP:(n,d)=>`This photo was taken ${d} away from ${n}. Only photos taken at the spot can be stamped.`,stayPh:"Name of the lodging (e.g. Wigwam Motel)",stayBk:"Stayed at",cvH:"Customize the cover",cvTitle:"Cover title",cvTitlePh:"Leave blank for 'Atlantic to Pacific'",cvName:"Author",cvPhoto:"Cover photo",cvScene:"Illustration",cvNoPh:"Once you have photos from the trip, you can pick one for the cover here.",cvDone:"Cover updated",empty:"Nothing here yet",endT:"The finish",
 sTitle:"Settings",sTest:"Test mode",sTestP:"Check in without GPS. Only for trying features at home. Test photos carry a TEST mark.",sNew:"Start a new trip",sNewP:"Clear this trip and choose route, direction and course again.",reset:"Reset",sAbout:"First version: Route 66 + Atlantic link. I-80 and I-90 routes, sign-in with cloud save, and printed book orders come next.",
 resetT:"Reset this trip?",resetP:"All photos and notes will be deleted. This can't be undone.",yes:"Reset",cancel:"Cancel",
 tripT:(dir,len)=>`${dir==='w'?'East → West':'West → East'} · ${len} days`,
@@ -803,7 +803,7 @@ function renderBook(){
 function coverHTML(){
   const D=days(),tr=S.trip;
   const cp=tr.cover&&P[tr.cover],ttl=(tr.title||"").trim(),tH=ttl?esc(ttl).replace(/\n/g,"<br>"):t("coverT"),tl=(ttl||t("coverT").replace(/<br>/g," ")).length;
-  return `<article class="page cover mag"><div class="bg">${cp?`<img src="${cp.raw||cp.img}" alt="">`:`<svg id="coverScene" role="img" aria-label="${esc(t("sceneAlt"))}"></svg>`}</div><div class="mast"><span>CROSSBOOK</span><i>${dayDate(0).slice(0,4)}</i></div><div class="ct"><div><div class="rule"></div><h1 class="${tl>26?"xlong":tl>16?"long":""}">${tH}</h1></div><div class="by"><span>${t("by")} <b>${esc(tr.name||"CrossBook")}</b></span><span>${dayDate(0)} – ${dayDate(D.length-1)}</span></div></div></article>`;
+  return `<article class="page cover mag"><div class="bg">${cp?`<img src="${cp.raw||cp.img}" alt="">`:`<svg id="coverScene" role="img" aria-label="${esc(t("sceneAlt"))}"></svg>`}</div><div class="mast"><span>${esc((tr.mast||"").trim()||"CROSSBOOK")}</span></div><div class="ct"><div><div class="rule"></div><h1 class="${tl>26?"xlong":tl>16?"long":""}">${tH}</h1></div><div class="by"><span>${t("by")} <b>${esc(tr.name||"CrossBook")}</b></span><span>${esc((tr.dates||"").trim()||dayDate(0)+" – "+dayDate(D.length-1))}</span></div></div></article>`;
 }
 function drawCoverScene(){
   const tr=S.trip;
@@ -813,9 +813,9 @@ function drawCoverScene(){
 function paintCover(){const el=$("#pages .cover");if(!el)return;el.outerHTML=coverHTML();drawCoverScene()}
 function fillCv(){
   const tr=S.trip;if(!tr)return;
-  $("#cvH").textContent=t("cvH");$("#cvTl").textContent=t("cvTitle");$("#cvNl").textContent=t("cvName");$("#cvPl").textContent=t("cvPhoto");
+  $("#cvH").textContent=t("cvH");$("#cvTl").textContent=t("cvTitle");$("#cvNl").textContent=t("cvName");$("#cvPl").textContent=t("cvPhoto");$("#cvMl").textContent=t("cvMast");$("#cvDl").textContent=t("cvDates");$("#cvUp").textContent=t("cvUp");$("#cvDates").placeholder=t("cvDatesPh");$("#cvMast").placeholder="CROSSBOOK";
   const ti=$("#cvTitle"),ni=$("#cvName");ti.placeholder=t("cvTitlePh");ni.placeholder="CrossBook";
-  if(document.activeElement!==ti)ti.value=tr.title||"";if(document.activeElement!==ni)ni.value=tr.name||"";
+  if(document.activeElement!==ti)ti.value=tr.title||"";if(document.activeElement!==ni)ni.value=tr.name||"";{const mi=$("#cvMast"),di=$("#cvDates");if(document.activeElement!==mi)mi.value=tr.mast||"";if(document.activeElement!==di)di.value=tr.dates||""}
   const ks=Object.keys(P).filter(k=>k.startsWith(tr.id+"|")&&P[k]&&P[k].img).sort((x,y)=>(P[x].t||0)-(P[y].t||0));
   $("#cvph").innerHTML=`<button type="button" data-cv="" aria-pressed="${!tr.cover||!P[tr.cover]}">${esc(t("cvScene"))}</button>`+ks.map(k=>`<button type="button" data-cv="${esc(k)}" aria-pressed="${tr.cover===k}"><img src="${P[k].img}" alt=""></button>`).join("");
   $("#cvNo").textContent=ks.length?"":t("cvNo");
@@ -823,8 +823,15 @@ function fillCv(){
 {
   const tr_=()=>S.trip;let tm;
   $("#cvedit").addEventListener("input",e=>{const tr=tr_();if(!tr)return;
-    if(e.target.id==="cvTitle")tr.title=e.target.value;else if(e.target.id==="cvName")tr.name=e.target.value.trim();else return;
+    if(e.target.id==="cvTitle")tr.title=e.target.value;else if(e.target.id==="cvName")tr.name=e.target.value.trim();else if(e.target.id==="cvMast")tr.mast=e.target.value;else if(e.target.id==="cvDates")tr.dates=e.target.value;else return;
     save();clearTimeout(tm);tm=setTimeout(paintCover,200)});
+  $("#cvUp").addEventListener("click",()=>$("#cvfile").click());
+  $("#cvfile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";const tr=tr_();if(!f||!tr)return;
+    const url=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{const M=1600,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      const d=c.toDataURL("image/jpeg",.85),k=key("cover");putP(k,{img:d,raw:d,cap:"cover",t:Date.now()});tr.cover=k;save();paintCover();fillCv();toast(t("cvDone"))};
+    im.onerror=()=>{URL.revokeObjectURL(url);toast(S.lang==="ko"?"사진을 열 수 없어요. 다른 사진을 골라 주세요.":"That photo couldn't be opened. Choose another one.")};im.src=url});
+  $("#pages").addEventListener("click",e=>{if(!e.target.closest(".page.cover"))return;const d=$("#cvedit");d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"});const ti=$("#cvTitle");try{ti.focus({preventScroll:true})}catch(_){}});
   $("#cvph").addEventListener("click",e=>{const b=e.target.closest("[data-cv]");if(!b||!tr_())return;tr_().cover=b.dataset.cv||null;save();paintCover();fillCv()});
 }
 function fitPages(root){(root||document).querySelectorAll(".pd").forEach(pg=>{const H=pg.getBoundingClientRect().bottom;
