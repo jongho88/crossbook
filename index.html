@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrossBook</title>
+<meta name="claude:search" content="CrossBook is a cross-country road trip guide for driving across the United States from the Atlantic to the Pacific along Route 66. Travelers pick a direction and a 15- or 30-day course, check in with photos at landmarks, see lodging for each night, and collect their days into a photo book. An illustrated panorama of forests, plains, desert mesas, canyons and the Pacific runs across the top, with a small car showing today's place and the sun setting as you go west.">
+<meta name="theme-color" content="#f2f5f7">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CrossBook">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f7,#11161b);--surf:light-dark(#ffffff,#19212a);--ink:light-dark(#1b2430,#e9eef2);--mute:light-dark(#5a6874,#9aa8b4);--line:light-dark(#dce3e8,#2a3540);--acc:#2f6f55;--accInk:light-dark(var(--acc),color-mix(in srgb,var(--acc) 45%,white));--wide:"Archivo","Pretendard Variable",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--acc);word-break:keep-all}
+::selection{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+.w{font-family:var(--wide);font-stretch:125%;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:2.5px solid var(--accInk);outline-offset:3px;border-radius:6px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.quiet{background:transparent;color:var(--accInk);padding-inline:6px}
+.btn svg{width:18px;height:18px;flex:none}
+small{font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+header .wrap{display:flex;align-items:center;gap:4px;height:56px;max-width:1100px}
+.logo{margin-right:auto;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:19px;letter-spacing:-.01em}
+header nav{display:flex}
+header nav button{padding:6px 12px;font-weight:600;font-size:15px;color:var(--mute);border-radius:999px}
+header nav button.on{color:var(--ink);background:var(--surf);box-shadow:0 1px 2px rgba(20,30,40,.12)}
+#langBtn{font-weight:700;font-size:14px;color:var(--mute);padding:4px 10px;min-height:40px}
+</style>
+<header>
+  <div class="wrap">
+    <div class="logo">CrossBook</div>
+    <nav id="nav" class="hide"><button data-tab="trip" id="tTrip"></button><button data-tab="book" id="tBook"></button><button data-tab="set" id="tSet"></button></nav>
+    <button id="langBtn" aria-label="Language"></button>
+  </div>
+</header>
+
+<!-- shared scene -->
+<style>
+.scene{display:block;width:100%;height:var(--sh,300px);background:#cfe3ec}
+.scene-wrap{position:relative}
+:root[data-theme=dark] .scene{filter:brightness(.86) saturate(.95)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scene{filter:brightness(.86) saturate(.95)}}
+</style>
+
+<!-- HOME -->
+<style>
+.hhead{padding-block:28px 8px}
+.hhead h1{font-size:clamp(34px,8.4vw,60px);font-weight:800;letter-spacing:-.035em}
+.hhead h1 .w{display:block;font-weight:800;font-size:.62em;letter-spacing:-.01em;color:var(--mute);margin-top:10px}
+.hhead p{color:var(--mute);font-size:17px;max-width:34em;margin:16px 0 0}
+.setup{padding-block:22px 72px;display:grid;gap:26px}
+.q{display:grid;gap:10px}
+.q>b{font-size:16px}
+.segc{display:grid;grid-template-columns:1fr 1fr;background:var(--surf);border-radius:16px;padding:5px;gap:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.segc button{border-radius:12px;padding:10px 12px;text-align:left;display:grid;gap:1px;line-height:1.35}
+.segc button span{font-weight:700}
+.segc button small{font-size:13px}
+.segc button.on{background:var(--ink);color:var(--bg)}
+.segc button.on small{color:inherit;opacity:.75}
+.routes{display:grid;gap:0;background:var(--surf);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.rt{display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:left}
+.rt+.rt{border-top:1px solid var(--line)}
+.rt i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);flex:none}
+.rt.on i{box-shadow:inset 0 0 0 6px var(--ink)}
+.rt span{flex:1;display:grid;line-height:1.35}
+.rt[disabled]{color:var(--mute);cursor:default}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.two label{display:grid;gap:8px;font-weight:700}
+.two input{background:var(--surf);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:50px;font-weight:400}
+.two input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.startrow{display:grid;gap:10px;justify-items:start}
+.startrow .btn{background:var(--ink);color:var(--bg);font-size:18px;padding:15px 30px}
+</style>
+<main id="home" class="hide">
+  <div class="scene-wrap"><svg class="scene" id="homeScene" role="img" aria-label=""></svg></div>
+  <section class="wrap hhead"><h1 id="hTitle"></h1><p id="hSub"></p></section>
+  <section class="wrap setup">
+    <div class="q"><b id="qDir"></b><div class="segc" id="dirSeg"><button data-dir="w"><span id="dW"></span><small id="dWs"></small></button><button data-dir="e"><span id="dE"></span><small id="dEs"></small></button></div></div>
+    <div class="q"><b id="qLen"></b><div class="segc" id="lenSeg"><button data-len="15"><span id="l15"></span><small id="l15s"></small></button><button data-len="30"><span id="l30"></span><small id="l30s"></small></button></div></div>
+    <div class="q"><b id="qRoute"></b><div class="routes" id="routes"></div></div>
+    <div class="two"><label><span id="lStart"></span><input type="date" id="fDate"></label><label><span id="lName"></span><input type="text" id="fName" maxlength="40"></label></div>
+    <div class="startrow"><button class="btn" id="startBtn"></button><small id="dataNote"></small></div>
+  </section>
+</main>
+
+<!-- TRIP -->
+<style>
+.dayhead{padding-block:20px 4px}
+.dayhead .meta{color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.dayhead h2{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:clamp(26px,6.4vw,44px);letter-spacing:-.02em;margin-top:6px}
+.dayhead h2 .to{color:var(--accInk)}
+.tz{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:600;color:var(--accInk);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:4px 12px}
+.tz svg{width:16px;height:16px}
+.ribbon{padding-block:22px 6px}
+.rb{display:flex;gap:2px;align-items:flex-end;height:34px}
+.rb button{min-height:0;height:16px;border-radius:3px;padding:0;background:var(--c);opacity:.32;transition:height .2s,opacity .2s;position:relative}
+.rb button.done{opacity:1}
+.rb button.on{height:34px;opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+.rb button:hover{opacity:.8}
+.rlab{position:relative;height:20px;margin-top:8px;font-size:12px;color:var(--mute)}
+.rlab span{position:absolute;white-space:nowrap}
+.tally{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:15px}
+.tally b{font-family:var(--wide);font-stretch:112%;font-weight:800}
+.sec{padding-top:34px}
+.sec h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.sec>p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.m{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
+.ph{width:76px;height:76px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 10%,var(--surf));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 35%,transparent);color:var(--accInk)}
+.ph svg{width:26px;height:26px;opacity:.7}
+.ph img{width:100%;height:100%;object-fit:cover}
+.m b{font-size:17px;line-height:1.35;display:block}
+.m p{margin:3px 0 10px;color:var(--mute);font-size:15px;line-height:1.5}
+.m .st{font-weight:700;color:var(--ink);margin-right:6px}
+.acts{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.acts .btn{padding:8px 16px;font-size:15px;min-height:40px}
+.ok{display:inline-flex;align-items:center;gap:5px;color:var(--accInk);font-weight:700;font-size:15px;margin-right:6px}
+.ok svg{width:18px;height:18px}
+details.alt{margin-top:14px}
+details.alt summary{cursor:pointer;color:var(--accInk);font-weight:600;font-size:15px;padding:8px 0;list-style:none}
+details.alt summary::-webkit-details-marker{display:none}
+details.alt summary::before{content:"+";display:inline-block;width:1.2em;font-weight:800}
+details.alt[open] summary::before{content:"−"}
+details.alt .m{border-bottom:0;padding-top:6px}
+.lg{display:flex;gap:14px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.lg .tier{width:44px;flex:none;font-family:var(--wide);font-stretch:112%;font-weight:800;color:var(--accInk)}
+.lg .tier i{font-style:normal;opacity:.25}
+.lg div{flex:1;display:grid;line-height:1.4}
+.lg>svg{width:20px;height:20px;color:var(--mute);flex:none}
+.lg:hover>svg{color:var(--accInk)}
+textarea{width:100%;min-height:110px;background:var(--surf);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:14px;font-size:16px;line-height:1.6;resize:vertical;margin-top:4px}
+textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
+.tripend{height:80px}
+</style>
+<main id="trip" class="hide">
+  <div class="scene-wrap"><svg class="scene" id="tripScene" role="img" aria-label=""></svg></div>
+  <section class="wrap">
+    <div class="dayhead" id="dayhead"></div>
+    <div class="ribbon"><div class="rb" id="rb" role="group"></div><div class="rlab" id="rlab"></div><div class="tally" id="tally"></div></div>
+    <div id="daybody"></div>
+    <div class="tripend"></div>
+  </section>
+</main>
+
+<!-- BOOK -->
+<style>
+.bookbar{padding-block:26px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bookbar h2{font-size:30px;font-weight:800;margin-right:auto;letter-spacing:-.02em}
+.bookbar .btn{background:var(--ink);color:var(--bg)}
+.bookbar .btn.quiet{background:transparent;color:var(--ink)}
+.pnote{font-size:13px;color:var(--mute);width:100%;margin:0}
+.pages{display:grid;gap:24px;padding-bottom:80px}
+.page{background:#fff;color:#1b2430;aspect-ratio:8.5/11;width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;box-shadow:0 18px 40px -20px rgba(20,30,40,.45),0 0 0 1px rgba(20,30,40,.06);overflow:hidden}
+.cover svg{width:100%;height:48%;display:block}
+.cover .ct{flex:1;padding:7% 8% 7%;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-family:"Noto Serif KR",serif;font-size:clamp(30px,7.4vw,54px);font-weight:900;letter-spacing:-.02em;line-height:1.08}
+.cover .by{font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#5a6874}
+.cover .by b{color:#1b2430}
+.pd{padding:7% 7% 6%}
+.pd .no{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(40px,9vw,70px);line-height:.95}
+.pd h3{font-family:"Noto Serif KR",serif;font-size:clamp(18px,3.6vw,26px);font-weight:900;margin:8px 0 2px}
+.pd .meta{font-size:12px;color:#5a6874;border-bottom:1.5px solid #1b2430;padding-bottom:8px;margin-bottom:10px}
+.pg{flex:1;display:grid;gap:6px;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);min-height:0}
+.pg img{width:100%;height:100%;object-fit:cover;display:block}
+.pg img:first-child{grid-column:1/-1}
+.pg.one img{grid-row:1/-1}
+.pg .empty{grid-column:1/-1;display:grid;place-items:center;background:#f2f5f7;color:#8a96a0;font-size:14px;text-align:center;padding:10px}
+.pd .diary{font-family:"Noto Serif KR",serif;font-size:14px;margin-top:10px;line-height:1.6;color:#33404c}
+.endp{justify-content:center;align-items:center;gap:12px;text-align:center;padding:8%}
+.endp .big{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(40px,10vw,72px);line-height:1}
+@media print{header,.bookbar,#home,#trip,#set,.toast,.modal{display:none!important}#book{display:block!important}.pages{padding:0;gap:0}.page{box-shadow:none;max-width:none;break-after:page;margin:0;aspect-ratio:auto;height:100vh}body{background:#fff}}
+</style>
+<main id="book" class="hide">
+  <section class="wrap bookbar"><h2 id="bkTitle"></h2><button class="btn" id="pdfBtn"></button><button class="btn quiet" id="orderBtn"></button><p class="pnote" id="printNote"></p></section>
+  <section class="wrap pages" id="pages"></section>
+</main>
+
+<!-- SETTINGS -->
+<style>
+.setp{padding-block:28px 80px;display:grid;gap:0}
+.setp h2{font-size:30px;font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
+.opt{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line)}
+.opt p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.sw{width:54px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;min-height:32px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:var(--ink)}.sw.on::after{left:25px}
+#resetBtn{color:#b4372c}
+</style>
+<main id="set" class="hide">
+  <section class="wrap setp">
+    <h2 id="sTitle"></h2>
+    <div class="opt"><div><b id="sTest"></b><p id="sTestP"></p></div><button class="sw" id="testSw" role="switch" aria-checked="false" aria-label="Test mode"></button></div>
+    <div class="opt"><div><b id="sNew"></b><p id="sNewP"></p></div><button class="btn quiet" id="resetBtn"></button></div>
+    <div class="opt"><div><b>CrossBook 0.3</b><p id="sAbout"></p></div></div>
+  </section>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,22,30,.45);display:grid;place-items:end center;padding:12px}
+.modal .box{background:var(--surf);color:var(--ink);border-radius:22px;padding:24px 22px 18px;width:100%;max-width:440px;display:grid;gap:10px;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.modal h3{font-size:22px;font-weight:800}
+.modal p{margin:0;color:var(--mute)}
+.modal .ma{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media(min-width:700px){.modal{place-items:center}}
+.toast{width:max-content;max-width:90vw;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;z-index:60;text-align:center}
+</style>
+<div class="modal hide" id="modal"><div class="box" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div class="toast hide" id="toast" role="status"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" class="hide">
+
+<script>
+{
+/* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
+// [id, name, state, lat, lng, radius(m), ko, en]
+const LM = [
+["lsp","Liberty State Park","NJ",40.7041,-74.0549,700,"물 건너 자유의 여신상이 정면으로 보이는 곳. 대서양 쪽 첫(또는 마지막) 도장.","The Statue of Liberty across the water — your Atlantic stamp."],
+["lib","Liberty Bell","PA",39.9496,-75.1503,300,"미국 독립의 상징, 금이 간 자유의 종.","The cracked bell that rang for independence."],
+["ami","Amish Country, Bird-in-Hand","PA",40.0384,-76.1810,1500,"말이 끄는 마차가 지나가는 아미시 마을.","Horse-drawn buggies on country roads."],
+["pt","Point State Park","PA",40.4417,-80.0125,500,"세 강이 만나는 피츠버그의 큰 분수.","The fountain where Pittsburgh's three rivers meet."],
+["rr","Rock & Roll Hall of Fame","OH",41.5085,-81.6954,300,"이리 호숫가의 유리 피라미드 박물관.","The glass pyramid on Lake Erie."],
+["nd","Notre Dame Golden Dome","IN",41.7030,-86.2390,400,"노트르담 대학의 황금 돔.","The golden dome of Notre Dame."],
+["dun","Indiana Dunes","IN",41.6533,-87.0524,3000,"미시간 호숫가의 거대한 모래 언덕.","Giant sand dunes on Lake Michigan."],
+["bean","Cloud Gate","IL",41.8827,-87.6233,250,"시카고 하늘이 비치는 거대한 은색 조형물.","Chicago's sky in a giant silver mirror."],
+["beg","Begin Route 66 sign","IL",41.8794,-87.6245,250,"Route 66이 시작(끝)되는 표지판. 꼭 표지판과 함께!","Where Route 66 begins (or ends). Get the sign in frame."],
+["gem","Gemini Giant","IL",41.3075,-88.1452,400,"헬멧을 쓴 초록색 우주인 거인 동상.","The green rocket-man giant in a space helmet."],
+["pon","Route 66 Hall of Fame Museum","IL",40.8808,-88.6297,300,"벽화 마을 폰티악의 Route 66 박물관.","Route 66 museum in mural-covered Pontiac."],
+["lin","Lincoln Home","IL",39.7973,-89.6446,300,"링컨 대통령이 살던 집.","The only home Abraham Lincoln ever owned."],
+["cor","Chain of Rocks Bridge","MO",38.7605,-90.1700,900,"미시시피강 위, 22도로 꺾이는 옛 다리. 미시시피 배지!","The old bridge with a 22° bend over the Mississippi."],
+["arch","Gateway Arch","MO",38.6247,-90.1848,400,"서부로 가는 관문, 192m 스테인리스 아치.","The 630-ft steel gateway to the West."],
+["mer","Meramec Caverns","MO",38.2283,-91.0973,700,"Route 66 광고판으로 유명한 거대한 동굴.","The cave advertised on barns along the old road."],
+["dev","Devil's Elbow Bridge","MO",37.8478,-92.0627,500,"숲속 강 위의 빨간 철교.","A red truss bridge over a quiet river bend."],
+["pcs","Park Central Square","MO",37.2089,-93.2923,300,"Route 66라는 이름이 처음 정해진 '탄생지'.","The birthplace of Route 66."],
+["gal","Cars on the Route, Galena","KS",37.0757,-94.6394,300,"캔자스 13마일 구간의 옛 주유소와 녹슨 견인차.","Old gas station and rusty tow truck on Kansas' 13 miles."],
+["whale","Blue Whale of Catoosa","OK",36.1953,-95.7330,300,"연못 위에서 웃고 있는 파란 고래.","The smiling blue whale in the pond."],
+["barn","Arcadia Round Barn","OK",35.6618,-97.3274,300,"1898년에 지은 동그란 빨간 헛간.","An 1898 red barn that's perfectly round."],
+["pops","Pops 66","OK",35.6582,-97.3265,300,"밤이면 빛나는 거대한 탄산음료 병.","A giant soda bottle that glows at night."],
+["clm","Oklahoma Route 66 Museum","OK",35.5151,-98.9746,300,"클린턴의 Route 66 박물관.","The Route 66 museum in Clinton."],
+["udrop","U-Drop Inn","TX",35.2265,-100.2484,300,"아르데코 양식의 옛 주유소.","An art-deco gas station in Shamrock."],
+["cad","Cadillac Ranch","TX",35.1872,-101.9871,500,"땅에 거꾸로 박힌 캐딜락 10대. 스프레이 낙서도 OK.","Ten Cadillacs nose-down in a field. Bring spray paint."],
+["mid","Midpoint Café","TX",35.2741,-102.6648,300,"시카고와 LA의 정확히 중간 지점!","Exactly halfway between Chicago and LA."],
+["blue","Blue Swallow Motel","NM",35.1716,-103.7225,300,"제비 네온사인이 켜지는 밤에 찍으세요.","Shoot it at night when the swallow neon lights up."],
+["bh","Blue Hole","NM",34.9406,-104.6730,300,"사막 한가운데 사파이어색 샘.","A sapphire spring in the desert."],
+["sfp","Santa Fe Plaza","NM",35.6870,-105.9378,400,"어도비 흙집으로 둘러싸인 광장.","The plaza ringed by adobe buildings."],
+["aot","Albuquerque Old Town","NM",35.0961,-106.6698,500,"300년 된 올드타운과 성당.","The 300-year-old Old Town and church."],
+["aco","Acoma Sky City","NM",34.8964,-107.5817,1500,"절벽 위에 세워진 오래된 원주민 마을.","An ancient pueblo atop a mesa."],
+["pet","Petrified Forest","AZ",35.0849,-109.7895,2000,"돌이 된 나무와 페인티드 데저트.","Stone logs and the Painted Desert."],
+["win","Standin' on the Corner","AZ",35.0225,-110.6966,250,"윈슬로우 길모퉁이의 유명한 노래 속 장소.","The famous street corner in Winslow."],
+["met","Meteor Crater","AZ",35.0283,-111.0225,1500,"5만 년 전 운석이 만든 거대한 구덩이.","A mile-wide crater from a 50,000-year-old meteor."],
+["mat","Mather Point","AZ",36.0617,-112.1077,800,"그랜드캐니언을 처음 마주하는 전망대.","Your first look into the Grand Canyon."],
+["dvw","Desert View Watchtower","AZ",36.0441,-111.8261,600,"협곡 동쪽 끝의 돌 망루. 해 질 녘 추천.","The stone tower at the canyon's east end. Go at sunset."],
+["sel","Seligman","AZ",35.3256,-112.8749,1000,"Route 66을 되살린 작은 마을.","The little town that brought Route 66 back."],
+["hack","Hackberry General Store","AZ",35.3698,-113.7262,300,"빨간 콜벳과 옛 주유기가 있는 잡화점.","Old pumps and a red Corvette out front."],
+["oat","Oatman","AZ",35.0264,-114.3833,700,"야생 당나귀가 거리를 걷는 광산 마을.","A mining town where wild burros roam the street."],
+["roys","Roy's Motel & Cafe","CA",34.5583,-115.7444,300,"모하비 사막 한가운데 우뚝 선 간판.","The lonely sign in the Mojave."],
+["bot","Elmer's Bottle Tree Ranch","CA",34.6026,-117.3330,600,"유리병으로 만든 나무 숲.","A forest of trees made from glass bottles."],
+["wig","Wigwam Motel, Rialto","CA",34.1067,-117.3496,300,"원뿔 천막 모양 객실의 모텔.","Sleep in a concrete teepee."],
+["smp","Santa Monica Pier — End of the Trail","CA",34.0094,-118.4973,400,"Route 66의 끝(시작) 표지판. 태평양 도장!","The End of the Trail sign. Your Pacific stamp."],
+["gri","Griffith Observatory","CA",34.1184,-118.3004,400,"할리우드 사인과 LA 전체가 보이는 천문대.","LA and the Hollywood sign from the hilltop."],
+["hol","Hollywood Walk of Fame","CA",34.1016,-118.3267,500,"별 모양 이름판이 깔린 거리.","The sidewalk of stars."]
+];
+const L = {}; LM.forEach(a=>L[a[0]]={id:a[0],n:a[1],st:a[2],lat:a[3],lng:a[4],r:a[5],ko:a[6],en:a[7]});
+
+// towns: id: [name, state, lat, lng, [ [lodging, tier], ... ]]
+const TW = {
+jc:["Jersey City","NJ",40.7178,-74.0431,[["Exchange Place 주변 호텔","$$$"]]],
+phl:["Philadelphia","PA",39.9526,-75.1652,[["Old City 부티크 호텔","$$$"]]],
+lan:["Lancaster","PA",40.0379,-76.3055,[["Bird-in-Hand Family Inn","$$"]]],
+pit:["Pittsburgh","PA",40.4406,-79.9959,[["Omni William Penn Hotel","$$$"]]],
+cle:["Cleveland","OH",41.4993,-81.6944,[]],
+sb:["South Bend","IN",41.6764,-86.2520,[["Morris Inn (Notre Dame)","$$$"]]],
+chi:["Chicago","IL",41.8781,-87.6298,[["Palmer House Hilton","$$$"]]],
+pon:["Pontiac","IL",40.8809,-88.6298,[]],
+spi:["Springfield","IL",39.7817,-89.6501,[]],
+stl:["St. Louis","MO",38.6270,-90.1994,[["Drury Plaza Hotel at the Arch","$$"]]],
+leb:["Lebanon","MO",37.6806,-92.6638,[["Munger Moss Motel","$"]]],
+jop:["Joplin","MO",37.0842,-94.5133,[]],
+tul:["Tulsa","OK",36.1540,-95.9928,[["The Campbell Hotel","$$"]]],
+okc:["Oklahoma City","OK",35.4676,-97.5164,[["The Skirvin Hilton","$$$"]]],
+elk:["Elk City","OK",35.4120,-99.4043,[]],
+ama:["Amarillo","TX",35.2220,-101.8313,[["Big Texan Motel","$"]]],
+tuc:["Tucumcari","NM",35.1717,-103.7250,[["Blue Swallow Motel","$"],["Motel Safari","$"]]],
+saf:["Santa Fe","NM",35.6870,-105.9378,[["La Fonda on the Plaza","$$$"]]],
+abq:["Albuquerque","NM",35.0844,-106.6504,[]],
+gal:["Gallup","NM",35.5281,-108.7426,[["El Rancho Hotel","$"]]],
+hb:["Holbrook","AZ",34.9022,-110.1582,[["Wigwam Motel","$"]]],
+fla:["Flagstaff","AZ",35.1983,-111.6513,[["Hotel Monte Vista","$$"]]],
+gc:["Grand Canyon Village","AZ",36.0544,-112.1401,[["El Tovar Hotel","$$$"],["Bright Angel Lodge","$$"],["Mather Campground","$"]]],
+kin:["Kingman","AZ",35.1894,-114.0530,[]],
+nee:["Needles","CA",34.8481,-114.6141,[]],
+bar:["Barstow","CA",34.8958,-117.0173,[]],
+sbd:["San Bernardino","CA",34.1083,-117.2898,[["Wigwam Motel (Rialto)","$"]]],
+sm:["Santa Monica","CA",34.0195,-118.4912,[["Santa Monica 해변 호텔 지역","$$$"]]],
+la:["Los Angeles","CA",34.0522,-118.2437,[]]
+};
+// westbound segments: [from, to, miles, [landmarks], tzNote]
+const SEG = [
+["jc","phl",95,["lsp","lib"]],["phl","lan",70,["ami"]],["lan","pit",230,["pt"]],["pit","cle",135,["rr"]],
+["cle","sb",230,["nd"]],["sb","chi",100,["dun","bean"],"ec"],["chi","pon",105,["beg","gem","pon"]],["pon","spi",95,["lin"]],
+["spi","stl",100,["cor","arch"]],["stl","leb",180,["mer","dev"]],["leb","jop",125,["pcs","gal"]],["jop","tul",115,["whale"]],
+["tul","okc",110,["barn","pops"]],["okc","elk",110,["clm"]],["elk","ama",150,["udrop","cad"]],["ama","tuc",115,["mid","blue"],"cm"],
+["tuc","saf",175,["bh","sfp"]],["saf","abq",65,["aot"]],["abq","gal",140,["aco"]],["gal","hb",100,["pet"],"az"],
+["hb","fla",90,["win","met"]],["fla","gc",80,["mat"]],["gc","gc",50,["dvw"]],["gc","kin",170,["sel","hack"]],
+["kin","nee",75,["oat"],"ap"],["nee","bar",145,["roys"]],["bar","sbd",80,["bot","wig"]],["sbd","sm",75,["smp"]],
+["sm","la",20,["gri"]],["la","la",15,["hol"]]
+];
+const WEST_ORDER = SEG.flatMap(s=>s[3]);
+
+/* ---------- TEXT ---------- */
+const TX = {
+ko:{trip:"여정",book:"책",set:"설정",hTitle:'대서양에서 태평양까지,<br><em>한 권의 책</em>으로.',hSub:"코스를 따라 달리며 명소마다 인증샷을 찍으세요. 그 자리에 가야만 도장이 찍히고, 하루하루가 모여 여행이 끝나면 한 권의 포토북이 완성돼요.",lRoute:"루트",lDir:"출발 방향",lLen:"코스 길이",dW:"동부 출발 → 서쪽으로",dWs:"뉴저지 자유의 여신상 → 산타모니카",dE:"서부 출발 → 동쪽으로",dEs:"LA 할리우드 → 자유의 여신상",l15:"15일 코스",l15s:"하루 평균 약 210마일 · 핵심 명소 위주",l30:"30일 코스",l30s:"하루 평균 약 105마일 · 여유롭게",lStart:"출발일",lName:"책 표지에 들어갈 이름",namePh:"예: 우리 가족",start:"여정 시작하기",dataNote:"명소 좌표·숙소 정보는 시범 데이터예요. 출시 전에 하나씩 확인할 예정이에요.",
+r66:"Route 66 + 대서양 연결",r66s:"뉴저지 → 시카고 → LA · 약 3,300마일 · 8개 주 이상",r80:"중부 I-80",r90:"북부 I-90",soon:"준비 중",
+dayN:d=>`Day ${d}`,of:(a,b)=>`${a} / ${b}일`,miles:"마일",stamps:"도장",states:"주",drive:"운전",tzec:"시간대 변경: 동부 ↔ 중부",tzcm:"시간대 변경: 중부 ↔ 산악",tzaz:"애리조나는 서머타임 없음",tzap:"시간대 변경: 애리조나 ↔ 태평양",
+missions:"인증샷 미션",alt:"대체 미션",altN:t=>`${t} 마을 간판·표지판`,altP:"도로 폐쇄 등으로 미션 장소에 못 갈 때, 오늘 묵는 마을 이름이 보이는 간판을 찍어요.",verify:"인증하기",reshoot:"다시 찍기",got:"✓ 인증 완료",lodge:"오늘 밤 숙소",lodgeNote:"예약은 직접 해주세요. 누르면 지도에서 열려요.",map:"지도",diary:"오늘의 한 줄",diaryPh:"오늘 가장 기억에 남는 순간을 적어보세요. 책에 그대로 들어가요.",
+genMid:"중급 체인 호텔 (Hampton Inn·Holiday Inn Express 등)",genLow:"인터스테이트 출구 모텔 (Super 8·Motel 6 등)",
+checking:"위치 확인 중…",arrived:"도착 확인!",arrivedP:(n,d)=>`${n}에서 ${d} 떨어진 곳이에요. 이제 사진을 찍으세요.`,shoot:"사진 찍기",far:"아직 멀어요",farP:(n,d)=>`${n}까지 ${d} 남았어요. 반경 안에 들어오면 촬영 버튼이 열려요.`,nav:"길 안내",close:"닫기",
+noGps:"위치를 확인할 수 없어요",noGpsP:"위치 권한을 허용했는지 확인해 주세요. Claude 미리보기 화면에서는 위치 기능이 막혀 있어서, GitHub Pages에 올린 뒤에 실제로 작동해요.",useTest:"테스트 모드 켜기",testOn:"테스트 모드: GPS 없이 인증해요",
+saved:"도장 쾅! 책에 추가됐어요",dayDone:"오늘의 미션 완료! 🎉".replace(" 🎉",""),
+bkTitle:"나의 책",pdf:"PDF로 저장",order:"실물 포토북 주문",printNote:"미리보기 화면에서는 인쇄가 막혀 있어요. 앱을 GitHub Pages에 올리면 이 버튼으로 PDF 저장이 돼요.",orderT:"실물 포토북 주문",orderP:"다음 단계에서 인쇄 업체 API(Lulu·Prodigi 등)를 연결해 앱에서 바로 주문하고 집으로 받게 할 거예요.",
+coverK:"A CROSS-COUNTRY JOURNEY",coverT:"대서양에서<br>태평양까지",by:"지은이",empty:"아직 기록이 없어요",endT:"완주 기록",
+sTitle:"설정",sTest:"테스트 모드",sTestP:"GPS 확인 없이 인증해요. 집에서 기능을 시험할 때만 쓰세요. 테스트로 찍은 사진에는 TEST 표시가 남아요.",sNew:"새 여정 시작",sNewP:"지금 여정을 지우고 루트·방향·코스를 다시 골라요.",reset:"초기화",sAbout:"첫 버전: Route 66 + 대서양 연결 구간. I-80·I-90 루트, 로그인과 클라우드 저장, 실물 인쇄 주문은 다음 단계예요.",
+resetT:"여정을 초기화할까요?",resetP:"찍은 사진과 일기가 모두 지워져요. 되돌릴 수 없어요.",yes:"초기화",cancel:"취소",
+tripT:(dir,len)=>`${dir==='w'?'동→서':'서→동'} ${len}일 대륙횡단`,
+bdg:{first:"첫 도장",miss:"미시시피강",mid:"중간 지점",gc:"그랜드캐니언",k1:"1,000마일",s5:"5개 주",fin:"대륙 완주"}},
+en:{trip:"Trip",book:"Book",set:"Settings",hTitle:'Atlantic to Pacific,<br>in <em>one book</em>.',hSub:"Drive the course and take a photo at every landmark. Stamps only unlock on the spot, and when the trip ends, your days become a finished photo book.",lRoute:"Route",lDir:"Direction",lLen:"Course length",dW:"Start east → head west",dWs:"Statue of Liberty, NJ → Santa Monica",dE:"Start west → head east",dEs:"Hollywood, LA → Statue of Liberty",l15:"15-day course",l15s:"About 210 mi a day · the highlights",l30:"30-day course",l30s:"About 105 mi a day · take it slow",lStart:"Start date",lName:"Name for the book cover",namePh:"e.g. The Kim Family",start:"Start the journey",dataNote:"Landmark coordinates and lodging are sample data, to be verified before launch.",
+r66:"Route 66 + Atlantic link",r66s:"New Jersey → Chicago → LA · ~3,300 mi · 8+ states",r80:"Central I-80",r90:"Northern I-90",soon:"Coming soon",
+dayN:d=>`Day ${d}`,of:(a,b)=>`${a} of ${b} days`,miles:"miles",stamps:"stamps",states:"states",drive:"drive",tzec:"Time zone: Eastern ↔ Central",tzcm:"Time zone: Central ↔ Mountain",tzaz:"Arizona skips daylight saving",tzap:"Time zone: Arizona ↔ Pacific",
+missions:"Photo missions",alt:"Backup mission",altN:t=>`${t} town sign`,altP:"If a road closure keeps you from a mission, shoot a sign showing tonight's town name.",verify:"Check in",reshoot:"Retake",got:"✓ Stamped",lodge:"Tonight's stay",lodgeNote:"Book it yourself — tap to open in Maps.",map:"Map",diary:"Today in one line",diaryPh:"Write the moment you'll remember. It goes straight into your book.",
+genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Interstate-exit motel (Super 8, Motel 6…)",
+checking:"Checking location…",arrived:"You're here!",arrivedP:(n,d)=>`You're ${d} from ${n}. Take your photo.`,shoot:"Take photo",far:"Not there yet",farP:(n,d)=>`${d} to go to ${n}. The camera unlocks inside the circle.`,nav:"Directions",close:"Close",
+noGps:"Can't get your location",noGpsP:"Check that location access is allowed. The Claude preview blocks location; it works once the app is on GitHub Pages.",useTest:"Turn on test mode",testOn:"Test mode: check-in without GPS",
+saved:"Stamped! Added to your book",dayDone:"All of today's missions done!",
+bkTitle:"My book",pdf:"Save as PDF",order:"Order printed book",printNote:"Printing is blocked in this preview. Once the app is on GitHub Pages, this button saves a PDF.",orderT:"Printed photo book",orderP:"Next step: connect a print API (Lulu, Prodigi…) so you can order the book in the app and get it delivered.",
+coverK:"A CROSS-COUNTRY JOURNEY",coverT:"Atlantic<br>to Pacific",by:"By",empty:"Nothing here yet",endT:"The finish",
+sTitle:"Settings",sTest:"Test mode",sTestP:"Check in without GPS. Only for trying features at home. Test photos carry a TEST mark.",sNew:"Start a new trip",sNewP:"Clear this trip and choose route, direction and course again.",reset:"Reset",sAbout:"First version: Route 66 + Atlantic link. I-80 and I-90 routes, sign-in with cloud save, and printed book orders come next.",
+resetT:"Reset this trip?",resetP:"All photos and notes will be deleted. This can't be undone.",yes:"Reset",cancel:"Cancel",
+tripT:(dir,len)=>`${dir==='w'?'East → West':'West → East'} · ${len} days`,
+bdg:{first:"First stamp",miss:"Mississippi",mid:"Midpoint",gc:"Grand Canyon",k1:"1,000 miles",s5:"5 states",fin:"Coast to coast"}}
+};
+
+
+/* new copy */
+Object.assign(TX.ko,{trip:"오늘",book:"책",set:"설정",
+ hTitleW:(n)=>`뉴저지에서<br>산타모니카까지<span class="w">${n} days, 3,345 mi</span>`,hTitleE:(n)=>`LA에서<br>자유의 여신상까지<span class="w">${n} days, 3,345 mi</span>`,
+ hSub:"명소 44곳을 지나며 사진을 남기세요. 그 자리에 도착해야 사진을 찍을 수 있고, 다녀온 날들이 모여 한 권의 책이 됩니다.",
+ qDir:"어느 쪽에서 출발할까요?",qLen:"며칠 동안 달릴까요?",qRoute:"루트",dW:"동쪽에서 출발",dWs:"뉴저지 → 산타모니카",dE:"서쪽에서 출발",dEs:"LA → 뉴저지",l15:"15일",l15s:"하루 약 220마일",l30:"30일",l30s:"하루 약 110마일",
+ r66:"Route 66 + 대서양 구간",r66s:"뉴저지, 시카고를 지나 LA까지",soon:"준비 중",lStart:"출발일",lName:"책 표지 이름",namePh:"우리 가족",start:"여정 시작",
+ dataNote:"명소 좌표와 숙소는 시범 데이터예요. 출시 전에 확인할 예정이에요.",
+ dayOf:(a,b)=>`${a}일째 / ${b}일`,driven:"마일 달림",stampsN:"개 도장",statesN:"개 주",
+ missionsH:"오늘의 명소",missionsP:"도착하면 사진을 찍을 수 있어요.",verify:"사진 찍기",reshoot:"다시 찍기",route:"길찾기",gotT:"찍었어요",
+ altS:"명소에 갈 수 없나요?",altT:t=>`${t} 마을 간판 찍기`,altP:"도로가 막혔거나 문을 닫았다면, 오늘 묵는 마을 이름이 보이는 간판을 대신 찍으세요.",
+ lodgeH:"오늘 밤 숙소",lodgeP:"예약은 직접 해주세요. 누르면 지도에서 열려요.",diaryH:"오늘의 한 줄",
+ regions:{east:"동부 숲",plains:"대평원",desert:"사막",canyon:"협곡",coast:"해안"},
+ genHigh:"다운타운 호텔 (Marriott, Hilton 등)",genMid:"중급 체인 호텔 (Hampton Inn, Holiday Inn Express 등)",genLow:"고속도로 출구 모텔 (Super 8, Motel 6 등)",sceneAlt:"동부 숲에서 태평양 해안까지 이어지는 풍경 위를 달리는 차",
+ saved:"책에 추가했어요",dayDone:"오늘의 명소를 모두 찍었어요",bkTitle:"나의 책",coverT:"대서양에서<br>태평양까지",
+ sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
+Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
+ hTitleW:(n)=>`New Jersey<br>to Santa Monica<span class="w">${n} days, 3,345 mi</span>`,hTitleE:(n)=>`Los Angeles<br>to Lady Liberty<span class="w">${n} days, 3,345 mi</span>`,
+ hSub:"Take a photo at each of 44 landmarks. The camera opens only when you arrive, and the days you drive become a book.",
+ qDir:"Where do you start?",qLen:"How many days?",qRoute:"Route",dW:"Start in the east",dWs:"New Jersey to Santa Monica",dE:"Start in the west",dEs:"Los Angeles to New Jersey",l15:"15 days",l15s:"About 220 mi a day",l30:"30 days",l30s:"About 110 mi a day",
+ r66:"Route 66 + Atlantic stretch",r66s:"Through Chicago to LA",soon:"Coming later",lStart:"Start date",lName:"Name on the cover",namePh:"The Kim family",start:"Start the trip",
+ dataNote:"Landmark locations and lodging are sample data, to be checked before launch.",
+ dayOf:(a,b)=>`Day ${a} of ${b}`,driven:"miles driven",stampsN:" photos",statesN:" states",
+ missionsH:"Today's landmarks",missionsP:"The camera opens when you arrive.",verify:"Take photo",reshoot:"Retake",route:"Directions",gotT:"Done",
+ altS:"Can't reach a landmark?",altT:t=>`Photograph the ${t} town sign`,altP:"If a road is closed, photograph a sign with tonight's town name instead.",
+ lodgeH:"Where to sleep tonight",lodgeP:"Book it yourself; each opens in Maps.",diaryH:"Today in one line",
+ regions:{east:"Eastern hills",plains:"Plains",desert:"Desert",canyon:"Canyons",coast:"Coast"},
+ genHigh:"Downtown hotel (Marriott, Hilton…)",genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Highway-exit motel (Super 8, Motel 6…)",sceneAlt:"A car crossing a landscape from eastern forests to the Pacific coast",
+ saved:"Added to your book",dayDone:"All of today's landmarks done",bkTitle:"My book",coverT:"Atlantic<br>to Pacific",
+ sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+let S={lang:"ko",test:false,trip:null,tab:"trip"};
+try{const v=JSON.parse(localStorage.getItem("crossbook")||"null");if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem("crossbook",JSON.stringify(S))}catch(e){}};
+const t=k=>TX[S.lang][k];
+let draft={route:"r66",dir:"w",len:30};
+
+const P={};let db=null;
+function openDB(){return new Promise(res=>{try{const q=indexedDB.open("crossbook",1);q.onupgradeneeded=()=>q.result.createObjectStore("p");q.onsuccess=()=>{db=q.result;try{const cur=db.transaction("p").objectStore("p").openCursor();cur.onsuccess=e=>{const c=e.target.result;if(c){P[c.key]=c.value;c.continue()}else res()};cur.onerror=()=>res()}catch(e){res()}};q.onerror=()=>res()}catch(e){res()}})}
+function putP(k,v){P[k]=v;try{db&&db.transaction("p","readwrite").objectStore("p").put(v,k)}catch(e){}}
+function clearP(){for(const k in P)delete P[k];try{db&&db.transaction("p","readwrite").objectStore("p").clear()}catch(e){}}
+
+/* ---------- regions & palette ---------- */
+const REG_OF={NJ:"east",PA:"east",OH:"east",IN:"east",IL:"plains",MO:"plains",KS:"plains",OK:"plains",TX:"desert",NM:"desert",AZ:"canyon",CA:"coast"};
+const ORDER=["coast","canyon","desert","plains","east"]; // left (west) to right (east)
+const PAL={
+ east:{skyT:"#9cc9e0",skyH:"#e6f1e8",sun:"#fff4c7",sunY:150,far:"#9cc2a8",mid:"#6a9e80",near:"#3f7559",ground:"#4c7d5f",acc:"#2f6f55"},
+ plains:{skyT:"#8ebfde",skyH:"#f5e8c2",sun:"#ffe79a",sunY:190,far:"#cdb978",mid:"#d9b34c",near:"#b98d2c",ground:"#a98232",acc:"#8a6512"},
+ desert:{skyT:"#e88f6a",skyH:"#fbdcb4",sun:"#ffd98a",sunY:235,far:"#d48a6a",mid:"#b0533a",near:"#7d3526",ground:"#9c5638",acc:"#a3442b"},
+ canyon:{skyT:"#5d4f9e",skyH:"#f3a070",sun:"#ffc07a",sunY:285,far:"#c07a5c",mid:"#8f4339",near:"#5a2a36",ground:"#6e3a3a",acc:"#6b4aa8"},
+ coast:{skyT:"#e48f8c",skyH:"#fbd2ac",sun:"#ffb070",sunY:335,far:"#3f86b8",mid:"#2d6f9f",near:"#e2c49a",ground:"#d9b98c",acc:"#1f6aa3"}
+};
+const regionOfTown=id=>REG_OF[TW[id][1]];
+
+/* ---------- plan ---------- */
+function plan(dir,len){
+  let s=SEG.map(a=>({from:a[0],to:a[1],mi:a[2],lm:[...a[3]],tz:a[4]?[a[4]]:[]}));
+  if(dir==="e")s=s.reverse().map(a=>({from:a.to,to:a.from,mi:a.mi,lm:a.lm.slice().reverse(),tz:a.tz}));
+  if(len===15){const o=[];for(let i=0;i<s.length;i+=2){const a=s[i],b=s[i+1];o.push({from:a.from,to:b.to,mi:a.mi+b.mi,lm:[...a.lm,...b.lm],tz:[...a.tz,...b.tz]})}s=o}
+  s.forEach(d=>d.reg=regionOfTown(d.to));
+  // x on the panorama (0..5000, west at left)
+  const cnt={},idx={};s.forEach(d=>cnt[d.reg]=(cnt[d.reg]||0)+1);
+  const ordered=dir==="w"?s:[...s].reverse(); // west-to-east inside each region? we place by geography
+  s.forEach(d=>{const r=d.reg;idx[r]=(idx[r]||0)+1;let k=idx[r]-1;const n=cnt[r];const pos=dir==="w"?(n-1-k):k;d.x=ORDER.indexOf(r)*1000+(pos+.5)/n*1000});
+  return s;
+}
+const TOTAL=SEG.reduce((a,s)=>a+s[2],0);
+const days=()=>plan(S.trip.dir,S.trip.len);
+const key=id=>S.trip.id+"|"+id;
+const has=id=>!!P[key(id)];
+const dayDone=(d,i)=>d.lm.every(has)||has("alt"+i);
+function dayDate(i){const [y,m,d]=S.trip.date.split("-").map(Number);return new Date(y,m-1,d+i).toLocaleDateString(S.lang==="ko"?"ko-KR":"en-US",{month:"short",day:"numeric",weekday:"short"})}
+function hav(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const fmtD=m=>m<1609?`${Math.round(m*3.281).toLocaleString()} ft`:`${(m/1609.34).toFixed(m<16093?1:0)} mi`;
+const hrs=mi=>{const m=Math.round(mi/55*60);return S.lang==="ko"?`운전 약 ${Math.floor(m/60)}시간 ${m%60}분`:`about ${Math.floor(m/60)}h ${m%60}m driving`};
+const town=id=>TW[id][0];
+function setAcc(reg){document.documentElement.style.setProperty("--acc",PAL[reg].acc)}
+
+/* ---------- panorama (realistic illustration, rendered once to images) ---------- */
+function rng(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))}
+function mix(a,b,k){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,"0")).join("")}
+function vnoise(r,n=64){const k=Array.from({length:n},r);return x=>{const i=Math.floor(x),f=x-i,a=k[((i%n)+n)%n],b=k[(((i+1)%n)+n)%n],u=(1-Math.cos(f*Math.PI))/2;return a+(b-a)*u}}
+function fbm(r,oct=4){const ns=Array.from({length:oct},()=>vnoise(r));return x=>{let s=0,a=1,t=0;for(let o=0;o<oct;o++){s+=ns[o](x*2**o)*a;t+=a;a/=2}return s/t}}
+const f1=n=>n.toFixed(1);
+/* a natural ridge line, closed down to y=600 */
+function ridge(x0,x1,base,amp,scale,r,oct=4,step=6){const n=fbm(r,oct);let d=`M${x0},600L${x0},${f1(base-amp*n(x0/scale))}`;for(let x=x0+step;x<=x1;x+=step)d+=`L${x},${f1(base-amp*n(x/scale))}`;return d+`L${x1},600Z`}
+/* stepped canyon terraces */
+function terraces(x0,x1,base,amp,levels,scale,r){const n=fbm(r,3);let y=base-amp*Math.round(n(x0/scale)*levels)/levels,d=`M${x0},600L${x0},${f1(y)}`;for(let x=x0+5;x<=x1;x+=5){const tgt=base-amp*Math.round(n(x/scale)*levels)/levels;y+=Math.max(-9,Math.min(9,tgt-y));d+=`L${x},${f1(y+(r()-.5)*1.6)}`}return d+`L${x1},600Z`}
+function strata(x0,x1,yTop,yBot,col,r,op=.35){let g="";for(let y=yTop+8;y<yBot;y+=7+r()*9)g+=`<rect x="${x0}" y="${f1(y)}" width="${x1-x0}" height="${f1(1+r()*2.2)}" fill="${col}" opacity="${(op*(.5+r()*.6)).toFixed(2)}"/>`;return g}
+/* monument-valley butte: talus fan, lit and shadow cliff faces, cap rock, strata */
+function butte(x,w,h,base,c,r,id){const tt=base-h*.34,top=base-h,j=()=>(r()-.5)*5;
+  const cliff=`M${x+j()},${tt}L${x+3},${top+8}L${x+6},${top}L${x+w-6},${top}L${x+w-3},${top+8}L${x+w+j()},${tt}Z`;
+  let g=`<path d="M${x-w*.65},${base}Q${x-w*.1},${base-2} ${x},${tt}L${x+w},${tt}Q${x+w*1.1},${base-2} ${x+w*1.65},${base}Z" fill="${c.talus}"/>`;
+  g+=`<path d="M${x-w*.65},${base}Q${x-w*.1},${base-2} ${x},${tt}L${x+w*.5},${tt}Q${x+w*.3},${base-h*.1} ${x+w*.1},${base}Z" fill="${c.talusL}" opacity=".6"/>`;
+  g+=`<clipPath id="${id}"><path d="${cliff}"/></clipPath><path d="${cliff}" fill="${c.lit}"/><g clip-path="url(#${id})"><rect x="${x+w*.58}" y="${top-4}" width="${w}" height="${h}" fill="${c.shade}"/>${strata(x-4,x+w+4,top+10,tt,c.line,r,.45)}`;
+  for(let k=0;k<5;k++){const gx=x+w*(.1+r()*.8);g+=`<rect x="${f1(gx)}" y="${top+12}" width="${f1(1.5+r()*2)}" height="${f1(h*.5*r()+10)}" fill="${c.line}" opacity=".3"/>`}
+  g+=`</g><rect x="${x+4}" y="${top}" width="${w-8}" height="5" fill="${c.cap}"/>`;return g}
+/* broadleaf tree */
+function tree(x,y,s,c,r){const t=`<rect x="${f1(x-1.6*s)}" y="${f1(y-10*s)}" width="${f1(3.2*s)}" height="${f1(10*s)}" fill="#4a3a2c"/>`;let g=t;
+  const n=4+Math.floor(r()*3);for(let i=0;i<n;i++){const cx=x+(r()-.5)*16*s,cy=y-14*s-r()*14*s,rr=(7+r()*5)*s;g+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(rr)}" fill="${c[0]}"/>`}
+  g+=`<ellipse cx="${f1(x)}" cy="${f1(y-11*s)}" rx="${f1(12*s)}" ry="${f1(4*s)}" fill="${c[1]}" opacity=".7"/>`;
+  for(let i=0;i<3;i++)g+=`<circle cx="${f1(x-5*s+r()*6*s)}" cy="${f1(y-26*s-r()*8*s)}" r="${f1((3+r()*3)*s)}" fill="${c[2]}" opacity=".85"/>`;return g}
+function conifer(x,y,s,col,r){const h=(30+r()*22)*s,w=h*.32;return `<path d="M${f1(x)},${f1(y-h)}L${f1(x+w)},${f1(y-2)}L${f1(x-w)},${f1(y-2)}Z" fill="${col}"/><path d="M${f1(x)},${f1(y-h)}L${f1(x+w)},${f1(y-2)}L${f1(x)},${f1(y-2)}Z" fill="#000" opacity=".14"/>`}
+function palm(x,y,h,r){const lean=(r()-.5)*30,tx=x+lean,ty=y-h;let g=`<path d="M${x-4},${y}Q${x+lean*.2},${y-h*.5} ${tx},${ty}L${tx+3},${ty}Q${x+lean*.2+5},${y-h*.5} ${x+4},${y}Z" fill="#6b5240"/>`;
+  for(let k=0;k<12;k++){const yy=y-k*h/12;g+=`<rect x="${f1(x+lean*(k/12)**1.6-4)}" y="${f1(yy)}" width="8" height="1.4" fill="#4d3a2c" opacity=".5"/>`}
+  const fr=[[-1,.15],[-.8,-.35],[-.4,-.7],[.05,-.85],[.45,-.65],[.85,-.3],[1,.2],[-.95,.45],[.95,.5]];
+  fr.forEach(([dx,dy])=>{const L=h*.42*(.8+r()*.3),ex=tx+dx*L,ey=ty+dy*L*.7+L*.35,mx=tx+dx*L*.55,my=ty+dy*L*.6-10;g+=`<path d="M${f1(tx)},${f1(ty)}Q${f1(mx)},${f1(my)} ${f1(ex)},${f1(ey)}" fill="none" stroke="#3f5a35" stroke-width="5" stroke-linecap="round"/><path d="M${f1(tx)},${f1(ty)}Q${f1(mx)},${f1(my)} ${f1(ex)},${f1(ey)}" fill="none" stroke="#2d4427" stroke-width="12" stroke-dasharray="2 4" stroke-linecap="round" opacity=".7"/>`});
+  return g}
+function cloud(x,y,s,op){let g=`<g opacity="${op}" filter="url(#soft)">`;[[0,0,40],[34,-12,34],[66,0,38],[30,8,40],[-30,8,26],[96,8,26]].forEach(([dx,dy,rr])=>g+=`<circle cx="${x+dx*s}" cy="${y+dy*s}" r="${rr*s}" fill="#fff"/>`);return g+`<ellipse cx="${x+30*s}" cy="${y+24*s}" rx="${100*s}" ry="${12*s}" fill="#e8eef3"/></g>`}
+
+const SKY={coast:["#6c8fc0","#f6c7a6"],canyon:["#5f7fbf","#f2c9a2"],desert:["#5f93c8","#f3dcbc"],plains:["#5c9fd6","#eae4cc"],east:["#5a9ad4","#dcebef"]};
+function skySVG(){
+  const r=rng(7);let s=`<svg xmlns="http://www.w3.org/2000/svg" width="5000" height="600" viewBox="0 0 5000 600"><defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="t" x1="0" x2="1">`;
+  ORDER.forEach((k,i)=>s+=`<stop offset="${(i*1000+500)/5000}" stop-color="${SKY[k][0]}"/>`);s+=`</linearGradient><linearGradient id="h" x1="0" x2="1">`;
+  ORDER.forEach((k,i)=>s+=`<stop offset="${(i*1000+500)/5000}" stop-color="${SKY[k][1]}"/>`);
+  s+=`</linearGradient><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#fff"/></linearGradient><mask id="m"><rect width="5000" height="600" fill="url(#v)"/></mask></defs><rect width="5000" height="600" fill="url(#t)"/><rect width="5000" height="600" fill="url(#h)" mask="url(#m)"/>`;
+  for(let x=60;x<5000;x+=180+r()*260){const reg=ORDER[Math.min(4,Math.floor(x/1000))],dry=reg==="desert"||reg==="canyon";if(dry&&r()<.55)continue;s+=cloud(x,110+r()*140,.55+r()*.7,(dry?.55:.85).toFixed(2))}
+  return s+`</svg>`}
+
+function landSVG(){
+  const r=rng(66);let D=`<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><filter id="rough" x="0" y="-10%" width="100%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".02 .06" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .55 0"/></filter>`;
+  const grad=(id,a,b)=>{D+=`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;return `url(#${id})`};
+  let g="";const parts=[];const haze=(c,k,reg)=>mix(c,SKY[reg][1],k);
+
+  /* ===== COAST 0-1150 ===== */
+  g+=`<path d="${ridge(-60,520,372,58,240,r)}" fill="${haze("#6f8a7a",.55,"coast")}"/>`;
+  g+=`<path d="${ridge(-60,380,392,34,120,r)}" fill="${haze("#5c7560",.3,"coast")}"/>`;
+  g+=`<rect x="-60" y="372" width="1260" height="80" fill="${grad("sea","#8fb8cf","#2b6f9e")}"/>`;
+  g+=`<rect x="-60" y="372" width="1260" height="2" fill="#fff" opacity=".5"/>`;
+  for(let y=378;y<446;y+=3+((y-372)/14)){const n=4+Math.floor(r()*5);for(let k=0;k<n;k++)g+=`<rect x="${f1(-60+r()*1240)}" y="${f1(y)}" width="${f1(20+r()*80*(y-360)/60)}" height="${f1(.8+(y-372)/45)}" rx="1" fill="#fff" opacity="${(.12+r()*.25).toFixed(2)}"/>`}
+  // Santa Monica pier with Ferris wheel
+  const px0=560,px1=900,pd=430;g+=`<g fill="#3d4652">`;for(let x=px0;x<=px1;x+=14)g+=`<rect x="${x}" y="${pd}" width="2.4" height="${448-pd}"/>`;
+  g+=`<rect x="${px0-30}" y="${pd-3}" width="${px1-px0+30}" height="5"/><rect x="740" y="${pd-22}" width="70" height="20"/><rect x="600" y="${pd-14}" width="40" height="12"/>`;
+  const wx=690,wy=pd-44,wr=34;g+=`</g><g stroke="#3d4652" fill="none"><circle cx="${wx}" cy="${wy}" r="${wr}" stroke-width="2.6"/><circle cx="${wx}" cy="${wy}" r="${wr*.7}" stroke-width="1"/>`;
+  for(let a=0;a<12;a++){const t=a*Math.PI/6;g+=`<line x1="${wx}" y1="${wy}" x2="${f1(wx+wr*Math.cos(t))}" y2="${f1(wy+wr*Math.sin(t))}" stroke-width="1"/>`}
+  g+=`<path d="M${wx-14},${pd}L${wx},${wy}L${wx+14},${pd}" stroke-width="3"/></g>`;
+  for(let a=0;a<12;a++){const t=a*Math.PI/6;g+=`<circle cx="${f1(wx+wr*Math.cos(t))}" cy="${f1(wy+wr*Math.sin(t))}" r="2.6" fill="${["#e4574b","#f1c24b","#4fa3d9"][a%3]}"/>`}
+  g+=`<path d="M780,${pd-22}Q800,${pd-60} 830,${pd-30}Q850,${pd-55} 880,${pd-2}" fill="none" stroke="#3d4652" stroke-width="2.4"/>`;
+  g+=`<path d="M-60,446Q200,440 400,447T800,444T1200,447L1200,476L-60,476Z" fill="${grad("sand","#e8d0a6","#d6b48a")}"/>`;
+  g+=`<path d="M-60,446Q200,440 400,447T800,444T1200,447L1200,451Q800,449 400,452T-60,451Z" fill="#fff" opacity=".75"/>`;
+  [[70,180],[150,150],[230,170],[960,175],[1040,150]].forEach(([x,h])=>g+=palm(x,470,h,r));
+
+  parts.push(g);g="";
+  /* ===== CANYON 1000-2150 (Grand Canyon terraces) ===== */
+  let cg=`<path d="${terraces(960,2160,330,26,3,150,r)}" fill="${haze("#c79a92",.45,"canyon")}"/>`;
+  cg+=`<path d="${terraces(960,2160,356,40,4,110,r)}" fill="${haze("#b8735c",.3,"canyon")}"/>`+`<g clip-path="url(#cl1)">${strata(960,2160,320,420,"#7a3b2c",r,.3)}</g>`;
+  D+=`<clipPath id="cl1"><path d="${terraces(960,2160,356,40,4,110,rng(3))}"/></clipPath>`;
+  cg+=`<path d="${terraces(960,2160,388,58,5,90,r)}" fill="#a2523b"/>`;
+  cg+=`<path d="${terraces(960,2160,418,46,4,70,r)}" fill="#7c3a2b"/>`;
+  g+=`<g filter="url(#rough)">${cg}</g>`;
+  g+=`<path d="${ridge(960,2160,440,10,40,r,3)}" fill="#8f5a3f"/>`;
+  for(let k=0;k<26;k++){const x=1000+r()*1150;g+=`<ellipse cx="${f1(x)}" cy="${f1(436+r()*6)}" rx="${f1(6+r()*8)}" ry="${f1(4+r()*3)}" fill="#4d5a37" opacity=".9"/>`}
+
+  parts.push(g);g="";
+  /* ===== DESERT 2000-3150 (Monument Valley, Cadillac Ranch) ===== */
+  g+=`<path d="${terraces(1960,3160,372,30,2,200,r)}" fill="${haze("#c98668",.5,"desert")}" filter="url(#rough)"/>`;
+  const bc={talus:"#b8694a",talusL:"#d08b66",lit:"#c65f3c",shade:"#8a3a24",line:"#6d2a1a",cap:"#9c4a2d"};
+  g+=`<g filter="url(#rough)">`+butte(2140,70,160,428,bc,r,"b1")+butte(2330,150,120,430,bc,r,"b2")+butte(2600,46,190,428,bc,r,"b3")+butte(2700,40,150,430,bc,r,"b4")+butte(2900,190,95,432,bc,r,"b5")+`</g>`;
+  g+=`<path d="${ridge(1960,3160,446,6,30,r,3)}" fill="#b4643e"/>`;
+  for(let k=0;k<10;k++){const x=3040+k*9;g+=`<g transform="rotate(-55 ${x} 450)"><rect x="${x-3}" y="438" width="7" height="16" rx="2" fill="${["#e05a4b","#f0c34e","#5ba2d8","#7fc07a","#e98bc0"][k%5]}"/></g>`}
+  for(let k=0;k<40;k++){const x=2000+r()*1150;g+=`<circle cx="${f1(x)}" cy="${f1(448+r()*20)}" r="${f1(1.5+r()*3)}" fill="#6b7a4c" opacity=".8"/>`}
+
+  parts.push(g);g="";
+  /* ===== PLAINS 3000-4150 (Gateway Arch, farms, Chicago) ===== */
+  g+=`<path d="${ridge(2960,4160,404,10,80,r,3)}" fill="${haze("#7d8c5a",.5,"plains")}"/>`;
+  for(let x=2990;x<4150;x+=9+r()*10)g+=tree(x,406,.45+r()*.2,[haze("#5d7a43",.45,"plains"),haze("#40582e",.45,"plains"),haze("#7f9a58",.45,"plains")],r);
+  // Gateway Arch (catenary)
+  {const ax=3260,aw=120,ah=170,ab=408;let o=`M${ax-aw/2},${ab}`,i=`M${ax-aw/2+9},${ab}`;for(let k=0;k<=40;k++){const t=-1+k/20,x=ax+t*aw/2,y=ab-ah*(1.4-Math.cosh(t*.9))/(1.4-1);}
+   const cat=(w,h)=>{let d="";for(let k=0;k<=40;k++){const t=-1+k/20,x=ax+t*w/2,y=ab-h*(Math.cosh(0.95)-Math.cosh(t*0.95))/(Math.cosh(0.95)-1);d+=(k?"L":"M")+f1(x)+","+f1(y)}return d};
+   g+=`<path d="${cat(aw,ah)}" fill="none" stroke="${grad("steel","#f4f6f8","#9aa5ae")}" stroke-width="9"/><path d="${cat(aw,ah)}" fill="none" stroke="#7d8790" stroke-width="2" transform="translate(3,0)"/>`}
+  // fields
+  g+=`<rect x="2960" y="412" width="1200" height="34" fill="${grad("wheat","#e1bd5b","#c89a36")}"/>`;
+  for(let y=414;y<446;y+=3.2)g+=`<rect x="2960" y="${f1(y)}" width="1200" height=".9" fill="#a57b22" opacity=".35"/>`;
+  // farm: barn, silo, windmill
+  const fx=3560;g+=`<path d="M${fx},412L${fx},388L${fx+18},376L${fx+36},388L${fx+36},412Z" fill="#a8342a"/><path d="M${fx},388L${fx+18},376L${fx+36},388" fill="none" stroke="#f2ede4" stroke-width="2"/><rect x="${fx+12}" y="398" width="12" height="14" fill="none" stroke="#f2ede4" stroke-width="1.6"/><rect x="${fx+42}" y="360" width="16" height="52" fill="#c9cdd0"/><path d="M${fx+42},360Q${fx+50},348 ${fx+58},360Z" fill="#aeb5ba"/><rect x="${fx+58}" y="360" width="4" height="52" fill="#9ea6ad"/>`;
+  const wmx=3700;g+=`<path d="M${wmx-8},412L${wmx},350L${wmx+8},412" fill="none" stroke="#6d6a66" stroke-width="2"/><g stroke="#6d6a66" stroke-width="1.4">`;for(let a=0;a<12;a++){const t=a*Math.PI/6;g+=`<line x1="${wmx}" y1="350" x2="${f1(wmx+15*Math.cos(t))}" y2="${f1(350+15*Math.sin(t))}"/>`}g+=`</g><path d="M${wmx},350L${wmx+24},346L${wmx+24},354Z" fill="#6d6a66"/>`;
+  // Chicago skyline (hazy) near plains/east edge
+  {const base=410;let sk="";[[3860,30,70],[3878,14,110],[3893,22,150],[3896,4,175],[3911,4,170],[3916,26,95],[3944,18,124],[3964,24,84],[3990,16,108],[4008,28,66]].forEach(([x,w,h])=>sk+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h}"/>`);g+=`<g fill="${haze("#5d6b7a",.55,"plains")}">${sk}</g>`}
+
+  parts.push(g);g="";
+  /* ===== EAST 4000-5000 (Appalachian ridges, forest, NYC + Liberty) ===== */
+  g+=`<path d="${ridge(3960,4800,350,70,260,r)}" fill="${haze("#5f7d8c",.6,"east")}"/>`;
+  g+=`<path d="${ridge(3960,4800,372,60,170,r)}" fill="${haze("#4d6d6a",.45,"east")}"/>`;
+  g+=`<path d="${ridge(3960,4800,396,40,120,r)}" fill="${haze("#456b4a",.25,"east")}"/>`;
+  for(let x=4000;x<4780;x+=7+r()*8){const y=408+r()*10;g+=r()<.3?conifer(x,y,.6,"#2f4f37",r):tree(x,y,.55+r()*.35,["#3f6b3e","#2c4f2d","#6c9a55"],r)}
+  // NYC harbor + skyline + Statue of Liberty
+  g+=`<rect x="4700" y="404" width="420" height="44" fill="${grad("hb","#8db4c8","#3e7596")}"/>`;
+  {let sk="";const base=404;[[4760,22,60],[4784,16,92],[4802,26,74],[4830,12,170],[4834,4,190],[4846,24,110],[4872,18,84],[4892,28,64],[4922,20,96],[4944,30,54]].forEach(([x,w,h])=>sk+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h}"/>`);g+=`<g fill="${haze("#5e6c7d",.5,"east")}">${sk}</g>`}
+  {const lx=4975,ly=440;g+=`<g fill="#6aa392"><path d="M${lx-16},${ly}L${lx-12},${ly-30}L${lx+12},${ly-30}L${lx+16},${ly}Z" fill="#9a8f7f"/><path d="M${lx-9},${ly-30}L${lx-6},${ly-58}Q${lx},${ly-66} ${lx+5},${ly-58}L${lx+8},${ly-30}Z"/><circle cx="${lx}" cy="${ly-66}" r="4.5"/><path d="M${lx-4},${ly-70}L${lx},${ly-78}L${lx+4},${ly-70}Z"/><path d="M${lx+3},${ly-60}L${lx+9},${ly-88}L${lx+12},${ly-87}L${lx+7},${ly-58}Z"/><path d="M${lx+7},${ly-92}L${lx+14},${ly-92}L${lx+11},${ly-86}Z" fill="#e8b84a"/></g>`}
+
+  parts.push(g);g="";
+  const R=[[-80,1180],[940,2180],[1940,3180],[2940,4180],[3940,5080]];
+  parts.forEach((p,i)=>{const [a,b]=R[i],w=b-a,fl=i===0?0:200/w,fr=i===4?0:200/w;D+=`<linearGradient id="mg${i}" gradientUnits="userSpaceOnUse" x1="${a}" x2="${b}" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${i===0?1:0}"/><stop offset="${fl}" stop-color="#fff"/><stop offset="${1-fr}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="${i===4?1:0}"/></linearGradient><mask id="mk${i}" maskUnits="userSpaceOnUse" x="-200" y="0" width="5400" height="600"><rect x="${a}" y="0" width="${w}" height="600" fill="url(#mg${i})"/></mask>`;g+=`<g mask="url(#mk${i})">${p}</g>`});
+  /* ===== ground, road, texture ===== */
+  D+=`<linearGradient id="gG" x1="0" x2="1">`;[["coast","#d6b48a"],["canyon","#9a6a4a"],["desert","#b06a46"],["plains","#8d8a44"],["east","#4e7449"]].forEach(([k,c],i)=>D+=`<stop offset="${(i*1000+500)/5000}" stop-color="${c}"/>`);D+=`</linearGradient>`;
+  g+=`<rect x="0" y="452" width="5000" height="148" fill="url(#gG)"/><rect x="0" y="452" width="5000" height="148" fill="#000" opacity=".08"/>`;
+  g+=`<rect x="0" y="474" width="5000" height="44" fill="#3b4047"/><rect x="0" y="476" width="5000" height="2.5" fill="#e9edf0" opacity=".7"/><rect x="0" y="513" width="5000" height="2.5" fill="#e9edf0" opacity=".7"/><line x1="0" y1="495.5" x2="5000" y2="495.5" stroke="#f2c14e" stroke-width="3" stroke-dasharray="28 24"/>`;
+  g+=`<rect x="0" y="452" width="5000" height="148" filter="url(#grain)" opacity=".45"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="5000" height="600" viewBox="0 0 5000 600"><defs>${D}</defs>${g}</svg>`;
+}
+let IMG=null;
+function panoImgs(){if(IMG)return IMG;const mk=s=>{try{return URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}))}catch(e){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}};return IMG={sky:mk(skySVG()),land:mk(landSVG())}}
+function sun(x){const k=Math.max(0,Math.min(1,x/5000)),y=345-k*200,c=mix("#ffa866","#fff6d6",k);return `<circle cx="${f1(x)}" cy="${f1(y)}" r="110" fill="${c}" opacity=".28"/><circle cx="${f1(x)}" cy="${f1(y)}" r="40" fill="${c}"/>`}
+function car(x,flip,sc=1){const f=flip?`translate(${x},0) scale(-1,1) translate(${-x},0)`:"";return `<g transform="${f}"><g transform="translate(${f1(x-36*sc)},${f1(508-39*sc)}) scale(${sc.toFixed(3)})"><ellipse cx="39" cy="39" rx="38" ry="3.5" fill="#000" opacity=".28"/><path d="M4,31 L4,21 Q5,15 14,13.5 L25,3.5 Q28.5,.5 34,.5 L53,.5 Q58,.5 61,5 L67,13 Q74,14.5 75,21 L75,31Z" fill="#e14b3b"/><path d="M4,24 L75,24 L75,31 L4,31Z" fill="#b8392c"/><path d="M27,5.5 L34,3.5 L51,3.5 L56.5,12.5 L23,12.5Z" fill="#a9d2e8"/><path d="M40,3.5 L41,12.5" stroke="#b8392c" stroke-width="2"/><rect x="70" y="17" width="5" height="4" rx="1.5" fill="#ffe08a"/><rect x="4" y="17" width="4" height="4" rx="1" fill="#ffb0a3"/><circle cx="19" cy="31" r="7.5" fill="#22272e"/><circle cx="60" cy="31" r="7.5" fill="#22272e"/><circle cx="19" cy="31" r="3" fill="#c9d3da"/><circle cx="60" cy="31" r="3" fill="#c9d3da"/></g></g>`}
+function sceneH(svg){const w=svg.clientWidth||400;return Math.round(Math.min(400,Math.max(230,w*.6)))}
+function drawScene(svg,cx,opts={}){
+  const im=panoImgs(),h=sceneH(svg);svg.style.setProperty("--sh",h+"px");
+  const cw=svg.clientWidth||400,win=Math.min(5000,Math.round(440*cw/h));
+  const x0=Math.max(0,Math.min(5000-win,cx-win/2));
+  if(!svg.querySelector(".land")){svg.innerHTML=`<image class="sky" href="${im.sky}" x="0" y="0" width="5000" height="600" preserveAspectRatio="none"/><g class="sun"></g><image class="land" href="${im.land}" x="0" y="0" width="5000" height="600" preserveAspectRatio="none"/><g class="marks"></g><g class="car"></g>`}
+  svg.setAttribute("viewBox",`${f1(x0)} 120 ${win} 440`);svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+  svg.querySelector(".sun").innerHTML=sun(x0+win*.72);
+  let marks="";if(opts.days){opts.days.forEach((d,i)=>{const on=i===opts.cur;marks+=`<line x1="${d.x}" y1="${on?428:452}" x2="${d.x}" y2="474" stroke="#fff" stroke-width="${on?3:2}" opacity=".9"/><circle cx="${d.x}" cy="${on?424:450}" r="${on?7:4}" fill="${dayDone(d,i)?PAL[d.reg].acc:"#fff"}" stroke="#fff" stroke-width="2"/>`})}
+  svg.querySelector(".marks").innerHTML=marks;
+  const sc=Math.max(1,64*win/(76*cw));svg.querySelector(".car").innerHTML=car(cx,opts.flip,sc);
+}
+
+/* ---------- home ---------- */
+let anim=0;
+function playHome(){
+  const svg=$("#homeScene");cancelAnimationFrame(anim);
+  const westward=draft.dir==="w";const start=westward?4700:300,end=westward?600:4400;
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(still){drawScene(svg,end,{flip:!westward});return}
+  const t0=performance.now(),dur=7000;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;drawScene(svg,start+(end-start)*e,{flip:!westward});if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+function renderHome(replay){
+  $("#hTitle").innerHTML=draft.dir==="w"?t("hTitleW")(draft.len):t("hTitleE")(draft.len);
+  $("#homeScene").setAttribute("aria-label",t("sceneAlt"));
+  document.querySelectorAll("#dirSeg button").forEach(b=>{const on=b.dataset.dir===draft.dir;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  document.querySelectorAll("#lenSeg button").forEach(b=>{const on=+b.dataset.len===draft.len;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  $("#routes").innerHTML=[["r66",t("r66"),t("r66s"),false],["r80","I-80",t("soon"),true],["r90","I-90",t("soon"),true]]
+    .map(([id,n,s,dis])=>`<button class="rt ${draft.route===id?'on':''}" data-route="${id}" ${dis?'disabled':''} aria-pressed="${draft.route===id}"><i></i><span><b>${n}</b><small>${s}</small></span></button>`).join("");
+  if(replay)playHome();
+}
+
+/* ---------- trip ---------- */
+function progress(){const D=days();let mi=0,st=new Set(),n=0;D.forEach((d,i)=>{if(d.lm.some(has)||has("alt"+i))mi+=d.mi;d.lm.forEach(id=>{if(has(id)){n++;st.add(L[id].st)}});if(has("alt"+i)){n++;st.add(TW[d.to][1])}});return{mi,st,n}}
+function renderTrip(){
+  const D=days(),tr=S.trip,i=tr.cur,d=D[i];setAcc(d.reg);
+  $("#tripScene").setAttribute("aria-label",t("sceneAlt"));
+  drawScene($("#tripScene"),d.x,{days:D,cur:i,flip:tr.dir==="e"});
+  const same=d.from===d.to;
+  $("#dayhead").innerHTML=`<div class="meta"><span>${t("dayOf")(i+1,D.length)}</span><span>${dayDate(i)}</span><span class="w" style="font-stretch:100%">${d.mi} mi</span><span>${hrs(d.mi)}</span></div>
+    <h2>${same?`<span class="to">${esc(town(d.to))}</span>`:`${esc(town(d.from))}<br><span class="to">${esc(town(d.to))}</span>`}</h2>
+    ${d.tz.map(z=>`<div class="tz">${ic("i-clock")}${t("tz"+z)}</div>`).join(" ")}${S.test?`<div class="tz">${t("testOn")}</div>`:""}`;
+  // ribbon
+  $("#rb").innerHTML=D.map((x,j)=>`<button style="flex:${x.mi} 1 0;--c:${PAL[x.reg].acc}" class="${j===i?'on':''} ${dayDone(x,j)?'done':''}" data-day="${j}" aria-label="Day ${j+1}: ${esc(town(x.to))}" aria-current="${j===i}"></button>`).join("");
+  let acc=0,labs="",last="";const tot=D.reduce((a,x)=>a+x.mi,0);
+  D.forEach(x=>{if(x.reg!==last){labs+=`<span style="left:${acc/tot*100}%;${acc/tot>.8?'transform:translateX(-60%)':''}">${t("regions")[x.reg]}</span>`;last=x.reg}acc+=x.mi});
+  $("#rlab").innerHTML=labs;
+  const g=progress();
+  $("#tally").innerHTML=`<span><b>${g.mi.toLocaleString()}</b> / ${tot.toLocaleString()} ${t("driven")}</span><span><b>${g.n}</b>${t("stampsN")}</span><span><b>${g.st.size}</b>${t("statesN")}</span>`;
+  renderDay();
+}
+function renderDay(){
+  const D=days(),i=S.trip.cur,d=D[i],to=TW[d.to];
+  const row=(id,name,desc,st,p,isAlt)=>`<div class="m"><div class="ph">${p?`<img src="${p.img}" alt="${esc(name)}">`:ic("i-cam")}</div><div><b>${esc(name)}</b><p>${st?`<span class="st">${st}</span>`:""}${esc(desc)}</p><div class="acts">${p?`<span class="ok">${ic("i-check")}${t("gotT")}${p.test?" (TEST)":""}</span><button class="btn quiet" data-v="${id}">${t("reshoot")}</button>`:`<button class="btn" data-v="${id}">${ic("i-cam")}${t("verify")}</button>`}${isAlt?"":`<a class="btn quiet" href="https://maps.apple.com/?daddr=${L[id].lat},${L[id].lng}" target="_blank" rel="noopener">${t("route")}</a>`}</div></div></div>`;
+  const ms=d.lm.map(id=>{const l=L[id];return row(id,l.n,l[S.lang],l.st,P[key(id)],false)}).join("");
+  const ap=P[key("alt"+i)];
+  const alt=`<details class="alt" ${ap?"open":""}><summary>${t("altS")}</summary>${row("alt"+i,t("altT")(to[0]),t("altP"),"",ap,true)}</details>`;
+  let lg=[...to[4]];const tiers=lg.map(x=>x[1]);
+  [["$$$",t("genHigh")],["$$",t("genMid")],["$",t("genLow")]].forEach(([tr_,n])=>{if(lg.length<3&&!tiers.includes(tr_))lg.push([n,tr_,1])});
+  lg.sort((a,b)=>b[1].length-a[1].length);
+  const lodge=lg.slice(0,3).map(([n,tier,gen])=>{const q=gen?`hotels near ${to[0]}, ${to[1]}`:`${n}, ${to[0]}, ${to[1]}`;return `<a class="lg" href="https://maps.apple.com/?q=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span class="tier" aria-label="${tier}">${tier}<i>${"$$$".slice(tier.length)}</i></span><div><b>${esc(n)}</b><small>${esc(to[0])}, ${to[1]}</small></div>${ic("i-pin")}</a>`}).join("");
+  const diary=(S.trip.diary||{})[i]||"";
+  $("#daybody").innerHTML=`<div class="sec"><h3>${t("missionsH")}</h3><p>${t("missionsP")}</p>${ms}${alt}</div>
+   <div class="sec"><h3>${t("lodgeH")}</h3><p>${t("lodgeP")}</p>${lodge}</div>
+   <div class="sec"><h3>${t("diaryH")}</h3><textarea id="diary" maxlength="400" placeholder="${esc(t("diaryPh"))}" aria-label="${esc(t("diaryH"))}">${esc(diary)}</textarea></div>`;
+}
+
+/* ---------- book ---------- */
+function renderBook(){
+  const D=days(),tr=S.trip,g=progress();
+  let html=`<article class="page cover"><svg id="coverScene" role="img" aria-label="${esc(t("sceneAlt"))}"></svg><div class="ct"><h1>${t("coverT")}</h1><div class="by"><span>${t("by")} <b>${esc(tr.name||"CrossBook")}</b></span><span>${dayDate(0)} – ${dayDate(D.length-1)}</span></div></div></article>`;
+  D.forEach((d,i)=>{const ph=[...d.lm,"alt"+i].map(id=>P[key(id)]).filter(Boolean).slice(0,5),dia=(tr.diary||{})[i];
+    html+=`<article class="page pd"><div class="no" style="color:${PAL[d.reg].acc}">${String(i+1).padStart(2,"0")}</div><h3>${d.from===d.to?esc(town(d.to)):esc(town(d.from))+" – "+esc(town(d.to))}</h3><div class="meta">${dayDate(i)}, ${d.mi} mi. ${d.lm.map(id=>esc(L[id].n)).join(", ")}</div><div class="pg ${ph.length===1?'one':''}">${ph.length?ph.map(p=>`<img src="${p.img}" alt="">`).join(""):`<div class="empty">${t("empty")}</div>`}</div>${dia?`<div class="diary">“${esc(dia)}”</div>`:""}</article>`});
+  html+=`<article class="page endp"><div class="big">${g.mi.toLocaleString()} mi</div><div>${g.n}${t("stampsN")}, ${g.st.size}${t("statesN")}, ${D.length} days</div></article>`;
+  $("#pages").innerHTML=html;
+  const svg=$("#coverScene"),cx=tr.dir==="w"?560:4440,im=panoImgs();svg.setAttribute("viewBox",`${cx-560} 140 1120 420`);svg.setAttribute("preserveAspectRatio","xMidYMid slice");svg.innerHTML=`<image href="${im.sky}" width="5000" height="600" preserveAspectRatio="none"/>${sun(cx+300)}<image href="${im.land}" width="5000" height="600" preserveAspectRatio="none"/>`+car(cx,tr.dir==="e",2.2);
+}
+
+/* ---------- shell ---------- */
+function applyText(){
+  document.documentElement.lang=S.lang;
+  $("#langBtn").textContent=S.lang==="ko"?"English":"한국어";
+  $("#tTrip").textContent=t("trip");$("#tBook").textContent=t("book");$("#tSet").textContent=t("set");
+  ["hSub","qDir","qLen","qRoute","dW","dWs","dE","dEs","l15","l15s","l30","l30s","lStart","lName","dataNote","bkTitle","printNote","sTitle","sTest","sTestP","sNew","sNewP","sAbout"].forEach(k=>{const e=document.getElementById(k);if(e)e.textContent=t(k)});
+  $("#startBtn").textContent=t("start");$("#fName").placeholder=t("namePh");
+  $("#pdfBtn").textContent=t("pdf");$("#orderBtn").textContent=t("order");$("#resetBtn").textContent=t("reset");
+}
+function show(replay){
+  applyText();const has_=!!S.trip;
+  $("#nav").classList.toggle("hide",!has_);
+  ["home","trip","book","set"].forEach(id=>$("#"+id).classList.add("hide"));
+  if(!has_){document.documentElement.style.removeProperty("--acc");$("#home").classList.remove("hide");renderHome(replay);return}
+  cancelAnimationFrame(anim);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
+  $("#"+S.tab).classList.remove("hide");
+  if(S.tab==="trip")renderTrip();else setAcc(days()[S.trip.cur].reg);
+  if(S.tab==="book")renderBook();
+  if(S.tab==="set"){$("#testSw").classList.toggle("on",S.test);$("#testSw").setAttribute("aria-checked",S.test)}
+}
+function modal(h,p,acts){
+  $("#toast").classList.add("hide");
+  $("#mbox").innerHTML=`<h3>${h}</h3><p>${p}</p><div class="ma">${acts.map((a,i)=>a.href?`<a class="btn ${a.cls||''}" href="${a.href}" target="_blank" rel="noopener" data-i="${i}">${a.label}</a>`:`<button class="btn ${a.cls||''}" data-i="${i}">${a.label}</button>`).join("")}</div>`;
+  $("#modal").classList.remove("hide");
+  $("#mbox").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const a=acts[+b.dataset.i];closeM();a.fn&&a.fn()});
+  const f=$("#mbox .ma :last-child");f&&f.focus();
+}
+const closeM=()=>$("#modal").classList.add("hide");
+let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.remove("hide");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hide"),2600)}
+
+/* ---------- check-in ---------- */
+let pending=null;
+function target(id){if(id.startsWith("alt")){const i=+id.slice(3),tw=TW[days()[i].to];return{id,n:tw[0],st:tw[1],lat:tw[2],lng:tw[3],r:25000,day:i}}return Object.assign({day:S.trip.cur},L[id])}
+function verify(id){
+  const g=target(id);
+  const ready=(lat,lng,test)=>{pending={g,lat,lng,test};modal(t("arrived"),t("arrivedP")(esc(g.n),fmtD(hav(lat,lng,g.lat,g.lng))),[{label:t("close"),cls:"quiet"},{label:ic("i-cam")+t("verify"),fn:()=>$("#cam").click()}])};
+  if(S.test){ready(g.lat,g.lng,true);return}
+  if(!navigator.geolocation){noGps();return}
+  toast(t("checking"));
+  try{navigator.geolocation.getCurrentPosition(pos=>{const{latitude:la,longitude:lo}=pos.coords,dist=hav(la,lo,g.lat,g.lng);if(dist<=g.r)ready(la,lo,false);else modal(t("far"),t("farP")(esc(g.n),fmtD(dist-g.r)),[{label:t("close"),cls:"quiet"},{label:t("route"),href:`https://maps.apple.com/?daddr=${g.lat},${g.lng}`}])},noGps,{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}catch(e){noGps()}
+}
+function noGps(){modal(t("noGps"),t("noGpsP"),[{label:t("close"),cls:"quiet"},{label:t("useTest"),fn:()=>{S.test=true;save();show();toast(t("testOn"))}}])}
+function stampImg(file,info){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const M=1600;let w=im.naturalWidth,h=im.naturalHeight;const sc=Math.min(1,M/Math.max(w,h));w=Math.round(w*sc);h=Math.round(h*sc);
+    const band=Math.round(Math.max(w,h)*.08),c=document.createElement("canvas");c.width=w;c.height=h+band;const x=c.getContext("2d");
+    x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,w,h);
+    const fs=Math.round(band*.3);x.fillStyle="#1b2430";x.font=`700 ${fs}px "Pretendard Variable",Archivo,sans-serif`;x.fillText(info.l1,band*.3,h+band*.46,w-band*2.2);
+    x.fillStyle="#5a6874";x.font=`500 ${Math.round(fs*.74)}px "Pretendard Variable",Archivo,sans-serif`;x.fillText(info.l2,band*.3,h+band*.78,w-band*2.2);
+    x.fillStyle=info.acc;x.font=`800 ${Math.round(fs*1.15)}px Archivo,sans-serif`;x.textAlign="right";x.fillText("DAY "+info.day,w-band*.3,h+band*.62);
+    if(info.test){x.fillStyle="rgba(180,55,44,.9)";x.font=`800 ${fs}px Archivo,sans-serif`;x.fillText("TEST",w-band*.3,band*.6)}
+    URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.82))};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
+$("#cam").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f||!pending)return;const{g,lat,lng,test}=pending;pending=null;
+  const now=new Date(),ts=now.toLocaleString(S.lang==="ko"?"ko-KR":"en-US",{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  try{const img=await stampImg(f,{l1:`${g.n}, ${g.st}`,l2:`${ts}   ${lat.toFixed(4)}, ${lng.toFixed(4)}`,day:g.day+1,test,acc:PAL[days()[g.day].reg].acc});
+    putP(key(g.id),{img,t:now.getTime(),lat,lng,test});renderTrip();toast(days()[S.trip.cur].lm.every(has)?t("dayDone"):t("saved"))}
+  catch(err){toast(S.lang==="ko"?"사진을 열 수 없어요. 다른 사진을 골라 주세요.":"That photo couldn't be opened. Choose another one.")}
+});
+
+/* ---------- events ---------- */
+$("#langBtn").addEventListener("click",()=>{S.lang=S.lang==="ko"?"en":"ko";save();show(false)});
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;$("#toast").classList.add("hide");S.tab=b.dataset.tab;save();show();scrollTo(0,0)});
+$("#routes").addEventListener("click",e=>{const b=e.target.closest("[data-route]");if(!b||b.disabled)return;draft.route=b.dataset.route;renderHome(false)});
+$("#dirSeg").addEventListener("click",e=>{const b=e.target.closest("[data-dir]");if(!b)return;const ch=draft.dir!==b.dataset.dir;draft.dir=b.dataset.dir;renderHome(ch)});
+$("#lenSeg").addEventListener("click",e=>{const b=e.target.closest("[data-len]");if(!b)return;draft.len=+b.dataset.len;renderHome(false)});
+function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+$("#startBtn").addEventListener("click",()=>{S.trip={id:"t"+Date.now(),route:draft.route,dir:draft.dir,len:draft.len,date:$("#fDate").value||todayStr(),name:$("#fName").value.trim(),cur:0,diary:{}};S.tab="trip";save();show();scrollTo(0,0)});
+$("#rb").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;S.trip.cur=+b.dataset.day;save();renderTrip()});
+$("#rb").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();const n=days().length;S.trip.cur=Math.max(0,Math.min(n-1,S.trip.cur+(e.key==="ArrowRight"?1:-1)));save();renderTrip();$("#rb .on").focus()});
+$("#daybody").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)verify(b.dataset.v)});
+$("#daybody").addEventListener("input",e=>{if(e.target.id==="diary"){S.trip.diary=S.trip.diary||{};S.trip.diary[S.trip.cur]=e.target.value;save()}});
+$("#testSw").addEventListener("click",()=>{S.test=!S.test;save();show()});
+$("#resetBtn").addEventListener("click",()=>modal(t("resetT"),t("resetP"),[{label:t("cancel"),cls:"quiet"},{label:t("yes"),fn:()=>{clearP();S.trip=null;S.tab="trip";save();show(true);scrollTo(0,0)}}]));
+$("#pdfBtn").addEventListener("click",()=>{try{window.print()}catch(e){toast(t("printNote"))}});
+$("#orderBtn").addEventListener("click",()=>modal(t("orderT"),t("orderP"),[{label:t("close"),cls:"quiet"}]));
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.trip)playHome();else if(S.tab==="trip")renderTrip()},150)});
+$("#fDate").value=todayStr();
+show(true);
+openDB().then(()=>{if(S.trip)show()});
+}
+</script>
+</body>
+</html>
