@@ -138,6 +138,51 @@ header nav button.on{color:var(--ink);background:var(--surf);box-shadow:0 1px 2p
 .tz{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:600;color:var(--accInk);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:4px 12px}
 .tz svg{width:16px;height:16px}
 .ribbon{padding-block:22px 6px}
+.tprog{padding-block:18px 4px}
+.tprog .tp1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tprog .tp1 b{font-weight:800;font-size:15px}
+.tprog .badge{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--accInk,var(--acc));white-space:nowrap}
+.tprog .bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent);margin:10px 0 6px;overflow:hidden}
+.tprog .bar i{display:block;height:100%;border-radius:4px;background:var(--acc);transition:width .4s}
+.tprog small{color:var(--mute);font-size:13px}
+.rgw{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rgw::-webkit-scrollbar{display:none}
+.rg{display:flex;gap:8px;padding:12px max(16px,calc((100vw - 760px)/2)) 14px;width:max-content}
+.rc{flex:none;width:92px;border-radius:14px;padding:0 0 9px;background:color-mix(in srgb,var(--c) 11%,var(--bg));color:var(--c);border:1.5px solid transparent;overflow:hidden;transition:width .25s;cursor:pointer}
+.rc.cur{width:206px;border-color:var(--c)}
+.rc .rim{height:46px;background:var(--c) center/cover no-repeat;position:relative}
+.rc.cur .rim{height:70px}
+.rc .rim span{position:absolute;left:8px;bottom:5px;color:#fff;font-weight:800;font-size:12.5px;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+.rc .rim::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.rc .rim span{z-index:1}
+.rc .tcard{display:none;margin:8px 8px 0;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.rc.cur .tcard{display:block}.rc .tcard b{display:block;font-size:13.5px}
+.rc .dots{display:flex;flex-wrap:wrap;gap:5px;padding:8px 8px 0}
+.rc .dots button{width:26px;height:26px;min-height:0;border-radius:50%;padding:0;font-size:11.5px;font-weight:700;border:1.5px solid var(--c);background:transparent;color:var(--c);display:flex;align-items:center;justify-content:center}
+.rc .dots button.done{background:var(--c);color:#fff}
+.rc .dots button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+.drive{border:1.5px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:16px;overflow:hidden;margin-top:6px}
+.drive .dayhead{padding:14px 16px 12px}
+.drive .dayhead h2{font-size:clamp(19px,5vw,26px);font-stretch:112%;display:flex;align-items:center;gap:10px;margin-top:8px}
+.drive .dayhead h2{flex-wrap:wrap;row-gap:2px}.drive .dayhead h2 .ln{flex:1 1 90px;min-width:90px;display:flex;align-items:center;gap:6px}.drive .dayhead h2 .ln::before,.drive .dayhead h2 .ln::after{content:"";flex:1;border-top:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.drive .dayhead h2 .ln em{font-family:var(--sans,inherit);font-stretch:100%;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+.drive .dayhead .meta{font-size:13.5px}
+.dfoot{padding:12px 16px 14px;display:grid;gap:10px}
+.dfoot .pos{display:flex;align-items:center;gap:8px;font-size:14px}
+.dfoot .pos svg{width:18px;height:18px;color:var(--acc);flex:none}
+.dfoot .pbar{height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;width:70px}.dfoot .pbar i{display:block;height:100%;background:var(--acc)}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl>li{display:grid;grid-template-columns:62px 20px minmax(0,1fr);gap:8px;position:relative;padding-bottom:12px}
+.tl>li::before{content:"";position:absolute;left:79px;top:18px;bottom:-4px;width:2px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.tl>li:last-child::before{display:none}
+.tl .tm{font-size:12.5px;color:var(--mute);text-align:right;padding-top:3px;font-variant-numeric:tabular-nums}
+.tl .nd{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--bg);margin-top:3px;position:relative;z-index:1}
+.tl .nd.ok{background:var(--acc);border-color:var(--acc)}
+.tl .nd.now{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tl .ep{border:1.5px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:12px;padding:9px 12px}
+.tl .ep b{display:block;font-size:15px}.tl .ep small{color:var(--mute);font-size:13px}
+.tl .ep a{color:inherit}
+.tl .m{margin:0}
+.tl .nowtag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--acc);margin-left:6px}
 .rb{display:flex;gap:2px;align-items:flex-end;height:34px}
 .rb button{min-height:0;height:16px;border-radius:3px;padding:0;background:var(--c);opacity:.32;transition:height .2s,opacity .2s;position:relative}
 .rb button.done{opacity:1}
@@ -192,10 +237,14 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .btn.line{background:transparent;color:var(--accInk);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 45%,transparent)}
 </style>
 <main id="trip" class="hide">
-  <div class="scene-wrap" id="tripHero"><svg class="scene" id="tripScene" role="img" aria-label=""></svg><div class="hph"></div><div class="phcap"><span class="cap"></span><a class="cr" target="_blank" rel="noopener"></a></div></div>
+  <section class="wrap tprog" id="tprog"></section>
+  <div class="rgw"><div class="rg" id="rb" role="group"></div></div>
   <section class="wrap">
-    <div class="dayhead" id="dayhead"></div>
-    <div class="ribbon"><div class="rb" id="rb" role="group"></div><div class="rlab" id="rlab"></div><div class="tally" id="tally"></div></div>
+    <div class="drive">
+      <div class="dayhead" id="dayhead"></div>
+      <div class="scene-wrap" id="tripHero"><svg class="scene" id="tripScene" role="img" aria-label=""></svg><div class="hph"></div><div class="phcap"><span class="cap"></span><a class="cr" target="_blank" rel="noopener"></a></div></div>
+      <div class="dfoot" id="dfoot"></div>
+    </div>
     <div id="daybody"></div>
     <div class="tripend"></div>
   </section>
@@ -359,7 +408,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 
 <script>
 {
-const APP_VERSION="0.14.0";
+const APP_VERSION="0.15.0";
 /* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
 // [id, name, state, lat, lng, radius(m), ko, en]
 const LM = [
@@ -495,7 +544,7 @@ Object.assign(TX.ko,{trip:"오늘",book:"책",set:"설정",
  qDir:"어느 쪽에서 출발할까요?",qLen:"며칠 동안 달릴까요?",qRoute:"루트",dW:"동쪽에서 출발",dWs:"뉴저지 → 산타모니카",dE:"서쪽에서 출발",dEs:"LA → 뉴저지",l15:"15일",l15s:"하루 약 220마일",l30:"30일",l30s:"하루 약 110마일",
  r66:"Route 66 + 대서양 구간",r66s:"뉴저지, 시카고를 지나 LA까지",soon:"준비 중",lStart:"출발일",lName:"책 표지 이름",namePh:"우리 가족",start:"여정 시작",
  dataNote:"명소 좌표와 숙소는 시범 데이터예요. 출시 전에 확인할 예정이에요.",
- dayOf:(a,b)=>`${a}일째 / ${b}일`,driven:"마일 달림",stampsN:"개 도장",statesN:"개 주",
+ dayOf:(a,b)=>`${a}일째 / ${b}일`,miDone:(a,b)=>`${a} mi 달림 · ${b} mi 남음`,planH:"일정",planP:"출발 시간 오전 8:30, 시속 55마일, 명소마다 35분 머무는 기준의 예상 시간이에요.",depT:"출발",depP:"기름 가득, 간식 챙기기",arrT:"도착 · 오늘 밤 숙소",arrP:"아래 추천 숙소 보기",openRoute:"구글 지도에서 길 찾기",nowTag:"다음",posT:(p,m)=>`지금 오늘 경로의 ${p}% · ${m} mi 남음`,todayW:"오늘",driven:"마일 달림",stampsN:"개 도장",statesN:"개 주",
  missionsH:"오늘의 명소",missionsP:"도착하면 사진을 찍을 수 있어요.",verify:"사진 찍기",reshoot:"다시 찍기",route:"길찾기",gotT:"찍었어요",
  altS:"명소에 갈 수 없나요?",altT:t=>`${t} 마을 간판 찍기`,altP:"도로가 막혔거나 문을 닫았다면, 오늘 묵는 마을 이름이 보이는 간판을 대신 찍으세요.",
  lodgeH:"오늘 밤 숙소",lodgeP:"예약은 직접 해주세요. 누르면 구글 지도에서 열려요.",diaryH:"오늘의 한 줄",
@@ -509,7 +558,7 @@ Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  qDir:"Where do you start?",qLen:"How many days?",qRoute:"Route",dW:"Start in the east",dWs:"New Jersey to Santa Monica",dE:"Start in the west",dEs:"Los Angeles to New Jersey",l15:"15 days",l15s:"About 220 mi a day",l30:"30 days",l30s:"About 110 mi a day",
  r66:"Route 66 + Atlantic stretch",r66s:"Through Chicago to LA",soon:"Coming later",lStart:"Start date",lName:"Name on the cover",namePh:"The Kim family",start:"Start the trip",
  dataNote:"Landmark locations and lodging are sample data, to be checked before launch.",
- dayOf:(a,b)=>`Day ${a} of ${b}`,driven:"miles driven",stampsN:" photos",statesN:" states",
+ dayOf:(a,b)=>`Day ${a} of ${b}`,miDone:(a,b)=>`${a} mi driven · ${b} mi to go`,planH:"Plan",planP:"Estimated times: leave 8:30 AM, 55 mph, 35 minutes at each landmark.",depT:"Depart",depP:"Full tank, snacks packed",arrT:"Arrive · tonight’s stay",arrP:"See lodging below",openRoute:"Route in Google Maps",nowTag:"Next",posT:(p,m)=>`${p}% of today’s drive · ${m} mi left`,todayW:"Today",driven:"miles driven",stampsN:" photos",statesN:" states",
  missionsH:"Today's landmarks",missionsP:"The camera opens when you arrive.",verify:"Take photo",reshoot:"Retake",route:"Directions",gotT:"Done",
  altS:"Can't reach a landmark?",altT:t=>`Photograph the ${t} town sign`,altP:"If a road is closed, photograph a sign with tonight's town name instead.",
  lodgeH:"Where to sleep tonight",lodgeP:"Book it yourself; each opens in Google Maps.",diaryH:"Today in one line",
@@ -820,27 +869,42 @@ function archiveTrip(){if(!S.trip)return;S.old=(S.old||[]).filter(x=>x.id!==S.tr
 
 /* ---------- trip ---------- */
 function progress(){const D=days();let mi=0,st=new Set(),n=0;D.forEach((d,i)=>{if(d.lm.some(has)||has("alt"+i))mi+=d.mi;d.lm.forEach(id=>{if(has(id)){n++;st.add(L[id].st)}});if(has("alt"+i)){n++;st.add(TW[d.to][1])}});return{mi,st,n}}
+function todayIdx(){if(!S.trip||!S.trip.date)return -1;const [y,m,dd]=S.trip.date.split("-").map(Number);const n=Math.floor((new Date().setHours(0,0,0,0)-new Date(y,m-1,dd))/864e5);return n>=0&&n<days().length?n:-1}
 function renderTrip(){
   const D=days(),tr=S.trip,i=tr.cur,d=D[i];setAcc(d.reg);
   $("#tripScene").setAttribute("aria-label",t("sceneAlt"));
-  drawScene($("#tripScene"),d.x,{days:D,cur:i,flip:tr.dir==="e"});tripHero();
+  const ti=todayIdx(),g=progress(),tot=D.reduce((a,x)=>a+x.mi,0);
+  $("#tprog").innerHTML=`<div class="tp1"><b>${esc(tr.name||t("r66"))}</b><span class="badge">${t("dayOf")(i+1,D.length)} · ${t("regions")[d.reg]}</span></div><div class="bar"><i style="width:${(g.mi/tot*100).toFixed(1)}%"></i></div><small>${t("miDone")(g.mi.toLocaleString(),(tot-g.mi).toLocaleString())} · ${g.n}${t("stampsN")} · ${g.st.size}${t("statesN")}</small>`;
+  const runs=[];D.forEach((x,j)=>{const l=runs[runs.length-1];if(l&&l.r===x.reg)l.d.push(j);else runs.push({r:x.reg,d:[j]})});
+  $("#rb").innerHTML=runs.map(g_=>{const on=g_.d.includes(i),c=PAL[g_.r].acc,pid=g_.d.flatMap(j=>D[j].lm).find(id=>PH[id]);
+    return `<div class="rc ${on?'cur':''}" style="--c:${c}" data-day="${on?i:g_.d[0]}"><div class="rim" style="${pid?`background-image:url('${PH[pid].u}')`:""}"><span>${esc(t("regions")[g_.r])}</span></div>${on?`<div class="tcard">${t("dayOf")(i+1,D.length)}${i===ti?" · "+t("todayW"):""}<b>${esc(town(d.from))} → ${esc(town(d.to))}</b>${d.mi} mi</div>`:""}<div class="dots">${g_.d.map(j=>`<button class="${dayDone(D[j],j)?'done':''} ${j===i?'on':''}" data-day="${j}" aria-label="Day ${j+1}: ${esc(town(D[j].to))}" aria-current="${j===i}">${j+1}</button>`).join("")}</div></div>`}).join("");
+  requestAnimationFrame(()=>{const c=$("#rb .rc.cur"),w=$(".rgw");if(c&&w)w.scrollTo({left:c.offsetLeft-(w.clientWidth-c.offsetWidth)/2,behavior:"smooth"})});
   const same=d.from===d.to;
-  $("#dayhead").innerHTML=`<div class="meta"><span>${t("dayOf")(i+1,D.length)}</span><span>${dayDate(i)}</span><span class="w" style="font-stretch:100%">${d.mi} mi</span><span>${hrs(d.mi)}</span></div>
-    <h2>${same?`<span class="to">${esc(town(d.to))}</span>`:`${esc(town(d.from))}<br><span class="to">${esc(town(d.to))}</span>`}</h2>
+  $("#dayhead").innerHTML=`<div class="meta"><span>${dayDate(i)}</span><span>${d.mi} mi</span><span>${hrs(d.mi)}</span></div>
+    <h2>${same?`<span class="to">${esc(town(d.to))}</span>`:`<span>${esc(town(d.from))}</span><span class="ln"><em>Route 66</em></span><span class="to">${esc(town(d.to))}</span>`}</h2>
     ${d.tz.map(z=>`<div class="tz">${ic("i-clock")}${t("tz"+z)}</div>`).join(" ")}${S.test?`<div class="tz">${t("testOn")}</div>`:""}`;
-  // ribbon
-  $("#rb").innerHTML=D.map((x,j)=>`<button style="flex:${x.mi} 1 0;--c:${PAL[x.reg].acc}" class="${j===i?'on':''} ${dayDone(x,j)?'done':''}" data-day="${j}" aria-label="Day ${j+1}: ${esc(town(x.to))}" aria-current="${j===i}"></button>`).join("");
-  let acc=0,labs="",last="";const tot=D.reduce((a,x)=>a+x.mi,0);
-  D.forEach(x=>{if(x.reg!==last){labs+=`<span style="left:${acc/tot*100}%;${acc/tot>.8?'transform:translateX(-60%)':''}">${t("regions")[x.reg]}</span>`;last=x.reg}acc+=x.mi});
-  $("#rlab").innerHTML=labs;
-  const g=progress();
-  $("#tally").innerHTML=`<span><b>${g.mi.toLocaleString()}</b> / ${tot.toLocaleString()} ${t("driven")}</span><span><b>${g.n}</b>${t("stampsN")}</span><span><b>${g.st.size}</b>${t("statesN")}</span>`;
+  drawScene($("#tripScene"),d.x,{days:D,cur:i,flip:tr.dir==="e"});tripHero();
+  const cp=corridor(i),f=TW[d.from],to=TW[d.to],wp=d.lm.map(id=>L[id].lat+","+L[id].lng).join("|");
+  $("#dfoot").innerHTML=`<div class="pos hide" id="dpos"></div><div><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${f[2]},${f[3]}&destination=${to[2]},${to[3]}${wp?"&waypoints="+encodeURIComponent(wp):""}&travelmode=driving">${ic("i-pin")}${t("openRoute")}</a></div>`;
+  if(i===ti)livePos(i);
   renderDay();
 }
+function livePos(i){
+  try{if(!navigator.permissions||!navigator.geolocation)return;navigator.permissions.query({name:"geolocation"}).then(q=>{if(q.state!=="granted")return;
+    navigator.geolocation.getCurrentPosition(pos=>{if(S.trip.cur!==i)return;const{latitude:la,longitude:lo}=pos.coords,cp=corridor(i);
+      let acc=0,best=1e18,at=0;const segs=[];for(let k=1;k<cp.length;k++)segs.push(hav(cp[k-1].lat,cp[k-1].lng,cp[k].lat,cp[k].lng));const tot=segs.reduce((a,b)=>a+b,0)||1;
+      cp.forEach((c,k)=>{const dd=hav(la,lo,c.lat,c.lng);if(dd<best){best=dd;at=acc}if(k<segs.length)acc+=segs[k]});
+      if(best>ROUTE_R)return;const pr=Math.round(at/tot*100),mi=days()[i].mi,left=Math.round(mi*(1-at/tot));
+      const e=$("#dpos");if(!e)return;e.innerHTML=`${ic("i-pin")}<span>${t("posT")(pr,left)}</span><span class="pbar"><i style="width:${pr}%"></i></span>`;e.classList.remove("hide")},()=>{},{maximumAge:120000,timeout:8000})})}catch(e){}
+}
+function planTimes(i){const D=days(),d=D[i],cp=corridor(i);const seg=[];for(let k=1;k<cp.length;k++)seg.push(hav(cp[k-1].lat,cp[k-1].lng,cp[k].lat,cp[k].lng));const sum=seg.reduce((a,b)=>a+b,0)||1;
+  let h=8.5;const out=[h];seg.forEach((m,k)=>{h+=d.mi*(m/sum)/55;out.push(h);if(k<seg.length-1)h+=35/60});
+  return out.map(x=>{const H=Math.floor(x)%24,M=Math.round((x-Math.floor(x))*60/5)*5%60;return S.lang==="ko"?`${H<12?"오전":"오후"} ${H%12||12}:${String(M).padStart(2,"0")}`:`${H%12||12}:${String(M).padStart(2,"0")} ${H<12?"AM":"PM"}`})}
 function renderDay(){
   const D=days(),i=S.trip.cur,d=D[i],to=TW[d.to];
   const row=(id,name,desc,st,p,isAlt)=>`<div class="m"><div class="ph">${p?`<img src="${p.img}" alt="${esc(name)}">`:ic("i-cam")}</div><div><b>${esc(name)}</b><p>${st?`<span class="st">${st}</span>`:""}${esc(desc)}</p><div class="acts">${p?`<span class="ok">${ic("i-check")}${t("gotT")}${p.test?" (TEST)":""}</span><button class="btn quiet" data-v="${id}">${t("reshoot")}</button>`:`<button class="btn" data-v="${id}">${ic("i-cam")}${t("verify")}</button>`}<button class="btn line" data-va="${id}">${t("fromAlbum")}</button>${isAlt?"":`<a class="btn quiet" href="https://www.google.com/maps/dir/?api=1&destination=${L[id].lat},${L[id].lng}" target="_blank" rel="noopener">${t("route")}</a>`}</div></div></div>`;
-  const ms=d.lm.map(id=>{const l=L[id];return row(id,l.n,l[S.lang],l.st,P[key(id)],false)}).join("");
+  const tm=planTimes(i),nx=d.lm.findIndex(id=>!has(id)),anyDone=d.lm.some(has)||has("alt"+i);
+  const ms=`<ol class="tl"><li><span class="tm">${tm[0]}</span><span class="nd ${anyDone?"ok":""}"></span><div class="ep"><b>${t("depT")} · ${esc(town(d.from))}</b><small>${t("depP")}</small></div></li>`+d.lm.map((id,k)=>{const l=L[id],ok=has(id);return `<li><span class="tm">${tm[k+1]}</span><span class="nd ${ok?"ok":k===nx?"now":""}"></span>${row(id,l.n,l[S.lang],l.st+(k===nx?`<span class="nowtag">${t("nowTag")}</span>`:""),P[key(id)],false)}</li>`}).join("")+`<li><span class="tm">${tm[tm.length-1]}</span><span class="nd ${dayDone(d,i)?"ok":""}"></span><div class="ep"><b>${t("arrT")} · ${esc(town(d.to))}</b><small><a href="#lodge">${t("arrP")}</a></small></div></li></ol>`;
   const ap=P[key("alt"+i)];
   const alt=`<details class="alt" ${ap?"open":""}><summary>${t("altS")}</summary>${row("alt"+i,t("altT")(to[0]),t("altP"),"",ap,true)}</details>`;
   let lg=[...to[4]];const tiers=lg.map(x=>x[1]);
@@ -848,11 +912,11 @@ function renderDay(){
   lg.sort((a,b)=>b[1].length-a[1].length);
   const lodge=lg.slice(0,3).map(([n,tier,gen])=>{const q=gen?`hotels near ${to[0]}, ${to[1]}`:`${n}, ${to[0]}, ${to[1]}`;return `<a class="lg" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span class="tier" aria-label="${tier}">${tier}<i>${"$$$".slice(tier.length)}</i></span><div><b>${esc(n)}</b><small>${esc(to[0])}, ${to[1]}</small></div>${ic("i-pin")}</a>`}).join("");
   const diary=(S.trip.diary||{})[i]||"";
-  $("#daybody").innerHTML=`<div class="sec"><h3>${t("missionsH")}</h3><p>${t("missionsP")}</p>${ms}${alt}</div>
+  $("#daybody").innerHTML=`<div class="sec"><h3>${t("planH")}</h3><p>${t("missionsP")} ${t("planP")}</p>${ms}${alt}</div>
    <div class="sec"><h3>${t("extraH")}<span class="cnt">${Math.min(5,dayPhotos(d,i).length)}/5</span></h3><p>${t("extraP")}</p>
      <div class="xrow">${extrasOf(i).map(x=>x.p.note!=null?`<div class="xph xnote" data-note="${esc(x.k)}" role="button" tabindex="0" aria-label="${esc(t("noteEdit"))}"><span>${esc(x.p.note)}</span><button data-del="${x.k}" aria-label="${t("remove")}">×</button></div>`:`<div class="xph"><img src="${x.p.img}" alt=""><button data-del="${x.k}" aria-label="${t("remove")}">×</button></div>`).join("")}</div>
      ${dayPhotos(d,i).length>=5?`<small>${t("full")}</small>`:`<div class="acts"><button class="btn" data-x="cam">${ic("i-cam")}${t("shootNow")}</button><button class="btn line" data-x="alb">${t("fromAlbum")}</button><button class="btn line" data-x="note">${t("noteAdd")}</button></div>`}</div>
-   <div class="sec"><h3>${t("lodgeH")}</h3><p>${t("lodgeP")}</p>${lodge}<p class="stayq"><b>${t("stayH")}</b></p><label class="stayin">${ic("i-bed")}<input id="stay" type="text" maxlength="60" value="${esc(((S.trip.stay||{})[i])||"")}" placeholder="${esc(t("stayPh"))}" aria-label="${esc(t("stayH"))}"></label></div>
+   <div class="sec" id="lodge"><h3>${t("lodgeH")}</h3><p>${t("lodgeP")}</p>${lodge}<p class="stayq"><b>${t("stayH")}</b></p><label class="stayin">${ic("i-bed")}<input id="stay" type="text" maxlength="60" value="${esc(((S.trip.stay||{})[i])||"")}" placeholder="${esc(t("stayPh"))}" aria-label="${esc(t("stayH"))}"></label></div>
    <div class="sec"><h3>${t("diaryH")}</h3><textarea id="diary" maxlength="400" placeholder="${esc(t("diaryPh"))}" aria-label="${esc(t("diaryH"))}">${esc(diary)}</textarea></div>`;
 }
 
