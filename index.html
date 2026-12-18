@@ -409,7 +409,7 @@ textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
 
 <script>
 {
-const APP_VERSION="0.15.1";
+const APP_VERSION="0.16.0";
 /* ---------- DATA (시범 데이터: 출시 전 좌표·숙소 확인 필요) ---------- */
 // [id, name, state, lat, lng, radius(m), ko, en]
 const LM = [
@@ -456,7 +456,95 @@ const LM = [
 ["wig","Wigwam Motel, Rialto","CA",34.1067,-117.3496,300,"원뿔 천막 모양 객실의 모텔.","Sleep in a concrete teepee."],
 ["smp","Santa Monica Pier — End of the Trail","CA",34.0094,-118.4973,400,"Route 66의 끝(시작) 표지판. 태평양 도장!","The End of the Trail sign. Your Pacific stamp."],
 ["gri","Griffith Observatory","CA",34.1184,-118.3004,400,"할리우드 사인과 LA 전체가 보이는 천문대.","LA and the Hollywood sign from the hilltop."],
-["hol","Hollywood Walk of Fame","CA",34.1016,-118.3267,500,"별 모양 이름판이 깔린 거리.","The sidewalk of stars."]
+["hol","Hollywood Walk of Fame","CA",34.1016,-118.3267,500,"별 모양 이름판이 깔린 거리.","The sidewalk of stars."],
+["ftr", "Boston Common (Freedom Trail)", "MA", 42.355, -71.0656, 700, "미국 독립의 길 '프리덤 트레일'이 시작되는 보스턴 공원.", "Where Boston's Freedom Trail begins."],
+["fen", "Fenway Park", "MA", 42.3467, -71.0972, 700, "1912년에 문을 연 레드삭스 야구장과 초록 몬스터 담장.", "The Red Sox's 1912 ballpark and its Green Monster."],
+["osv", "Old Sturbridge Village", "MA", 42.1087, -72.095, 900, "1830년대 뉴잉글랜드 마을을 그대로 옮겨 놓은 야외 박물관.", "A living 1830s New England village."],
+["bhof", "Basketball Hall of Fame", "MA", 42.0942, -72.588, 700, "농구가 태어난 스프링필드의 명예의 전당.", "Basketball's hall of fame, in the town where the game was born."],
+["nrm", "Norman Rockwell Museum", "MA", 42.2879, -73.3359, 800, "미국 일상을 그린 화가 노먼 록웰의 그림이 모인 곳.", "Home of Norman Rockwell's pictures of everyday America."],
+["nycap", "New York State Capitol", "NY", 42.6526, -73.7573, 700, "성처럼 생긴 뉴욕주 의사당.", "New York's castle-like capitol."],
+["howe", "Howe Caverns", "NY", 42.6967, -74.3974, 900, "땅속 강에서 배를 타는 석회 동굴.", "Limestone caves with a boat ride on an underground river."],
+["wrnp", "Women's Rights National Historical Park", "NY", 42.9108, -76.7977, 700, "1848년 첫 여성 권리 대회가 열린 세네카폴스.", "Seneca Falls, where the 1848 women's rights convention met."],
+["hfr", "High Falls", "NY", 43.1611, -77.615, 1000, "로체스터 도심 한가운데로 떨어지는 폭포.", "A waterfall right in downtown Rochester."],
+["nfal", "Niagara Falls", "NY", 43.087, -79.0687, 1500, "물보라가 하늘까지 튀는 나이아가라 폭포. 프로스펙트 포인트에서 한 장!", "Mist and thunder at Prospect Point."],
+["pisl", "Presque Isle State Park", "PA", 42.15, -80.11, 5000, "이리 호수로 뻗은 모래 반도와 해변.", "A sandy peninsula curling into Lake Erie."],
+["cpt", "Cedar Point", "OH", 41.4822, -82.6835, 1500, "이리 호숫가의 롤러코스터 천국.", "The roller-coaster capital on Lake Erie."],
+["wil", "Willis Tower Skydeck", "IL", 41.8789, -87.6359, 700, "103층 유리 발코니에서 내려다보는 시카고.", "Chicago from a glass ledge on the 103rd floor."],
+["wcap", "Wisconsin State Capitol", "WI", 43.0747, -89.3842, 700, "두 호수 사이에 선 하얀 돔 의사당.", "A white dome between two lakes."],
+["dell", "Wisconsin Dells", "WI", 43.6275, -89.771, 3500, "사암 협곡과 워터파크가 모인 강변 마을.", "Sandstone gorges and water parks on the Wisconsin River."],
+["gbl", "Grandad Bluff", "WI", 43.8125, -91.2058, 1200, "미시시피강과 세 개 주가 한눈에 보이는 절벽 전망대.", "A bluff-top view of the Mississippi and three states."],
+["spam", "SPAM Museum", "MN", 43.6672, -92.9747, 700, "스팸의 고향 오스틴에 있는 스팸 박물관.", "The museum of SPAM, in its hometown of Austin."],
+["fpk", "Falls Park", "SD", 43.5574, -96.7228, 700, "수폴스 이름의 유래가 된 분홍빛 바위 폭포.", "The pink-quartzite falls that named Sioux Falls."],
+["corn", "Corn Palace", "SD", 43.7146, -98.026, 700, "해마다 옥수수로 벽화를 새로 꾸미는 궁전.", "A palace re-covered in corn murals every year."],
+["dig", "Dignity of Earth and Sky", "SD", 43.7869, -99.3383, 1200, "미주리강을 내려다보는 다코타 원주민 여인 조각상.", "A 50-foot Dakota woman above the Missouri River."],
+["bad", "Badlands National Park", "SD", 43.7495, -101.9406, 4000, "줄무늬 바위 봉우리가 끝없이 이어지는 악지(배드랜즈).", "Striped spires and canyons of the Badlands."],
+["wdrug", "Wall Drug", "SD", 43.9929, -102.2417, 700, "무료 얼음물로 유명해진 초원 한가운데 상점 거리.", "The prairie store made famous by free ice water."],
+["cop", "City of Presidents", "SD", 44.0807, -103.23, 900, "래피드시티 길모퉁이마다 서 있는 역대 대통령 동상.", "Bronze presidents on Rapid City street corners."],
+["rush", "Mount Rushmore", "SD", 43.8791, -103.4591, 1500, "바위에 새긴 네 대통령의 얼굴.", "Four presidents carved in granite."],
+["chm", "Crazy Horse Memorial", "SD", 43.8354, -103.6213, 1800, "아직도 조각 중인 세계 최대의 산 조각.", "The world's largest mountain carving, still in progress."],
+["dwd", "Deadwood Main Street", "SD", 44.3767, -103.7296, 900, "골드러시 시절 서부 마을 그대로의 거리.", "A gold-rush Old West main street."],
+["dtw", "Devils Tower", "WY", 44.5902, -104.7146, 2500, "초원 위로 솟은 거대한 돌기둥. 미국 첫 국가기념물.", "A giant rock tower — America's first national monument."],
+["bbc", "Buffalo Bill Center of the West", "WY", 44.5251, -109.0731, 1200, "버펄로 빌의 마을 코디에 있는 서부 박물관.", "Five museums of the West in Buffalo Bill's town."],
+["wth", "West Thumb Geyser Basin", "WY", 44.4174, -110.5733, 900, "옐로스톤 호숫가에서 끓어오르는 온천.", "Hot springs steaming right on Yellowstone Lake."],
+["ofa", "Old Faithful", "WY", 44.4605, -110.8281, 900, "약 90분마다 솟구치는 간헐천. 분출 시간표를 확인하세요.", "The geyser that erupts about every 90 minutes."],
+["gps", "Grand Prismatic Spring", "WY", 44.5251, -110.8382, 1200, "무지개빛 테두리의 거대한 온천.", "A giant rainbow-ringed hot spring."],
+["art", "Artist Point", "WY", 44.7206, -110.48, 900, "옐로스톤 대협곡과 폭포가 보이는 전망대.", "The Grand Canyon of the Yellowstone and its falls."],
+["mam", "Mammoth Hot Springs", "WY", 44.9669, -110.7122, 1200, "하얀 석회 계단 위로 흐르는 온천.", "Hot water flowing over white travertine terraces."],
+["mor", "Museum of the Rockies", "MT", 45.6587, -111.0457, 700, "티라노사우루스 화석으로 유명한 공룡 박물관.", "Dinosaur fossils, T. rex included."],
+["lcc", "Lewis & Clark Caverns", "MT", 45.8239, -111.8508, 2500, "몬태나 첫 주립공원의 종유석 동굴.", "Montana's first state park, a cave of stalactites."],
+["bpit", "Berkeley Pit", "MT", 46.0153, -112.517, 1500, "뷰트의 거대한 옛 구리 광산 구덩이.", "Butte's vast old copper mine pit."],
+["wlc", "Wallace, Idaho", "ID", 47.4741, -115.928, 1200, "스스로 '우주의 중심'이라 부르는 은광 마을.", "A silver-mining town that calls itself the center of the universe."],
+["cdab", "Coeur d'Alene Floating Boardwalk", "ID", 47.6738, -116.7818, 1000, "호수 위에 떠 있는 긴 나무 산책로.", "A long boardwalk floating on the lake."],
+["rfp", "Riverfront Park", "WA", 47.6638, -117.4216, 900, "스포캔 폭포가 흐르는 도심 공원.", "Spokane Falls roaring through a downtown park."],
+["dryf", "Dry Falls", "WA", 47.6077, -119.3626, 1800, "빙하기에 나이아가라 열 배였던 마른 폭포 절벽.", "The dry cliffs of an Ice Age waterfall ten times Niagara."],
+["gink", "Ginkgo Petrified Forest", "WA", 46.93, -119.989, 6000, "컬럼비아강 위 사막의 나무 화석 숲.", "Petrified logs above the Columbia River."],
+["sqf", "Snoqualmie Falls", "WA", 47.5417, -121.8377, 700, "숲속으로 떨어지는 82m 폭포.", "A 270-foot waterfall in the Cascades."],
+["spn", "Space Needle", "WA", 47.6205, -122.3493, 700, "시애틀의 상징, 1962년 세계박람회 전망탑.", "Seattle's 1962 World's Fair tower."],
+["rai", "Mount Rainier – Paradise", "WA", 46.7858, -121.7376, 1800, "만년설 화산 레이니어산 아래 꽃밭 '파라다이스'.", "Wildflower meadows below glacier-capped Rainier."],
+["pike", "Pike Place Market", "WA", 47.6097, -122.3422, 700, "생선 던지기로 유명한 퓨젓사운드 옆 시장. 태평양 쪽 마지막 도장.", "The fish-throwing market on Puget Sound — your Pacific stamp."],
+["gwb", "George Washington Bridge", "NJ", 40.851, -73.965, 900, "허드슨강 건너 맨해튼이 보이는 다리. I-80의 대서양 쪽 끝.", "The bridge to Manhattan — I-80's Atlantic end."],
+["dwg", "Delaware Water Gap", "PA", 40.9686, -75.1393, 1800, "델라웨어강이 산을 가르며 흐르는 협곡.", "Where the Delaware River cuts through the ridge."],
+["jth", "Jim Thorpe", "PA", 40.8662, -75.736, 1000, "'펜실베이니아의 스위스'라 불리는 산속 빅토리아풍 마을.", "A Victorian town called the Switzerland of America."],
+["nls", "Nittany Lion Shrine", "PA", 40.8016, -77.866, 700, "펜실베이니아 주립대의 상징, 돌사자상.", "Penn State's stone lion."],
+["cfs", "Cook Forest State Park", "PA", 41.3326, -79.2101, 4500, "수백 년 된 큰 소나무 숲.", "Old-growth pines hundreds of years old."],
+["bwf", "Brandywine Falls", "OH", 41.2766, -81.5392, 700, "쿠야호가 밸리 국립공원의 계단식 폭포.", "A bridal-veil falls in Cuyahoga Valley National Park."],
+["srk", "Starved Rock State Park", "IL", 41.3214, -88.9903, 3000, "평원 속 사암 협곡과 폭포.", "Sandstone canyons and waterfalls on the prairie."],
+["i80", "Iowa 80 Truckstop", "IA", 41.6184, -90.7755, 1200, "세계에서 가장 큰 트럭 휴게소.", "The world's largest truck stop."],
+["ocap", "Old Capitol", "IA", 41.6612, -91.5361, 700, "아이오와의 첫 의사당, 금빛 돔 건물.", "Iowa's first capitol, under a gold dome."],
+["iacap", "Iowa State Capitol", "IA", 41.5911, -93.6037, 700, "금박 돔 하나와 작은 돔 넷.", "One gold-leaf dome and four small ones."],
+["mcb", "Roseman Covered Bridge", "IA", 41.2928, -94.1498, 900, "영화 '매디슨 카운티의 다리'에 나온 지붕 덮인 다리.", "The covered bridge from the famous novel and film."],
+["omk", "Old Market", "NE", 41.2556, -95.9311, 700, "오마하의 벽돌길 옛 시장 거리.", "Omaha's brick-paved old market district."],
+["necap", "Nebraska State Capitol", "NE", 40.8081, -96.6997, 700, "초원 위 마천루 같은 의사당 탑.", "A capitol tower rising like a skyscraper on the plains."],
+["arch80", "Great Platte River Road Archway", "NE", 40.6697, -99.0383, 900, "고속도로 위를 가로지르는 개척자 길 박물관.", "A pioneer-trail museum spanning the interstate."],
+["bbr", "Buffalo Bill Ranch", "NE", 41.1633, -100.795, 1500, "서부 쇼의 주인공 버펄로 빌의 목장 집.", "Buffalo Bill's ranch house."],
+["chr", "Chimney Rock", "NE", 41.7031, -103.348, 3500, "오리건 트레일 개척자들의 이정표, 굴뚝 바위.", "The Oregon Trail's chimney-shaped landmark."],
+["sbm", "Scotts Bluff National Monument", "NE", 41.8344, -103.7074, 2500, "마차 바퀴 자국이 남은 거대한 절벽.", "A great bluff where wagon ruts still show."],
+["wycap", "Wyoming State Capitol", "WY", 41.1403, -104.8202, 700, "카우보이 도시 샤이엔의 황금 돔.", "The gold dome of cowboy-town Cheyenne."],
+["ftc", "Old Town Fort Collins", "CO", 40.588, -105.0763, 800, "디즈니랜드 메인스트리트의 모델이 된 옛 거리.", "The old town that inspired Disneyland's Main Street."],
+["blk", "Bear Lake", "CO", 40.3121, -105.6458, 900, "로키산 국립공원 봉우리가 비치는 호수.", "Rocky Mountain peaks mirrored in an alpine lake."],
+["avc", "Trail Ridge Road – Alpine Visitor Center", "CO", 40.4415, -105.7542, 1000, "해발 3,600m, 미국에서 가장 높은 포장도로 위 쉼터.", "At 11,796 ft on America's highest paved through road."],
+["wtp", "Wyoming Territorial Prison", "WY", 41.3125, -105.6089, 700, "전설의 무법자 부치 캐시디가 갇혔던 감옥.", "The prison that once held Butch Cassidy."],
+["lfl", "Snowy Range – Libby Flats", "WY", 41.338, -106.324, 3500, "메디신보 산맥 고개 위 돌 전망탑.", "A stone lookout on the Snowy Range pass."],
+["fbr", "Fort Bridger", "WY", 41.3178, -110.3919, 900, "개척자와 모르몬 이주민이 쉬어 간 요새.", "A trading fort on the Oregon and Mormon trails."],
+["uop", "Utah Olympic Park", "UT", 40.7111, -111.5615, 1200, "2002년 동계올림픽 스키점프대.", "The 2002 Winter Olympics ski jumps."],
+["utcap", "Utah State Capitol", "UT", 40.7774, -111.8882, 700, "솔트레이크 시티를 내려다보는 언덕 위 의사당.", "The capitol overlooking Salt Lake City."],
+["gsl", "Great Salt Lake", "UT", 40.7336, -112.21, 3500, "바다보다 짠 거대한 소금 호수.", "A lake saltier than the sea."],
+["bsf", "Bonneville Salt Flats", "UT", 40.77, -113.88, 9000, "지평선까지 새하얀 소금 평원. 속도 기록의 땅.", "White salt to the horizon, home of land-speed records."],
+["lam", "Lamoille Canyon", "NV", 40.66, -115.43, 9000, "루비 산맥 속 '네바다의 요세미티'.", "The Ruby Mountains' glacier canyon, Nevada's Yosemite."],
+["ctc", "California Trail Interpretive Center", "NV", 40.7623, -115.9326, 1500, "캘리포니아로 향한 마차 개척자들의 이야기.", "The story of the wagon trains bound for California."],
+["rarc", "Reno Arch", "NV", 39.5297, -119.8133, 700, "'세계에서 가장 큰 작은 도시' 아치 간판.", "'The Biggest Little City in the World' arch."],
+["vcy", "Virginia City", "NV", 39.3096, -119.6497, 900, "은광 붐 시절 나무 보도가 그대로인 산 위 마을.", "A silver-boom town with wooden boardwalks."],
+["emb", "Emerald Bay", "CA", 38.9536, -120.0939, 1800, "레이크 타호의 에메랄드빛 만과 작은 섬.", "Lake Tahoe's emerald bay and its tiny island."],
+["msd", "Marshall Gold Discovery Site", "CA", 38.8013, -120.8915, 900, "1848년 캘리포니아 골드러시가 시작된 곳.", "Where the 1848 California Gold Rush began."],
+["cacap", "California State Capitol", "CA", 38.5766, -121.4934, 700, "새크라멘토의 하얀 돔 의사당과 공원.", "Sacramento's white-domed capitol and park."],
+["tvw", "Tunnel View", "CA", 37.7156, -119.6773, 700, "엘캐피탄, 하프돔, 폭포가 한 화면에 들어오는 요세미티 전망.", "El Capitan, Half Dome and Bridalveil Fall in one view."],
+["glp", "Glacier Point", "CA", 37.7306, -119.5745, 900, "하프돔을 정면으로 마주하는 절벽 끝 전망대. 겨울엔 길이 닫혀요.", "Face to face with Half Dome. The road closes in winter."],
+["ysf", "Yosemite Falls", "CA", 37.75, -119.5965, 900, "북미에서 가장 높은 폭포 중 하나.", "One of the tallest waterfalls in North America."],
+["pier39", "Pier 39", "CA", 37.8087, -122.4098, 700, "바다사자가 일광욕하는 샌프란시스코 부두.", "Sea lions sunbathing on a San Francisco pier."],
+["pld", "Painted Ladies", "CA", 37.7763, -122.4328, 700, "알라모 스퀘어의 알록달록 빅토리아풍 집들.", "Colorful Victorian houses on Alamo Square."],
+["lom", "Lombard Street", "CA", 37.8021, -122.4187, 700, "꽃밭 사이로 여덟 번 굽이치는 언덕길.", "The hillside street with eight hairpin turns."],
+["ggb", "Golden Gate Bridge", "CA", 37.8077, -122.475, 1000, "안개 속 주홍빛 다리.", "The orange bridge in the fog."],
+["lnd", "Lands End", "CA", 37.7849, -122.5055, 1500, "태평양이 시작되는 샌프란시스코 서쪽 끝. 태평양 쪽 마지막 도장.", "Where San Francisco meets the Pacific — your Pacific stamp."],
 ];
 const L = {}; LM.forEach(a=>L[a[0]]={id:a[0],n:a[1],st:a[2],lat:a[3],lng:a[4],r:a[5],ko:a[6],en:a[7]});
 
@@ -466,7 +554,7 @@ jc:["Jersey City","NJ",40.7178,-74.0431,[["Exchange Place 주변 호텔","$$$"]]
 phl:["Philadelphia","PA",39.9526,-75.1652,[["Old City 부티크 호텔","$$$"]]],
 lan:["Lancaster","PA",40.0379,-76.3055,[["Bird-in-Hand Family Inn","$$"]]],
 pit:["Pittsburgh","PA",40.4406,-79.9959,[["Omni William Penn Hotel","$$$"]]],
-cle:["Cleveland","OH",41.4993,-81.6944,[]],
+cle:["Cleveland","OH",41.4993,-81.6944,[["Kimpton Schofield Hotel","$$"]]],
 sb:["South Bend","IN",41.6764,-86.2520,[["Morris Inn (Notre Dame)","$$$"]]],
 chi:["Chicago","IL",41.8781,-87.6298,[["Palmer House Hilton","$$$"]]],
 pon:["Pontiac","IL",40.8809,-88.6298,[]],
@@ -490,7 +578,58 @@ nee:["Needles","CA",34.8481,-114.6141,[]],
 bar:["Barstow","CA",34.8958,-117.0173,[]],
 sbd:["San Bernardino","CA",34.1083,-117.2898,[["Wigwam Motel (Rialto)","$"]]],
 sm:["Santa Monica","CA",34.0195,-118.4912,[["Santa Monica 해변 호텔 지역","$$$"]]],
-la:["Los Angeles","CA",34.0522,-118.2437,[]]
+la:["Los Angeles","CA",34.0522,-118.2437,[]],
+bos:["Boston", "MA", 42.3601, -71.0589, [["Omni Parker House", "$$$"], ["Back Bay 주변 호텔", "$$"], ["HI Boston (호스텔)", "$"]]],
+spr:["Springfield", "MA", 42.1015, -72.5898, [["Springfield 도심 호텔", "$$"]]],
+alb:["Albany", "NY", 42.6526, -73.7562, [["Albany 도심 호텔", "$$"]]],
+syr:["Syracuse", "NY", 43.0481, -76.1474, [["Marriott Syracuse Downtown", "$$$"]]],
+roc:["Rochester", "NY", 43.1566, -77.6088, [["Rochester 도심 호텔", "$$"]]],
+nfa:["Niagara Falls", "NY", 43.0962, -79.0377, [["Seneca Niagara Resort", "$$"], ["폭포 근처 모텔", "$"]]],
+eri:["Erie", "PA", 42.1292, -80.0851, [["Sheraton Erie Bayfront", "$$"]]],
+mad:["Madison", "WI", 43.0731, -89.4012, [["The Edgewater", "$$$"]]],
+lax:["La Crosse", "WI", 43.8014, -91.2396, [["The Charmant Hotel", "$$"]]],
+fai:["Fairmont", "MN", 43.6522, -94.4611, [["I-90 출구 체인 모텔", "$"]]],
+sfa:["Sioux Falls", "SD", 43.5446, -96.7311, [["Hotel on Phillips", "$$$"]]],
+cha:["Chamberlain", "SD", 43.8108, -99.3307, [["Cedar Shore Resort", "$$"]]],
+wal:["Wall", "SD", 43.9925, -102.2413, [["Frontier Cabins Motel", "$"]]],
+rc:["Rapid City", "SD", 44.0805, -103.231, [["Hotel Alex Johnson", "$$"]]],
+cus:["Custer", "SD", 43.7666, -103.5988, [["State Game Lodge", "$$$"], ["Sylvan Lake Lodge", "$$"]]],
+spf:["Spearfish", "SD", 44.4908, -103.8594, [["Spearfish Canyon Lodge", "$$"]]],
+she:["Sheridan", "WY", 44.7972, -106.9562, [["Sheridan Inn", "$$"]]],
+cod:["Cody", "WY", 44.5263, -109.0565, [["The Irma Hotel", "$$"]]],
+ofv:["Old Faithful", "WY", 44.459, -110.831, [["Old Faithful Inn", "$$$"], ["Old Faithful Lodge Cabins", "$$"]]],
+gar:["Gardiner", "MT", 45.0322, -110.7055, [["Mammoth Hot Springs Hotel", "$$"], ["Gardiner 모텔", "$"]]],
+boz:["Bozeman", "MT", 45.677, -111.0429, [["The Lark", "$$"]]],
+mso:["Missoula", "MT", 46.8721, -113.994, [["Missoula 도심 호텔", "$$"]]],
+cda:["Coeur d'Alene", "ID", 47.6777, -116.7805, [["The Coeur d'Alene Resort", "$$$"]]],
+ml:["Moses Lake", "WA", 47.1301, -119.2781, [["I-90 출구 체인 모텔", "$"]]],
+ell:["Ellensburg", "WA", 46.9965, -120.5478, [["I-90 출구 체인 모텔", "$"]]],
+sea:["Seattle", "WA", 47.6062, -122.3321, [["Pike Place 주변 호텔", "$$$"], ["The Edgewater", "$$$"]]],
+tea:["Teaneck", "NJ", 40.8932, -74.0116, [["Fort Lee 주변 호텔", "$$"]]],
+str:["Stroudsburg", "PA", 40.9868, -75.1946, [["Shawnee Inn", "$$$"]]],
+sc:["State College", "PA", 40.7934, -77.86, [["The Nittany Lion Inn", "$$"]]],
+you:["Youngstown", "OH", 41.0998, -80.6495, [["DoubleTree Youngstown Downtown", "$$"]]],
+tol:["Toledo", "OH", 41.6528, -83.5379, [["Renaissance Toledo Downtown", "$$"]]],
+ic:["Iowa City", "IA", 41.6611, -91.5302, [["Hotel Vetro", "$$"]]],
+dm:["Des Moines", "IA", 41.5868, -93.625, [["Hotel Fort Des Moines", "$$"]]],
+oma:["Omaha", "NE", 41.2565, -95.9345, [["Magnolia Hotel Omaha", "$$"]]],
+kea:["Kearney", "NE", 40.6993, -99.0832, [["I-80 출구 체인 모텔", "$"]]],
+np:["North Platte", "NE", 41.1239, -100.7654, [["I-80 출구 체인 모텔", "$"]]],
+sco:["Scottsbluff", "NE", 41.8666, -103.6672, [["Scottsbluff 모텔", "$"]]],
+che:["Cheyenne", "WY", 41.14, -104.8202, [["The Plains Hotel", "$$"]]],
+est:["Estes Park", "CO", 40.3772, -105.5217, [["The Stanley Hotel", "$$$"], ["Estes Park 산장", "$$"]]],
+gl:["Grand Lake", "CO", 40.2522, -105.8231, [["Grand Lake Lodge", "$$"]]],
+lar:["Laramie", "WY", 41.3114, -105.5911, [["Laramie 도심 호텔", "$$"]]],
+rs:["Rock Springs", "WY", 41.5875, -109.2029, [["I-80 출구 체인 모텔", "$"]]],
+slc:["Salt Lake City", "UT", 40.7608, -111.891, [["Little America Hotel", "$$"]]],
+wen:["West Wendover", "NV", 40.7391, -114.073, [["Peppermill Wendover", "$"]]],
+eko:["Elko", "NV", 40.8324, -115.7631, [["Stockmen's Hotel", "$"]]],
+win:["Winnemucca", "NV", 40.973, -117.7357, [["I-80 출구 체인 모텔", "$"]]],
+ren:["Reno", "NV", 39.5296, -119.8138, [["Whitney Peak Hotel", "$$"]]],
+tah:["South Lake Tahoe", "CA", 38.9399, -119.9772, [["Camp Richardson", "$$"]]],
+sac:["Sacramento", "CA", 38.5816, -121.4944, [["The Citizen Hotel", "$$"]]],
+yos:["Yosemite Valley", "CA", 37.7459, -119.5936, [["The Ahwahnee", "$$$"], ["Yosemite Valley Lodge", "$$"], ["Curry Village", "$"]]],
+sf:["San Francisco", "CA", 37.7749, -122.4194, [["Fairmont San Francisco", "$$$"], ["HI San Francisco Fisherman's Wharf", "$"]]]
 };
 // westbound segments: [from, to, miles, [landmarks], tzNote]
 const SEG = [
@@ -503,12 +642,21 @@ const SEG = [
 ["kin","nee",75,["oat"],"ap"],["nee","bar",145,["roys"]],["bar","sbd",80,["bot","wig"]],["sbd","sm",75,["smp"]],
 ["sm","la",20,["gri"]],["la","la",15,["hol"]]
 ];
+const SEG90 = [["bos", "bos", 15, ["ftr", "fen"]], ["bos", "spr", 90, ["osv", "bhof"]], ["spr", "alb", 95, ["nrm", "nycap"]], ["alb", "syr", 145, ["howe"]], ["syr", "roc", 95, ["wrnp", "hfr"]], ["roc", "nfa", 85, ["nfal"]], ["nfa", "eri", 110, ["pisl"]], ["eri", "cle", 100, ["rr"]], ["cle", "sb", 235, ["cpt", "nd"]], ["sb", "chi", 100, ["dun", "bean"], "ec"], ["chi", "mad", 150, ["wil", "wcap"]], ["mad", "lax", 140, ["dell", "gbl"]], ["lax", "fai", 170, ["spam"]], ["fai", "sfa", 150, ["fpk"]], ["sfa", "cha", 140, ["corn", "dig"]], ["cha", "wal", 190, ["bad", "wdrug"], "cm"], ["wal", "rc", 60, ["cop"]], ["rc", "cus", 50, ["rush", "chm"]], ["cus", "spf", 75, ["dwd"]], ["spf", "she", 200, ["dtw"]], ["she", "cod", 150, ["bbc"]], ["cod", "ofv", 130, ["wth", "ofa"]], ["ofv", "gar", 90, ["gps", "art", "mam"]], ["gar", "boz", 85, ["mor"]], ["boz", "mso", 200, ["lcc", "bpit"]], ["mso", "cda", 165, ["wlc", "cdab"], "mp"], ["cda", "ml", 150, ["rfp", "dryf"]], ["ml", "ell", 75, ["gink"]], ["ell", "sea", 110, ["sqf", "spn"]], ["sea", "sea", 220, ["rai", "pike"]]];
+const SEG80 = [["tea", "str", 75, ["gwb", "dwg"]], ["str", "sc", 180, ["jth", "nls"]], ["sc", "you", 175, ["cfs"]], ["you", "cle", 80, ["bwf", "rr"]], ["cle", "tol", 115, ["cpt"]], ["tol", "sb", 150, ["nd"]], ["sb", "chi", 100, ["dun", "bean"], "ec"], ["chi", "ic", 220, ["srk", "i80"]], ["ic", "dm", 115, ["ocap", "iacap"]], ["dm", "oma", 140, ["mcb", "omk"]], ["oma", "kea", 190, ["necap", "arch80"]], ["kea", "np", 100, ["bbr"]], ["np", "sco", 185, ["chr", "sbm"], "cm"], ["sco", "che", 110, ["wycap"]], ["che", "est", 95, ["ftc"]], ["est", "gl", 50, ["blk", "avc"]], ["gl", "lar", 155, ["wtp"]], ["lar", "rs", 210, ["lfl"]], ["rs", "slc", 185, ["fbr", "uop", "utcap"]], ["slc", "wen", 125, ["gsl", "bsf"]], ["wen", "eko", 120, ["lam"], "mp"], ["eko", "win", 130, ["ctc"]], ["win", "ren", 165, ["rarc"]], ["ren", "tah", 85, ["vcy", "emb"]], ["tah", "sac", 110, ["msd", "cacap"]], ["sac", "yos", 175, ["tvw"]], ["yos", "yos", 60, ["glp", "ysf"]], ["yos", "sf", 190, ["pier39"]], ["sf", "sf", 15, ["pld", "lom"]], ["sf", "sf", 20, ["ggb", "lnd"]]];
+const ROUTES = {
+ r66:{seg:SEG,road:"Route 66",show:["lsp","bean","arch","cad","blue","pet","mat","oat","smp"],ends:{ko:["뉴저지","산타모니카"],en:["New Jersey","Santa Monica"]}},
+ r80:{seg:SEG80,road:"I-80",show:["gwb","dwg","bean","chr","blk","bsf","emb","tvw","ggb"],ends:{ko:["뉴저지","샌프란시스코"],en:["New Jersey","San Francisco"]}},
+ r90:{seg:SEG90,road:"I-90",show:["ftr","nfal","bean","bad","rush","dtw","ofa","gps","rai","pike"],ends:{ko:["보스턴","시애틀"],en:["Boston","Seattle"]}}
+};
+const RT=r=>ROUTES[r]||ROUTES.r66;
+const routeMi=r=>RT(r).seg.reduce((a,x)=>a+x[2],0);
 const WEST_ORDER = SEG.flatMap(s=>s[3]);
 
 /* ---------- TEXT ---------- */
 const TX = {
 ko:{trip:"여정",book:"책",set:"설정",hTitle:'대서양에서 태평양까지,<br><em>한 권의 책</em>으로.',hSub:"코스를 따라 달리며 명소마다 인증샷을 찍으세요. 그 자리에 가야만 도장이 찍히고, 하루하루가 모여 여행이 끝나면 한 권의 포토북이 완성돼요.",lRoute:"루트",lDir:"출발 방향",lLen:"코스 길이",dW:"동부 출발 → 서쪽으로",dWs:"뉴저지 자유의 여신상 → 산타모니카",dE:"서부 출발 → 동쪽으로",dEs:"LA 할리우드 → 자유의 여신상",l15:"15일 코스",l15s:"하루 평균 약 210마일 · 핵심 명소 위주",l30:"30일 코스",l30s:"하루 평균 약 105마일 · 여유롭게",lStart:"출발일",lName:"책 표지에 들어갈 이름",namePh:"예: 우리 가족",start:"여정 시작하기",dataNote:"명소 좌표·숙소 정보는 시범 데이터예요. 출시 전에 하나씩 확인할 예정이에요.",
-r66:"Route 66 + 대서양 연결",r66s:"뉴저지 → 시카고 → LA · 약 3,300마일 · 8개 주 이상",r80:"중부 I-80",r90:"북부 I-90",soon:"준비 중",
+r66:"Route 66 + 대서양 연결",r66s:"뉴저지 → 시카고 → LA · 약 3,300마일 · 8개 주 이상",r80:"I-80 중부 횡단",r80s:"뉴저지 → 시카고 → 로키산맥 → 요세미티 → 샌프란시스코 · 약 3,825마일",r90:"I-90 북부 횡단",r90s:"보스턴 → 나이아가라 → 시카고 → 러시모어 → 옐로스톤 → 시애틀 · 약 3,770마일",soon:"준비 중",tzmp:"시간대 변경: 산악 ↔ 태평양",
 dayN:d=>`Day ${d}`,of:(a,b)=>`${a} / ${b}일`,miles:"마일",stamps:"도장",states:"주",drive:"운전",tzec:"시간대 변경: 동부 ↔ 중부",tzcm:"시간대 변경: 중부 ↔ 산악",tzaz:"애리조나는 서머타임 없음",tzap:"시간대 변경: 애리조나 ↔ 태평양",
 missions:"인증샷 미션",alt:"대체 미션",altN:t=>`${t} 마을 간판·표지판`,altP:"도로 폐쇄 등으로 미션 장소에 못 갈 때, 오늘 묵는 마을 이름이 보이는 간판을 찍어요.",verify:"인증하기",reshoot:"다시 찍기",got:"✓ 인증 완료",lodge:"오늘 밤 숙소",lodgeNote:"예약은 직접 해주세요. 누르면 지도에서 열려요.",map:"지도",diary:"오늘의 한 줄",diaryPh:"오늘 가장 기억에 남는 순간을 적어보세요. 책에 그대로 들어가요.",
 genMid:"중급 체인 호텔 (Hampton Inn·Holiday Inn Express 등)",genLow:"인터스테이트 출구 모텔 (Super 8·Motel 6 등)",
@@ -522,7 +670,7 @@ resetT:"이 여정을 삭제할까요?",resetP:"이 여정의 사진과 일기�
 tripT:(dir,len)=>`${dir==='w'?'동→서':'서→동'} ${len}일 대륙횡단`,
 bdg:{first:"첫 도장",miss:"미시시피강",mid:"중간 지점",gc:"그랜드캐니언",k1:"1,000마일",s5:"5개 주",fin:"대륙 완주"}},
 en:{trip:"Trip",book:"Book",set:"Settings",hTitle:'Atlantic to Pacific,<br>in <em>one book</em>.',hSub:"Drive the course and take a photo at every landmark. Stamps only unlock on the spot, and when the trip ends, your days become a finished photo book.",lRoute:"Route",lDir:"Direction",lLen:"Course length",dW:"Start east → head west",dWs:"Statue of Liberty, NJ → Santa Monica",dE:"Start west → head east",dEs:"Hollywood, LA → Statue of Liberty",l15:"15-day course",l15s:"About 210 mi a day · the highlights",l30:"30-day course",l30s:"About 105 mi a day · take it slow",lStart:"Start date",lName:"Name for the book cover",namePh:"e.g. The Kim Family",start:"Start the journey",dataNote:"Landmark coordinates and lodging are sample data, to be verified before launch.",
-r66:"Route 66 + Atlantic link",r66s:"New Jersey → Chicago → LA · ~3,300 mi · 8+ states",r80:"Central I-80",r90:"Northern I-90",soon:"Coming soon",
+r66:"Route 66 + Atlantic link",r66s:"New Jersey → Chicago → LA · ~3,300 mi · 8+ states",r80:"I-80 central crossing",r80s:"New Jersey → Chicago → the Rockies → Yosemite → San Francisco · ~3,825 mi",r90:"I-90 northern crossing",r90s:"Boston → Niagara → Chicago → Rushmore → Yellowstone → Seattle · ~3,770 mi",soon:"Coming soon",tzmp:"Time zone: Mountain ↔ Pacific",
 dayN:d=>`Day ${d}`,of:(a,b)=>`${a} of ${b} days`,miles:"miles",stamps:"stamps",states:"states",drive:"drive",tzec:"Time zone: Eastern ↔ Central",tzcm:"Time zone: Central ↔ Mountain",tzaz:"Arizona skips daylight saving",tzap:"Time zone: Arizona ↔ Pacific",
 missions:"Photo missions",alt:"Backup mission",altN:t=>`${t} town sign`,altP:"If a road closure keeps you from a mission, shoot a sign showing tonight's town name.",verify:"Check in",reshoot:"Retake",got:"✓ Stamped",lodge:"Tonight's stay",lodgeNote:"Book it yourself — tap to open in Maps.",map:"Map",diary:"Today in one line",diaryPh:"Write the moment you'll remember. It goes straight into your book.",
 genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Interstate-exit motel (Super 8, Motel 6…)",
@@ -541,29 +689,29 @@ bdg:{first:"First stamp",miss:"Mississippi",mid:"Midpoint",gc:"Grand Canyon",k1:
 /* new copy */
 Object.assign(TX.ko,{trip:"오늘",book:"책",set:"설정",
  hTitleW:(n)=>`뉴저지에서<br>산타모니카까지<span class="w">${n} days, 3,345 mi</span>`,hTitleE:(n)=>`LA에서<br>자유의 여신상까지<span class="w">${n} days, 3,345 mi</span>`,
- hSub:"명소 44곳을 지나며 사진을 남기세요. 그 자리에 도착해야 사진을 찍을 수 있고, 다녀온 날들이 모여 한 권의 책이 됩니다.",
+ hSub:"명소를 하나씩 지나며 사진을 남기세요. 그 자리에 도착해야 사진을 찍을 수 있고, 다녀온 날들이 모여 한 권의 책이 됩니다.",
  qDir:"어느 쪽에서 출발할까요?",qLen:"며칠 동안 달릴까요?",qRoute:"루트",dW:"동쪽에서 출발",dWs:"뉴저지 → 산타모니카",dE:"서쪽에서 출발",dEs:"LA → 뉴저지",l15:"15일",l15s:"하루 약 220마일",l30:"30일",l30s:"하루 약 110마일",
- r66:"Route 66 + 대서양 구간",r66s:"뉴저지, 시카고를 지나 LA까지",soon:"준비 중",lStart:"출발일",lName:"책 표지 이름",namePh:"우리 가족",start:"여정 시작",
+ r66:"Route 66 + 대서양 구간",r66s:"뉴저지, 시카고를 지나 LA까지",r80s:"뉴저지에서 로키산맥, 요세미티를 지나 샌프란시스코까지",r90s:"보스턴에서 나이아가라, 옐로스톤을 지나 시애틀까지",tzmp:"시간대 변경: 산악 ↔ 태평양",r80:"I-80 중부 횡단",r90:"I-90 북부 횡단",soon:"준비 중",lStart:"출발일",lName:"책 표지 이름",namePh:"우리 가족",start:"여정 시작",
  dataNote:"명소 좌표와 숙소는 시범 데이터예요. 출시 전에 확인할 예정이에요.",
  dayOf:(a,b)=>`${a}일째 / ${b}일`,miDone:(a,b)=>`${a} mi 달림 · ${b} mi 남음`,planH:"일정",planP:"출발 시간 오전 8:30, 시속 55마일, 명소마다 35분 머무는 기준의 예상 시간이에요.",depT:"출발",depP:"기름 가득, 간식 챙기기",arrT:"도착 · 오늘 밤 숙소",arrP:"아래 추천 숙소 보기",openRoute:"구글 지도에서 길 찾기",nowTag:"다음",posT:(p,m)=>`지금 오늘 경로의 ${p}% · ${m} mi 남음`,todayW:"오늘",driven:"마일 달림",stampsN:"개 도장",statesN:"개 주",
  missionsH:"오늘의 명소",missionsP:"도착하면 사진을 찍을 수 있어요.",verify:"사진 찍기",reshoot:"다시 찍기",route:"길찾기",gotT:"찍었어요",
  altS:"명소에 갈 수 없나요?",altT:t=>`${t} 마을 간판 찍기`,altP:"도로가 막혔거나 문을 닫았다면, 오늘 묵는 마을 이름이 보이는 간판을 대신 찍으세요.",
  lodgeH:"오늘 밤 숙소",lodgeP:"예약은 직접 해주세요. 누르면 구글 지도에서 열려요.",diaryH:"오늘의 한 줄",
- regions:{east:"동부 숲",plains:"대평원",desert:"사막",canyon:"협곡",coast:"해안"},
+ regions:{east:"동부 숲",plains:"대평원",desert:"사막",canyon:"협곡",mount:"산맥",coast:"해안"},
  genHigh:"다운타운 호텔 (Marriott, Hilton 등)",genMid:"중급 체인 호텔 (Hampton Inn, Holiday Inn Express 등)",genLow:"고속도로 출구 모텔 (Super 8, Motel 6 등)",sceneAlt:"동부 숲에서 태평양 해안까지 이어지는 풍경 위를 달리는 차",
  saved:"책에 추가했어요",dayDone:"오늘의 명소를 모두 찍었어요",bkTitle:"나의 책",coverT:"대서양에서<br>태평양까지",
  relay:"레이아웃 바꾸기",edit:"사진 편집",editDone:"편집 완료",editHint:"큰 사진은 끌어서 위치를 옮기고, 두 손가락으로 벌리거나 −/+로 확대·축소해요. 폴라로이드는 끌어서 원하는 곳에 놓고, 두 손가락으로 비틀거나 ↺ ↻ 를 눌러 돌리세요.",mixAll:"전체 레이아웃 변경",lock:"고정",locked:"고정됨",mixNote:n=>`${n}페이지는 고정이라 그대로 두었어요.`,extraH:"길 위의 사진",extraP:"오늘 지나는 길 근처(40km 안)에서 찍은 사진을 더 넣을 수 있어요. 하루에 5장까지 책에 들어가요.",shootNow:"지금 찍기",fromAlbum:"앨범에서 고르기",remove:"사진 빼기",full:"오늘은 사진 5장이 다 찼어요.",onRoute:"오늘 경로 위에 있어요",onRouteP:n=>`${n} 근처예요. 사진을 찍으세요.`,offRoute:"오늘 경로에서 벗어나 있어요",offRouteP:d=>`오늘 지나는 길에서 ${d} 떨어져 있어요. 길 위의 사진은 경로 40km 안에서만 넣을 수 있어요.`,noExif:"사진에 위치 정보가 없어요",noExifP:"이 사진에는 찍은 장소가 기록되어 있지 않아요. 아이폰에서 사진을 고를 때 화면 위쪽 옵션에서 위치를 켜고 다시 골라 주세요. 또는 지금 찍기를 쓰세요.",offPhotoP:d=>`이 사진은 오늘 지나는 길에서 ${d} 떨어진 곳에서 찍었어요. 경로 40km 안에서 찍은 사진만 넣을 수 있어요.`,near:n=>`${n} 근처, 길 위에서`,sAbout:"Route 66과 대서양 구간이 들어간 첫 버전이에요. I-80, I-90 루트와 로그인, 실물 책 주문은 다음 단계에서 추가돼요."});
 Object.assign(TX.en,{trip:"Today",book:"Book",set:"Settings",
  hTitleW:(n)=>`New Jersey<br>to Santa Monica<span class="w">${n} days, 3,345 mi</span>`,hTitleE:(n)=>`Los Angeles<br>to Lady Liberty<span class="w">${n} days, 3,345 mi</span>`,
- hSub:"Take a photo at each of 44 landmarks. The camera opens only when you arrive, and the days you drive become a book.",
+ hSub:"Take a photo at every landmark. The camera opens only when you arrive, and the days you drive become a book.",
  qDir:"Where do you start?",qLen:"How many days?",qRoute:"Route",dW:"Start in the east",dWs:"New Jersey to Santa Monica",dE:"Start in the west",dEs:"Los Angeles to New Jersey",l15:"15 days",l15s:"About 220 mi a day",l30:"30 days",l30s:"About 110 mi a day",
- r66:"Route 66 + Atlantic stretch",r66s:"Through Chicago to LA",soon:"Coming later",lStart:"Start date",lName:"Name on the cover",namePh:"The Kim family",start:"Start the trip",
+ r66:"Route 66 + Atlantic stretch",r66s:"Through Chicago to LA",r80s:"Across the Rockies and Yosemite to San Francisco",r90s:"Past Niagara and Yellowstone to Seattle",tzmp:"Time zone: Mountain ↔ Pacific",r80:"I-80 central crossing",r90:"I-90 northern crossing",soon:"Coming later",lStart:"Start date",lName:"Name on the cover",namePh:"The Kim family",start:"Start the trip",
  dataNote:"Landmark locations and lodging are sample data, to be checked before launch.",
  dayOf:(a,b)=>`Day ${a} of ${b}`,miDone:(a,b)=>`${a} mi driven · ${b} mi to go`,planH:"Plan",planP:"Estimated times: leave 8:30 AM, 55 mph, 35 minutes at each landmark.",depT:"Depart",depP:"Full tank, snacks packed",arrT:"Arrive · tonight’s stay",arrP:"See lodging below",openRoute:"Route in Google Maps",nowTag:"Next",posT:(p,m)=>`${p}% of today’s drive · ${m} mi left`,todayW:"Today",driven:"miles driven",stampsN:" photos",statesN:" states",
  missionsH:"Today's landmarks",missionsP:"The camera opens when you arrive.",verify:"Take photo",reshoot:"Retake",route:"Directions",gotT:"Done",
  altS:"Can't reach a landmark?",altT:t=>`Photograph the ${t} town sign`,altP:"If a road is closed, photograph a sign with tonight's town name instead.",
  lodgeH:"Where to sleep tonight",lodgeP:"Book it yourself; each opens in Google Maps.",diaryH:"Today in one line",
- regions:{east:"Eastern hills",plains:"Plains",desert:"Desert",canyon:"Canyons",coast:"Coast"},
+ regions:{east:"Eastern hills",plains:"Plains",desert:"Desert",canyon:"Canyons",mount:"Mountains",coast:"Coast"},
  genHigh:"Downtown hotel (Marriott, Hilton…)",genMid:"Mid-range chain (Hampton Inn, Holiday Inn Express…)",genLow:"Highway-exit motel (Super 8, Motel 6…)",sceneAlt:"A car crossing a landscape from eastern forests to the Pacific coast",
  saved:"Added to your book",dayDone:"All of today's landmarks done",bkTitle:"My book",coverT:"Atlantic<br>to Pacific",
  relay:"Shuffle layout",edit:"Edit photos",editDone:"Done",editHint:"Drag a main photo to reposition it; pinch or use −/+ to zoom. Drag polaroids anywhere on the page; twist with two fingers or tap ↺ ↻ to rotate.",mixAll:"Change all layouts",lock:"Lock",locked:"Locked",mixNote:n=>`${n} locked page${n>1?"s":""} left as is.`,extraH:"Photos along the way",extraP:"Add photos taken near today's route (within 25 mi). Up to 5 photos a day go in the book.",shootNow:"Take photo",fromAlbum:"Choose from album",remove:"Remove photo",full:"Today already has 5 photos.",onRoute:"You're on today's route",onRouteP:n=>`You're near ${n}. Take your photo.`,offRoute:"You're off today's route",offRouteP:d=>`You're ${d} from today's route. Photos along the way must be within 25 mi of it.`,noExif:"This photo has no location",noExifP:"The photo doesn't record where it was taken. On iPhone, tap Options at the top of the photo picker, turn on Location, and choose it again. Or use Take photo.",offPhotoP:d=>`This photo was taken ${d} from today's route. Only photos taken within 25 mi of it can be added.`,near:n=>`Near ${n}, on the road`,sAbout:"First version with Route 66 and the Atlantic stretch. I-80 and I-90, sign-in and printed books come next."});
@@ -583,31 +731,34 @@ function putP(k,v){P[k]=v;try{db&&db.transaction("p","readwrite").objectStore("p
 function clearP(){for(const k in P)delete P[k];try{db&&db.transaction("p","readwrite").objectStore("p").clear()}catch(e){}}
 
 /* ---------- regions & palette ---------- */
-const REG_OF={NJ:"east",PA:"east",OH:"east",IN:"east",IL:"plains",MO:"plains",KS:"plains",OK:"plains",TX:"desert",NM:"desert",AZ:"canyon",CA:"coast"};
+const REG_OF={NJ:"east",PA:"east",OH:"east",IN:"east",NY:"east",MA:"east",IL:"plains",MO:"plains",KS:"plains",OK:"plains",WI:"plains",MN:"plains",SD:"plains",IA:"plains",NE:"plains",TX:"desert",NM:"desert",UT:"desert",NV:"desert",AZ:"canyon",WY:"mount",CO:"mount",MT:"mount",ID:"mount",CA:"coast",WA:"coast"};
+const REG_TOWN={tah:"mount",sac:"mount",yos:"mount"};
+const PANO_OF={mount:"canyon"};
 const ORDER=["coast","canyon","desert","plains","east"]; // left (west) to right (east)
 const PAL={
  east:{skyT:"#9cc9e0",skyH:"#e6f1e8",sun:"#fff4c7",sunY:150,far:"#9cc2a8",mid:"#6a9e80",near:"#3f7559",ground:"#4c7d5f",acc:"#2f6f55"},
  plains:{skyT:"#8ebfde",skyH:"#f5e8c2",sun:"#ffe79a",sunY:190,far:"#cdb978",mid:"#d9b34c",near:"#b98d2c",ground:"#a98232",acc:"#8a6512"},
  desert:{skyT:"#e88f6a",skyH:"#fbdcb4",sun:"#ffd98a",sunY:235,far:"#d48a6a",mid:"#b0533a",near:"#7d3526",ground:"#9c5638",acc:"#a3442b"},
  canyon:{skyT:"#5d4f9e",skyH:"#f3a070",sun:"#ffc07a",sunY:285,far:"#c07a5c",mid:"#8f4339",near:"#5a2a36",ground:"#6e3a3a",acc:"#6b4aa8"},
+ mount:{skyT:"#7fb0d6",skyH:"#e4eef0",sun:"#fff3c4",sunY:170,far:"#8fa9b8",mid:"#5d7f73",near:"#3b5a4c",ground:"#4a6b55",acc:"#3f6e8c"},
  coast:{skyT:"#e48f8c",skyH:"#fbd2ac",sun:"#ffb070",sunY:335,far:"#3f86b8",mid:"#2d6f9f",near:"#e2c49a",ground:"#d9b98c",acc:"#1f6aa3"}
 };
-const regionOfTown=id=>REG_OF[TW[id][1]];
+const regionOfTown=id=>REG_TOWN[id]||REG_OF[TW[id][1]];
 
 /* ---------- plan ---------- */
-function plan(dir,len){
-  let s=SEG.map(a=>({from:a[0],to:a[1],mi:a[2],lm:[...a[3]],tz:a[4]?[a[4]]:[]}));
+function plan(dir,len,route){
+  let s=RT(route).seg.map(a=>({from:a[0],to:a[1],mi:a[2],lm:[...a[3]],tz:a[4]?[a[4]]:[]}));
   if(dir==="e")s=s.reverse().map(a=>({from:a.to,to:a.from,mi:a.mi,lm:a.lm.slice().reverse(),tz:a.tz}));
   if(len===15){const o=[];for(let i=0;i<s.length;i+=2){const a=s[i],b=s[i+1];o.push({from:a.from,to:b.to,mi:a.mi+b.mi,lm:[...a.lm,...b.lm],tz:[...a.tz,...b.tz]})}s=o}
   s.forEach(d=>d.reg=regionOfTown(d.to));
   // x on the panorama (0..5000, west at left)
   const cnt={},idx={};s.forEach(d=>cnt[d.reg]=(cnt[d.reg]||0)+1);
   const ordered=dir==="w"?s:[...s].reverse(); // west-to-east inside each region? we place by geography
-  s.forEach(d=>{const r=d.reg;idx[r]=(idx[r]||0)+1;let k=idx[r]-1;const n=cnt[r];const pos=dir==="w"?(n-1-k):k;d.x=ORDER.indexOf(r)*1000+(pos+.5)/n*1000});
+  s.forEach(d=>{const r=d.reg;idx[r]=(idx[r]||0)+1;let k=idx[r]-1;const n=cnt[r];const pos=dir==="w"?(n-1-k):k;d.x=ORDER.indexOf(PANO_OF[r]||r)*1000+(pos+.5)/n*1000});
   return s;
 }
 const TOTAL=SEG.reduce((a,s)=>a+s[2],0);
-const days=()=>plan(S.trip.dir,S.trip.len);
+const days=()=>plan(S.trip.dir,S.trip.len,S.trip.route);
 const key=id=>S.trip.id+"|"+id;
 const has=id=>!!P[key(id)];
 const dayDone=(d,i)=>d.lm.every(has)||has("alt"+i);
@@ -773,8 +924,8 @@ function drawScene(svg,cx,opts={}){
 }
 
 /* ---------- real photos (Wikimedia Commons, loaded on the device) ---------- */
-const WT={lsp:"Liberty State Park",lib:"Liberty Bell",ami:"Amish",pt:"Point State Park",rr:"Rock and Roll Hall of Fame",nd:"Main Building (University of Notre Dame)",dun:"Indiana Dunes National Park",bean:"Cloud Gate",beg:"U.S. Route 66 in Illinois",gem:"Gemini Giant",pon:"Pontiac, Illinois",lin:"Lincoln Home National Historic Site",cor:"Chain of Rocks Bridge",arch:"Gateway Arch",mer:"Meramec Caverns",dev:"Devil's Elbow Bridge",pcs:"Park Central Square",gal:"Galena, Kansas",whale:"Blue Whale of Catoosa",barn:"Arcadia Round Barn",pops:"Pops (restaurant)",clm:"Oklahoma Route 66 Museum",udrop:"U-Drop Inn",cad:"Cadillac Ranch",mid:"MidPoint Café",blue:"Blue Swallow Motel",bh:"Blue Hole (New Mexico)",sfp:"Santa Fe Plaza",aot:"Old Town Albuquerque",aco:"Acoma Pueblo",pet:"Petrified Forest National Park",win:"Standin' on the Corner Park",met:"Meteor Crater",mat:"Mather Point",dvw:"Desert View Watchtower",sel:"Seligman, Arizona",hack:"Hackberry, Arizona",oat:"Oatman, Arizona",roys:"Roy's Motel and Café",bot:"Elmer's Bottle Tree Ranch",wig:"Wigwam Motel",smp:"Santa Monica Pier",gri:"Griffith Observatory",hol:"Hollywood Walk of Fame"};
-const WT2={ami:"Bird-in-Hand, Pennsylvania",beg:"U.S. Route 66",pcs:"Springfield, Missouri",gal:"U.S. Route 66 in Kansas",pops:"Arcadia, Oklahoma",clm:"Clinton, Oklahoma",udrop:"Shamrock, Texas",mid:"Adrian, Texas",bh:"Santa Rosa, New Mexico",win:"Winslow, Arizona",mat:"Grand Canyon",dvw:"Grand Canyon",roys:"Amboy, California",bot:"Oro Grande, California",wig:"Wigwam Motel",pon:"U.S. Route 66 in Illinois",dev:"U.S. Route 66 in Missouri",sel:"U.S. Route 66 in Arizona",hack:"U.S. Route 66 in Arizona",oat:"U.S. Route 66 in Arizona"};
+const WT={ftr:"Boston Common",fen:"Fenway Park",osv:"Old Sturbridge Village",bhof:"Naismith Memorial Basketball Hall of Fame",nrm:"Norman Rockwell Museum",nycap:"New York State Capitol",howe:"Howe Caverns",wrnp:"Women's Rights National Historical Park",hfr:"High Falls Historic District",nfal:"Niagara Falls",pisl:"Presque Isle State Park",cpt:"Cedar Point",wil:"Willis Tower",wcap:"Wisconsin State Capitol",dell:"Wisconsin Dells, Wisconsin",gbl:"Grandad Bluff",spam:"Spam Museum",fpk:"Falls Park",corn:"Corn Palace",dig:"Dignity (statue)",bad:"Badlands National Park",wdrug:"Wall Drug",cop:"City of Presidents",rush:"Mount Rushmore",chm:"Crazy Horse Memorial",dwd:"Deadwood, South Dakota",dtw:"Devils Tower",bbc:"Buffalo Bill Center of the West",wth:"West Thumb Geyser Basin",ofa:"Old Faithful",gps:"Grand Prismatic Spring",art:"Grand Canyon of the Yellowstone",mam:"Mammoth Hot Springs",mor:"Museum of the Rockies",lcc:"Lewis and Clark Caverns State Park",bpit:"Berkeley Pit",wlc:"Wallace, Idaho",cdab:"Coeur d'Alene, Idaho",rfp:"Riverfront Park (Spokane)",dryf:"Dry Falls",gink:"Ginkgo Petrified Forest State Park",sqf:"Snoqualmie Falls",spn:"Space Needle",rai:"Mount Rainier",pike:"Pike Place Market",gwb:"George Washington Bridge",dwg:"Delaware Water Gap",jth:"Jim Thorpe, Pennsylvania",nls:"Nittany Lion Shrine",cfs:"Cook Forest State Park",bwf:"Brandywine Falls (Ohio)",srk:"Starved Rock State Park",i80:"Iowa 80",ocap:"Old Capitol (Iowa)",iacap:"Iowa State Capitol",mcb:"Roseman Covered Bridge",omk:"Old Market (Omaha, Nebraska)",necap:"Nebraska State Capitol",arch80:"Great Platte River Road Archway Monument",bbr:"Scout's Rest Ranch",chr:"Chimney Rock National Historic Site",sbm:"Scotts Bluff National Monument",wycap:"Wyoming State Capitol",ftc:"Fort Collins, Colorado",blk:"Bear Lake (Colorado)",avc:"Trail Ridge Road",wtp:"Wyoming Territorial Prison State Historic Site",lfl:"Snowy Range",fbr:"Fort Bridger",uop:"Utah Olympic Park",utcap:"Utah State Capitol",gsl:"Great Salt Lake",bsf:"Bonneville Salt Flats",lam:"Lamoille Canyon",ctc:"California Trail Interpretive Center",rarc:"Reno Arch",vcy:"Virginia City, Nevada",emb:"Emerald Bay State Park",msd:"Marshall Gold Discovery State Historic Park",cacap:"California State Capitol",tvw:"Tunnel View",glp:"Glacier Point",ysf:"Yosemite Falls",pier39:"Pier 39",pld:"Painted ladies",lom:"Lombard Street (San Francisco)",ggb:"Golden Gate Bridge",lnd:"Lands End (San Francisco)",lsp:"Liberty State Park",lib:"Liberty Bell",ami:"Amish",pt:"Point State Park",rr:"Rock and Roll Hall of Fame",nd:"Main Building (University of Notre Dame)",dun:"Indiana Dunes National Park",bean:"Cloud Gate",beg:"U.S. Route 66 in Illinois",gem:"Gemini Giant",pon:"Pontiac, Illinois",lin:"Lincoln Home National Historic Site",cor:"Chain of Rocks Bridge",arch:"Gateway Arch",mer:"Meramec Caverns",dev:"Devil's Elbow Bridge",pcs:"Park Central Square",gal:"Galena, Kansas",whale:"Blue Whale of Catoosa",barn:"Arcadia Round Barn",pops:"Pops (restaurant)",clm:"Oklahoma Route 66 Museum",udrop:"U-Drop Inn",cad:"Cadillac Ranch",mid:"MidPoint Café",blue:"Blue Swallow Motel",bh:"Blue Hole (New Mexico)",sfp:"Santa Fe Plaza",aot:"Old Town Albuquerque",aco:"Acoma Pueblo",pet:"Petrified Forest National Park",win:"Standin' on the Corner Park",met:"Meteor Crater",mat:"Mather Point",dvw:"Desert View Watchtower",sel:"Seligman, Arizona",hack:"Hackberry, Arizona",oat:"Oatman, Arizona",roys:"Roy's Motel and Café",bot:"Elmer's Bottle Tree Ranch",wig:"Wigwam Motel",smp:"Santa Monica Pier",gri:"Griffith Observatory",hol:"Hollywood Walk of Fame"};
+const WT2={hfr:"Rochester, New York",gbl:"La Crosse, Wisconsin",spam:"Austin, Minnesota",fpk:"Sioux Falls, South Dakota",dig:"Chamberlain, South Dakota",cop:"Rapid City, South Dakota",wlc:"Wallace Historic District",cdab:"Lake Coeur d'Alene",rfp:"Spokane Falls",nls:"Pennsylvania State University",bwf:"Cuyahoga Valley National Park",i80:"Walcott, Iowa",ocap:"Iowa City, Iowa",mcb:"Madison County, Iowa",omk:"Omaha, Nebraska",bbr:"North Platte, Nebraska",blk:"Rocky Mountain National Park",avc:"Rocky Mountain National Park",wtp:"Laramie, Wyoming",lfl:"Medicine Bow Mountains",lam:"Ruby Mountains",ctc:"California Trail",emb:"Lake Tahoe",pld:"Alamo Square, San Francisco",lnd:"Ocean Beach, San Francisco",ysf:"Yosemite Valley",glp:"Half Dome",dell:"Wisconsin River",gink:"Vantage, Washington",ami:"Bird-in-Hand, Pennsylvania",beg:"U.S. Route 66",pcs:"Springfield, Missouri",gal:"U.S. Route 66 in Kansas",pops:"Arcadia, Oklahoma",clm:"Clinton, Oklahoma",udrop:"Shamrock, Texas",mid:"Adrian, Texas",bh:"Santa Rosa, New Mexico",win:"Winslow, Arizona",mat:"Grand Canyon",dvw:"Grand Canyon",roys:"Amboy, California",bot:"Oro Grande, California",wig:"Wigwam Motel",pon:"U.S. Route 66 in Illinois",dev:"U.S. Route 66 in Missouri",sel:"U.S. Route 66 in Arizona",hack:"U.S. Route 66 in Arizona",oat:"U.S. Route 66 in Arizona"};
 const HOME_SHOW=["lsp","bean","arch","cad","blue","pet","mat","oat","smp"];
 const PHK="cbPhotos1",WAPI="https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&";
 let PH={};try{const c=JSON.parse(localStorage.getItem(PHK)||"null");if(c&&Date.now()-c.ts<30*864e5)PH=c.map||{}}catch(e){}
@@ -821,7 +972,7 @@ const lmCap=id=>`${esc(L[id].n)}<small>${esc(L[id].st)}</small>`;
 let showT=0,showI=0;
 function homeShow(){
   clearTimeout(showT);const w=$("#homeHero");if(!w||$("#home").classList.contains("hide"))return;
-  const ids=(draft.dir==="w"?HOME_SHOW:[...HOME_SHOW].reverse()).filter(id=>PH[id]);
+  const hs=RT(draft.route).show,ids=(draft.dir==="w"?hs:[...hs].reverse()).filter(id=>PH[id]);
   if(!ids.length){loadPhotos().then(()=>{if(Object.keys(PH).length)homeShow()});return}
   const id=ids[showI%ids.length],still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   heroSet(w,PH[id].u,lmCap(id),PH[id],!still);
@@ -850,17 +1001,18 @@ function playHome(){
   anim=requestAnimationFrame(step);
 }
 function renderHome(replay){
-  $("#hTitle").innerHTML=draft.dir==="w"?t("hTitleW")(draft.len):t("hTitleE")(draft.len);
+  if(draft.route==="r66")$("#hTitle").innerHTML=draft.dir==="w"?t("hTitleW")(draft.len):t("hTitleE")(draft.len);
+  else{const e=RT(draft.route).ends[S.lang==="ko"?"ko":"en"],[a,b]=draft.dir==="w"?e:[e[1],e[0]];$("#hTitle").innerHTML=S.lang==="ko"?`${a}에서<br>${b}까지<span class="w">${draft.len} days, ${routeMi(draft.route).toLocaleString()} mi</span>`:`${a}<br>to ${b}<span class="w">${draft.len} days, ${routeMi(draft.route).toLocaleString()} mi</span>`}
   $("#homeScene").setAttribute("aria-label",t("sceneAlt"));
   document.querySelectorAll("#dirSeg button").forEach(b=>{const on=b.dataset.dir===draft.dir;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   document.querySelectorAll("#lenSeg button").forEach(b=>{const on=+b.dataset.len===draft.len;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-  $("#routes").innerHTML=[["r66",t("r66"),t("r66s"),false],["r80","I-80",t("soon"),true],["r90","I-90",t("soon"),true]]
+  $("#routes").innerHTML=[["r66",t("r66"),t("r66s"),false],["r80",t("r80"),t("r80s"),false],["r90",t("r90"),t("r90s"),false]]
     .map(([id,n,s,dis])=>`<button class="rt ${draft.route===id?'on':''}" data-route="${id}" ${dis?'disabled':''} aria-pressed="${draft.route===id}"><i></i><span><b>${n}</b><small>${s}</small></span></button>`).join("");
   renderMine();
   if(replay)playHome();
   showI=0;homeShow();
 }
-function tripMeta(tr){const n=Object.keys(P).filter(k=>k.startsWith(tr.id+"|")&&!P[k].test).length;return [t("r66"),t("dirS_"+(tr.dir==="w"?"w":"e")),t("dayN")(tr.len),t("photosN")(n)].join(" · ")}
+function tripMeta(tr){const n=Object.keys(P).filter(k=>k.startsWith(tr.id+"|")&&!P[k].test).length;return [t(tr.route||"r66"),t("dirS_"+(tr.dir==="w"?"w":"e")),t("dayN")(tr.len),t("photosN")(n)].join(" · ")}
 function renderMine(){
   const o=S.old||[];$("#mine").classList.toggle("hide",!o.length);
   $("#mineList").innerHTML=o.map(tr=>`<div class="mtrip"><div><b>${esc(tr.name||t("untitled"))}</b><small>${esc(tripMeta(tr))}</small></div><div class="ma2"><button class="btn" data-resume="${esc(tr.id)}">${esc(t("resume"))}</button><button class="btn quiet del" data-del="${esc(tr.id)}" aria-label="${esc(t("del"))}">${esc(t("del"))}</button></div></div>`).join("");
@@ -875,14 +1027,14 @@ function renderTrip(){
   const D=days(),tr=S.trip,i=tr.cur,d=D[i];setAcc(d.reg);
   $("#tripScene").setAttribute("aria-label",t("sceneAlt"));
   const ti=todayIdx(),g=progress(),tot=D.reduce((a,x)=>a+x.mi,0);
-  $("#tprog").innerHTML=`<div class="tp1"><b>${esc(tr.name||t("r66"))}</b><span class="badge">${t("dayOf")(i+1,D.length)} · ${t("regions")[d.reg]}</span></div><div class="bar"><i style="width:${(g.mi/tot*100).toFixed(1)}%"></i></div><small>${t("miDone")(g.mi.toLocaleString(),(tot-g.mi).toLocaleString())} · ${g.n}${t("stampsN")} · ${g.st.size}${t("statesN")}</small>`;
+  $("#tprog").innerHTML=`<div class="tp1"><b>${esc(tr.name||t(tr.route||"r66"))}</b><span class="badge">${t("dayOf")(i+1,D.length)} · ${t("regions")[d.reg]}</span></div><div class="bar"><i style="width:${(g.mi/tot*100).toFixed(1)}%"></i></div><small>${t("miDone")(g.mi.toLocaleString(),(tot-g.mi).toLocaleString())} · ${g.n}${t("stampsN")} · ${g.st.size}${t("statesN")}</small>`;
   const runs=[];D.forEach((x,j)=>{const l=runs[runs.length-1];if(l&&l.r===x.reg)l.d.push(j);else runs.push({r:x.reg,d:[j]})});
   $("#rb").innerHTML=runs.map(g_=>{const on=g_.d.includes(i),c=PAL[g_.r].acc,pid=g_.d.flatMap(j=>D[j].lm).find(id=>PH[id]);
     return `<div class="rc ${on?'cur':''}" style="--c:${c}" data-day="${on?i:g_.d[0]}"><div class="rim" style="${pid?`background-image:url('${PH[pid].u}')`:""}"><span>${esc(t("regions")[g_.r])}</span></div>${on?`<div class="tcard">${t("dayOf")(i+1,D.length)}${i===ti?" · "+t("todayW"):""}<b>${esc(town(d.from))} → ${esc(town(d.to))}</b>${d.mi} mi</div>`:""}<div class="dots">${g_.d.map(j=>`<button class="${dayDone(D[j],j)?'done':''} ${j===i?'on':''}" data-day="${j}" aria-label="Day ${j+1}: ${esc(town(D[j].to))}" aria-current="${j===i}">${j+1}</button>`).join("")}</div></div>`}).join("");
   requestAnimationFrame(()=>{const c=$("#rb .rc.cur"),w=$(".rgw");if(c&&w)w.scrollTo({left:c.offsetLeft-(w.clientWidth-c.offsetWidth)/2,behavior:"smooth"})});
   const same=d.from===d.to;
   $("#dayhead").innerHTML=`<div class="meta"><span>${dayDate(i)}</span><span>${d.mi} mi</span><span>${hrs(d.mi)}</span></div>
-    <h2>${same?`<span class="to">${esc(town(d.to))}</span>`:`<span>${esc(town(d.from))}</span><span class="ln"><em>Route 66</em></span><span class="to">${esc(town(d.to))}</span>`}</h2>
+    <h2>${same?`<span class="to">${esc(town(d.to))}</span>`:`<span>${esc(town(d.from))}</span><span class="ln"><em>${RT(tr.route).road}</em></span><span class="to">${esc(town(d.to))}</span>`}</h2>
     ${d.tz.map(z=>`<div class="tz">${ic("i-clock")}${t("tz"+z)}</div>`).join(" ")}${S.test?`<div class="tz">${t("testOn")}</div>`:""}`;
   drawScene($("#tripScene"),d.x,{days:D,cur:i,flip:tr.dir==="e"});tripHero();
   const cp=corridor(i),f=TW[d.from],to=TW[d.to],wp=d.lm.map(id=>L[id].lat+","+L[id].lng).join("|");
@@ -1132,7 +1284,7 @@ async function handlePhoto(f){
 /* ---------- events ---------- */
 $("#langBtn").addEventListener("click",()=>{S.lang=S.lang==="ko"?"en":"ko";save();show(false)});
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;$("#toast").classList.add("hide");S.tab=b.dataset.tab;save();show();scrollTo(0,0)});
-$("#routes").addEventListener("click",e=>{const b=e.target.closest("[data-route]");if(!b||b.disabled)return;draft.route=b.dataset.route;renderHome(false)});
+$("#routes").addEventListener("click",e=>{const b=e.target.closest("[data-route]");if(!b||b.disabled)return;draft.route=b.dataset.route;showI=0;renderHome(false)});
 $("#dirSeg").addEventListener("click",e=>{const b=e.target.closest("[data-dir]");if(!b)return;const ch=draft.dir!==b.dataset.dir;draft.dir=b.dataset.dir;renderHome(ch)});
 $("#lenSeg").addEventListener("click",e=>{const b=e.target.closest("[data-len]");if(!b)return;draft.len=+b.dataset.len;renderHome(false)});
 function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
